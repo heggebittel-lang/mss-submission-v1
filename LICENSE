@@ -1,0 +1,18 @@
+Copyright © 2026 Yushang Cheng. All rights reserved.
+
+This notice covers the original contents of this research repository to the
+extent that their copyright is owned by Yushang Cheng, including the
+repository-authored Lean sources, replication scripts, figure sources,
+documentation, and accompanying verification materials.
+
+You may make the local copies needed to inspect the materials and run the
+included proofs and replication scripts for verification, research assessment,
+or peer review. This permission does not authorize public redistribution,
+publication of derivative works, sublicensing, or commercial reuse.
+Except for this limited permission, applicable law, and permissions under
+applicable hosting-platform terms, all rights are reserved. For additional
+permissions, contact Yushang Cheng at the address in README.md.
+
+Third-party materials and dependencies retain their respective copyrights
+and licenses. This notice does not claim ownership of third-party work or
+alter its license. See THIRD_PARTY.md.

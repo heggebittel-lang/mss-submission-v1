@@ -1,0 +1,18 @@
+MSS.Interval.realize {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  (h : MSS.Interval.System D γ σ) : MSS.Interval.Feasible D γ σ
+'MSS.Interval.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.rescale {ι : Type} [DecidableEq ι] (γ : ℝ) {W : Finset ι → ℝ} (g : MSS.Gain γ W) {r : ℝ} (hr : 0 < r) :
+  MSS.Gain γ fun S => r * W S
+'MSS.Interval.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.scaleLoss {L : ℝ → ℝ} (h : MSS.PL.Loss L) {r : ℝ} (hr : 0 < r) : MSS.PL.Loss fun t => r * L t
+'MSS.Interval.scaleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.endpoint_iff {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  [Nonempty ι] : MSS.Interval.System D γ σ ↔ MSS.Interval.Feasible D γ σ
+'MSS.Interval.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.downward {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ) {δ : ℝ}
+  (l : δ ≤ γ) (h : MSS.Interval.System D γ σ) : MSS.Interval.System D δ σ
+'MSS.Interval.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.independent {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) [Nonempty ι] :
+  (∃ τ, (∀ (i : ι), τ i = 1 ∨ τ i = -1) ∧ MSS.Interval.System D γ τ) ↔
+    ∃ τ, (∀ (i : ι), τ i = 1 ∨ τ i = -1) ∧ MSS.Interval.Feasible D γ τ
+'MSS.Interval.independent' depends on axioms: [propext, Classical.choice, Quot.sound]

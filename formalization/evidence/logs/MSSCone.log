@@ -1,0 +1,9 @@
+MSS.BundleCone.sufficiency {m : ℕ} {C : (Fin m → ℝ) → Prop}
+  (closed : ∀ (g h : Fin m → ℝ), C g → C h → ∀ (c : ℝ), 0 ≤ c → C fun j => g j + c * h j)
+  (base : ∃ g, C g ∧ ∀ (i : Fin m), 0 < g i) (rays : MSS.BundleCone.Rays C) (w : Fin m → ℝ)
+  (positive : ∀ (i : Fin m), 0 < w i) : MSS.BundleCone.Feasible C w
+'MSS.BundleCone.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.obstruction {m : ℕ} {C : (Fin m → ℝ) → Prop} {i : Fin m} {δ : ℝ}
+  (b : ∀ (g : Fin m → ℝ), C g → δ * g i ≤ MSS.BundleCone.Tail i g) (w : Fin m → ℝ) (positive : ∀ (j : Fin m), 0 < w j)
+  (narrow : MSS.BundleCone.Tail i w < δ * w i) : ¬MSS.BundleCone.Feasible C w
+'MSS.BundleCone.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+MSS.BundleCone.convexCriterion {ι : Type} [DecidableEq ι] (S : ℕ → Finset ι) (m : ℕ) (s : S 0 = ∅) :
+  (∀ (w : ℕ → ℝ), (∀ (i : ℕ), 0 < w i) → MSS.BundleCone.ConvexFeasible S m w) ↔ MSS.BundleCone.Fresh S m
+'MSS.BundleCone.convexCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]

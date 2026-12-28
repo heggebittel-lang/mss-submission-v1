@@ -1,0 +1,6 @@
+MSS.BundleCone.concaveCriterion {m : ℕ} {C : (Fin m → ℝ) → Prop}
+  (closed : ∀ (g h : Fin m → ℝ), C g → C h → ∀ (c : ℝ), 0 ≤ c → C fun j => g j + c * h j)
+  (base : ∃ g, C g ∧ ∀ (i : Fin m), 0 < g i) (s : List (Fin m → ℝ)) (mem : ∀ g ∈ s, C g ∧ ∀ (j : Fin m), 0 ≤ g j)
+  (generated : ∀ (g : Fin m → ℝ), C g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s) :
+  (∀ (w : Fin m → ℝ), (∀ (i : Fin m), 0 < w i) → MSS.BundleCone.Feasible C w) ↔ MSS.BundleCone.Rays C
+'MSS.BundleCone.concaveCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]

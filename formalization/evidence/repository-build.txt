@@ -1,0 +1,9 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+51 local modules in dependency closure
+[48/51] checking MSSRepeatedMenu
+PASSED MSSRepeatedMenu (12.52s)
+[50/51] checking MSSConvexCriterion
+PASSED MSSConvexCriterion (10.19s)
+[51/51] checking MSSQuotientPath
+PASSED MSSQuotientPath (11.7s)
+ALL REQUESTED MODULES PASSED (48 valid cached modules)

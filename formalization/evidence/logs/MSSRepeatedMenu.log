@@ -1,0 +1,4 @@
+MSS.Variation.Repeated.menuMinimum (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  IsLeast (MSS.Variation.Repeated.MenuBudgets b s) (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.menuMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]

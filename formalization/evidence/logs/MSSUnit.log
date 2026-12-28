@@ -1,0 +1,17 @@
+MSS.Unit.identified {ι : Type} [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (A : MSS.Unit.Augmented D j)
+  (h : ∃ v, MSS.Unit.Representation D j v) :
+  ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ↔
+      MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) (some j) none) ∧
+    ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) ↔
+        MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) none (some j)) ∧
+      ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) = v none) ↔
+        MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none ∧
+          MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j))
+'MSS.Unit.identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.incomparable {ι : Type} [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (A : MSS.Unit.Augmented D j)
+  {v : Option ι → ℝ} (h : MSS.Unit.Representation D j v) (a : ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none)
+  (b : ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j)) :
+  (∃ u, MSS.Unit.Representation D j u ∧ u (some j) < u none) ∧
+    (∃ u, MSS.Unit.Representation D j u ∧ u none < u (some j)) ∧
+      ∃ u, MSS.Unit.Representation D j u ∧ u (some j) = u none
+'MSS.Unit.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]

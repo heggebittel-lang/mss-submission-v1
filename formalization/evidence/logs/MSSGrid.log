@@ -1,0 +1,3 @@
+MSS.Variation.coarse (L : ℝ → ℝ) {s t : List ℝ} (h : s.Sublist t) {a : ℝ} (g : MSS.Variation.Grid a t) :
+  MSS.Variation.ν (MSS.Variation.slopes L a s) ≤ MSS.Variation.ν (MSS.Variation.slopes L a t)
+'MSS.Variation.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]

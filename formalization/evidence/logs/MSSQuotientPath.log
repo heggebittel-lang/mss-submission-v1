@@ -1,0 +1,5 @@
+MSS.Unit.quotientPath {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) {a b : Option ι}
+  (h : MSS.Space.Consistent D) :
+  MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) a b ↔
+    MSS.Unit.Reach (MSS.Unit.reportGraph D j) a b ∧ ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) b a
+'MSS.Unit.quotientPath' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+MSS.Unit.reportIdentification {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι)
+  (s : MSS.Space.Single D) (h : MSS.Space.Consistent D) :
+  ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ↔
+      MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) (some j) none) ∧
+    ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) ↔
+        MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) none (some j)) ∧
+      ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) = v none) ↔
+        MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none ∧
+          MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j))
+'MSS.Unit.reportIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.additive {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (h : MSS.Space.Single D)
+  {v : Option ι → ℝ} (r : MSS.Unit.Representation D j v) :
+  ∃ W L u,
+    MSS.Gain 1 W ∧
+      (∀ (i : ι), MSS.PL.Loss (L i) ∧ W {i} = v (some i)) ∧
+        L j 1 = v none ∧
+          (∀ (i : ι), Continuous (u i) ∧ StrictMono (u i) ∧ u i 0 = 0 ∧ u i 1 = v (some i)) ∧
+            ∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → ∑ i, u i (MSS.Utility.trade S p t i) = 0
+'MSS.Unit.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.augment {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (h : MSS.Space.Single D) :
+  MSS.Unit.Augmented D j
+'MSS.Unit.augment' depends on axioms: [propext, Classical.choice, Quot.sound]

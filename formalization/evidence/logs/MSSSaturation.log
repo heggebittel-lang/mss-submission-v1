@@ -1,0 +1,75 @@
+MSS.Space.noSingle {ι : Type} [DecidableEq ι] [Fintype ι] (γ : ℝ) (hu : γ ≤ 1) :
+  {q |
+      ∃ D,
+        MSS.Space.Single D ∧
+          D.support.card = q ∧
+            MSS.PL.Implemented D γ False ∧
+              (¬MSS.PL.Fixed D γ 1 ∨ ¬MSS.PL.Fixed D γ (-1) ∨ ¬MSS.PL.Implemented D γ True)} =
+    ∅
+'MSS.Space.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.noZero {ι : Type} [DecidableEq ι] [Fintype ι] :
+  {q |
+      ∃ D,
+        D.support.card = q ∧ MSS.PL.Implemented D 0 False ∧ (¬MSS.PL.Fixed D 0 (-1) ∨ ¬MSS.PL.Implemented D 0 True)} =
+    ∅
+'MSS.Space.noZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zero (σ k : ℝ) : MSS.Space.scale σ k 0 = 0
+'MSS.Space.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.increasing {σ k : ℝ} (s : σ = 1 ∨ σ = -1) (h : 0 < k) : StrictMono (MSS.Space.scale σ k)
+'MSS.Space.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.big {x y : ℝ} (lt : x < y) (A B : ℝ) (hb : 0 < B) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, A * Real.exp (k * x) ≤ B * (Real.exp (k * y) - Real.exp (k * x))
+'MSS.Space.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.adjacent {a b c x y z σ : ℝ} (ab : a < b) (bc : b < c) (xy : x < y) (yz : y < z) (s : σ = 1 ∨ σ = -1) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    σ * ((MSS.Space.scale σ k y - MSS.Space.scale σ k x) / (b - a)) ≤
+      σ * ((MSS.Space.scale σ k z - MSS.Space.scale σ k y) / (c - b))
+'MSS.Space.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.run {σ : ℝ} (s : σ = 1 ∨ σ = -1) (L : ℝ → ℝ) (h : MSS.PL.Loss L) (a b : ℝ) (ha : 0 ≤ a) (ab : a < b)
+  (ts : List ℝ) (ord : MSS.PL.Times b (List.map (fun t => (t, L t)) ts)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    MSS.PL.Run σ b (MSS.Space.scale σ k (L b)) ((MSS.Space.scale σ k (L b) - MSS.Space.scale σ k (L a)) / (b - a))
+      (List.map (fun t => (t, MSS.Space.scale σ k (L t))) ts)
+'MSS.Space.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.test {σ : ℝ} (s : σ = 1 ∨ σ = -1) (L : ℝ → ℝ) (h : MSS.PL.Loss L) (ts : List ℝ)
+  (ord : MSS.PL.Times 0 (List.map (fun t => (t, L t)) ts)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, MSS.PL.Test σ (List.map (fun t => (t, MSS.Space.scale σ k (L t))) ts)
+'MSS.Space.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.incMono {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} (h : MSS.Utility.Inc W) {S T : Finset ι} (st : S ⊆ T) :
+  W S ≤ W T
+'MSS.Space.incMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.submodular {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} (h : MSS.Utility.Inc W) (hz : W ∅ = 0) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, MSS.Gain 0 fun S => MSS.Space.scale (-1) k (W S)
+'MSS.Space.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.weaken {ι : Type} [DecidableEq ι] {γ : ℝ} {D : MSS.PL.Report ι} (h : MSS.PL.Permitted D γ False) :
+  MSS.Space.Consistent D
+'MSS.Space.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.simultaneous {ι : Type} [Fintype ι] {σ : ℝ} (D : MSS.PL.Report ι) (s : σ = 1 ∨ σ = -1) {L : ι → ℝ → ℝ}
+  (m : ∀ (j : ι), MSS.PL.Loss (L j)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    ∀ (j : ι), MSS.PL.Test σ (List.map (fun t => (t, MSS.Space.scale σ k (L j t))) (D.nodes j))
+'MSS.Space.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.singleton {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (D : MSS.PL.Report ι) (u : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) : MSS.PL.Fixed D γ σ
+'MSS.Space.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zeroConcave {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  MSS.PL.Fixed D 0 (-1)
+'MSS.Space.zeroConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.free_of_fixed {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} {D : MSS.PL.Report ι} (s : σ = 1 ∨ σ = -1)
+  (f : MSS.PL.Fixed D γ σ) : MSS.PL.Implemented D γ True
+'MSS.Space.free_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.singleBoth {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (D : MSS.PL.Report ι) (u : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D) (hu : γ ≤ 1) : MSS.PL.Fixed D γ 1 ∧ MSS.PL.Fixed D γ (-1) ∧ MSS.PL.Implemented D γ True
+'MSS.Space.singleBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zeroSaturation {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  MSS.PL.Fixed D 0 (-1) ∧ MSS.PL.Implemented D 0 True
+'MSS.Space.zeroSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.positiveFloor {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} (h : MSS.Gain 0 W) :
+  ∃ γ, 0 < γ ∧ γ ≤ 1 ∧ MSS.Gain γ W
+'MSS.Space.positiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.endogenous {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  ∃ γ, 0 < γ ∧ γ ≤ 1 ∧ MSS.PL.Fixed D γ (-1)
+'MSS.Space.endogenous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.convexZero {ι : Type} [DecidableEq ι] [Fintype ι] (G : MSS.PL.Gifts ι) :
+  IsLeast {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D 0 False ∧ ¬MSS.PL.Fixed D 0 1} 3
+'MSS.Space.convexZero' depends on axioms: [propext, Classical.choice, Quot.sound]

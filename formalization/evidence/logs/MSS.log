@@ -1,0 +1,18 @@
+MSS.pair_test {a q p v γ : ℝ} (ha : 0 < a) (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  ((∃ r y, Pair γ q p r y ∧ r ≤ a ∧ v ≤ q - y) ↔ v < q) ∧ ((∃ r y, Pair γ q p r y ∧ a ≤ r ∧ q - y ≤ v) ↔ γ * a < q)
+MSS.necessary {a q v γ x b d : ℝ} (ha : 0 < a) (hx : 0 < x) (hd : 0 < d) (h : d < b) (hm : d + γ * x ≤ b) (hq : 0 < q) :
+  (b * v ≤ d * q → v < q) ∧ (b * a ≤ x * q → γ * a < q)
+MSS.tolerance {γ : ℝ} (hg : 0 ≤ γ) {ε : ℝ} (he : 0 ≤ ε) :
+  1 + 2 * ε ≤ γ * (2 - ε) ∧ 1 + 2 * ε ≤ 2 - 2 * ε ↔ 1 / 2 ≤ γ ∧ ε ≤ min ((2 * γ - 1) / (2 + γ)) (1 / 4)
+MSS.gap_inverse (q n d : ℕ) (hd : 0 < d) :
+  (d ≤ min (n - 3) ((2 * q + 1) / 3 - 3) ↔ d + 3 ≤ n ∧ d + 2 + (d + 3) / 2 + 1 ≤ q) ∧
+    (d ≤ min (n - 3) (2 * q / 3 - 2) ↔ d + 3 ≤ n ∧ d + 2 + (d + 3) / 2 ≤ q)
+MSS.corner {γ A B C D : ℝ} (hg : 0 ≤ γ) :
+  (∀ (a b c d : ℝ), A ≤ a → b ≤ B → c ≤ C → D ≤ d → b - a ≤ γ * a ∧ b - a ≤ d - c) ↔ B - A ≤ γ * A ∧ B - A ≤ D - C
+MSS.eight_conflict {x y z : ℝ} (hy : 0 < y) (h : x < y) (row₁ : 2 * y ≤ z) (row₂ : z ≤ 3 * x / 2) : False
+'MSS.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.eight_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.gap_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]

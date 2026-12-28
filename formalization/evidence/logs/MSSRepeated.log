@@ -1,0 +1,7 @@
+MSS.Variation.Repeated.lower (L : ℝ → ℝ) (A b : ℝ) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) (ha : 0 < A) (hb : 0 < b) (e : MSS.Variation.Repeated.increments L A b s)
+  (f : L b - L 0 = A) :
+  ∃ t,
+    MSS.Variation.Grid 0 t ∧
+      MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s) ≤ MSS.Variation.ν (MSS.Variation.slopes L 0 t)
+'MSS.Variation.Repeated.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

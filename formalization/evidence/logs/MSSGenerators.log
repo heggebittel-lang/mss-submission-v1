@@ -1,0 +1,8 @@
+MSS.BundleCone.generated_obstruction {m : ℕ} {C : (Fin m → ℝ) → Prop} {i : Fin m} (s : List (Fin m → ℝ))
+  (mem : ∀ g ∈ s, C g ∧ ∀ (j : Fin m), 0 ≤ g j)
+  (generated : ∀ (g : Fin m → ℝ), C g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s)
+  (fail : ¬∃ g, C g ∧ (∀ (j : Fin m), 0 ≤ g j) ∧ 0 < g i ∧ ∀ (j : Fin m), i < j → g j = 0) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (w : Fin m → ℝ), (∀ (j : Fin m), 0 < w j) → MSS.BundleCone.Tail i w < δ * w i → ¬MSS.BundleCone.Feasible C w
+'MSS.BundleCone.generated_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

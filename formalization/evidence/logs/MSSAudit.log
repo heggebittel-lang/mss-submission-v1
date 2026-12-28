@@ -1,0 +1,45 @@
+MSS.offer_gain {ι : Type} [DecidableEq ι] {A B C : ι} {γ q p r y : ℝ} (t : Trio A B C) (hq : 0 < q) (hp : 0 < p)
+  (hu : γ ≤ 1) (h : Pair γ q p r y) : Gain γ (offer A B C q p r y)
+MSS.levels {ι : Type} [DecidableEq ι] {A B C : ι} (t : Trio A B C) (q p r y : ℝ) :
+  have W := offer A B C q p r y;
+  W {A} = r ∧ W {A, B} = r + q ∧ W {A, C} = r + q + p ∧ W {B, C} = r + q + p + (q - y)
+MSS.key {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) {W : Finset ι → ℝ} (h : Gain γ W) :
+  W {B, C} - W {A, C} < W {A, B} - W {A} ∧ W {B, C} - W {A, C} + γ * W {A} ≤ W {A, B} - W {A}
+MSS.realize {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : Trio A B C) (hq : 0 < q) (hp : 0 < p)
+  (hu : γ ≤ 1) {r y : ℝ} (h : Pair γ q p r y) {R : ℝ → ℝ → ℝ → ℝ → Prop} (s : R (r / a) 1 1 ((q - y) / v)) :
+  Fits A B C γ a q p v R
+MSS.four {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : Trio A B C) (ha : 0 < a) (hq : 0 < q) (hp : 0 < p)
+  (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  (Fits A B C γ a q p v Up ↔ v < q) ∧ (Fits A B C γ a q p v Down ↔ γ * a < q) ∧ Fits A B C γ a q p v Plateau
+MSS.additive_iff {ι : Type} [DecidableEq ι] (W : Finset ι → ℝ) :
+  Gain 1 W ↔ ∃ x, (∀ (i : ι), 0 < x i) ∧ ∀ (S : Finset ι), W S = ∑ i ∈ S, x i
+MSS.forced_peak {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q v : ℝ} (t : Trio A B C) (ha : 0 < a) (hq : 0 < q)
+  (hv : 0 < v) (l : q ≤ γ * a) (u : q ≤ v) {W : Finset ι → ℝ} (h : Gain γ W) (z : W {A, C} < W {B, C}) :
+  W {A} / a < (W {A, B} - W {A}) / q ∧ (W {B, C} - W {A, C}) / v < (W {A, B} - W {A}) / q
+MSS.reject_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1) {b c d : ℝ}
+  (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) : Reject A B C γ a b c d ↔ b - a ≤ γ * a ∧ b - a ≤ d - c
+MSS.joint {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1)
+  {a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ : ℝ} (h : 0 < a₀) (aa : a₀ ≤ a₁) (ab : a₁ < b₀) (bb : b₀ ≤ b₁) (bc : b₁ < c₀) (cc : c₀ ≤ c₁)
+  (cd : c₁ < d₀) (dd : d₀ ≤ d₁) : Box A B C γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ ↔ b₁ - a₀ ≤ γ * a₀ ∧ b₁ - a₀ ≤ d₀ - c₁
+MSS.sam {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1) {ε : ℝ} (he : 0 ≤ ε)
+  (he' : ε < 1 / 2) :
+  Box A B C γ (2 - ε) (2 + ε) (3 - ε) (3 + ε) (4 - ε) (4 + ε) (6 - ε) (6 + ε) ↔
+    1 / 2 ≤ γ ∧ ε ≤ min ((2 * γ - 1) / (2 + γ)) (1 / 4)
+MSS.eight {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 < γ) (hu : γ ≤ 1) :
+  (∃ W, Gain γ W ∧ Ordered8 W A B C) ∧ ¬∃ W, Gain γ W ∧ Ordered8 W A B C ∧ BothRows W A B C γ
+MSS.prediction {ι : Type} [DecidableEq ι] {A B C : ι} {γ a b c d : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1)
+  (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) :
+  Fits A B C γ a (b - a) (c - b) (d - c) Up ∨ Fits A B C γ a (b - a) (c - b) (d - c) Down ↔
+    d < c + (b - a) ∨ γ * a < b - a
+'MSS.offer_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.forced_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.reject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.sam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]

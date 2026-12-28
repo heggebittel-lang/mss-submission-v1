@@ -1,0 +1,4 @@
+Counter({'E': 7532, 'F': 756, 'first': 172, 'second': 172, 'loop': 164, 'tie': 92})
+substitution checks 4968
+geometric spacing checks 2160
+Figure checks passed.

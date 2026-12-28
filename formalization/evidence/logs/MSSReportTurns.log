@@ -1,0 +1,15 @@
+MSS.Variation.reportTurns {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (Y : ι → ℝ → ℝ)
+  (observed : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) (startZero : ∀ (j : ι), Y j 0 = 0)
+  (h : ∀ (j : ι), MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j))) :
+  ∃ L,
+    (∀ (j : ι),
+        MSS.PL.Loss (L j) ∧
+          MSS.Variation.MaxTurns (L j) (MSS.Variation.ν (MSS.Variation.secantTarget (Y j) (D.nodes j)))) ∧
+      ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+'MSS.Variation.reportTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.cap_iff {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (γ : ℝ) (k : ℕ) :
+  MSS.Variation.FiniteCap D γ k ↔ MSS.Variation.CurveCap D γ k
+'MSS.Variation.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.identicalBudgets {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (γ : ℝ) :
+  {k | MSS.Variation.FiniteCap D γ k} = {k | MSS.Variation.CurveCap D γ k}
+'MSS.Variation.identicalBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]

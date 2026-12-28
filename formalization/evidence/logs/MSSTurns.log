@@ -1,0 +1,4 @@
+MSS.Variation.exactTurns (k : ℝ) (ps : List (ℝ × ℝ)) (hp : 0 < k) (h : MSS.PL.strictPoints 0 0 ps) :
+  MSS.Variation.MaxTurns (MSS.PL.interpolate 0 0 k ps)
+    (MSS.Variation.ν (MSS.Variation.slopes (MSS.PL.interpolate 0 0 k ps) 0 (List.map Prod.fst ps)))
+'MSS.Variation.exactTurns' depends on axioms: [propext, Classical.choice, Quot.sound]

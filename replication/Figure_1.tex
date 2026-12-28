@@ -1,0 +1,79 @@
+% Compile once with XeLaTeX.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.05in,bottom=1.04in,left=1.13in,right=1.13in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,enumitem,caption,titlesec}
+\usepackage[round,authoryear,sort]{natbib}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Yushang Cheng},pdftitle={What can compensation questions reveal about loss curvature?}}
+\pagestyle{plain}
+\hypersetup{hidelinks}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2.5ex plus .6ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{.7ex}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt plus .3pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
+\setlength{\emergencystretch}{2em}
+\linespread{1.085}
+\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=1.7em}
+\setlength{\textfloatsep}{15pt}
+\setlength{\intextsep}{13pt}
+\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=8000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cv}{\mathrm{cvx}}
+\newcommand{\ccv}{\mathrm{ccv}}
+\newcommand{\eg}{\varepsilon}
+\newcommand{\marg}[2]{W(#1\mid #2)}
+\newcommand{\Q}{\mathcal Q}
+
+\begin{document}\pagestyle{empty}\centering \begin{tikzpicture}[x=1.14cm,y=.365cm,>=Stealth,font=\small]
+\draw[->,navy] (0,0)--(6.65,0) node[below right,xshift=-5pt]{\footnotesize hours};
+\draw[->,navy] (0,0)--(0,11.65) node[above]{\footnotesize loss};
+\foreach \x/\y/\lab in {2/2/A,3/6/AB,4/8/AC,6/10/BC}{
+ \draw[faint,densely dashed](0,\y)--(\x,\y)--(\x,0);
+ \node[below] at (\x,0){\x};
+ \node[left] at (0,\y){\y};
+ \node[above left,inner sep=2pt] at (\x,\y){$\lab$};
+}
+\node[below left] at (0,0){0};
+\draw[very thick,sea] (0,0)--(2,2);
+\draw[very thick,rust] (2,2)--(3,6);
+\draw[very thick,sea] (3,6)--(4,8)--(6,10);
+\foreach \x/\y in {2/2,3/6,4/8,6/10}{\fill[navy](\x,\y)circle(2pt);}
+\begin{scope}[shift={(7.55,0)},x=.9cm,y=.78cm]
+\node[anchor=west,navy] at (-.28,5.05){\footnotesize Average loss per hour};
+\draw[navy](-.22,0)--(4.1,0);
+\foreach \x/\y/\lab/\col in {0/1/0--2/sea,1/4/2--3/rust,2/2/3--4/sea,3/1/4--6/sea}{
+ \fill[\col!83] (\x,0) rectangle +(0.69,\y);
+ \node[above] at (\x+.345,\y){\y};
+ \node[below,font=\scriptsize] at (\x+.345,0){\lab};
+}
+\end{scope}
+\end{tikzpicture}\end{document}

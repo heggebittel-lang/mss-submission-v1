@@ -1,0 +1,668 @@
+MSS.pair_test {a q p v γ : ℝ} (ha : 0 < a) (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  ((∃ r y, Pair γ q p r y ∧ r ≤ a ∧ v ≤ q - y) ↔ v < q) ∧ ((∃ r y, Pair γ q p r y ∧ a ≤ r ∧ q - y ≤ v) ↔ γ * a < q)
+MSS.necessary {a q v γ x b d : ℝ} (ha : 0 < a) (hx : 0 < x) (hd : 0 < d) (h : d < b) (hm : d + γ * x ≤ b) (hq : 0 < q) :
+  (b * v ≤ d * q → v < q) ∧ (b * a ≤ x * q → γ * a < q)
+MSS.tolerance {γ : ℝ} (hg : 0 ≤ γ) {ε : ℝ} (he : 0 ≤ ε) :
+  1 + 2 * ε ≤ γ * (2 - ε) ∧ 1 + 2 * ε ≤ 2 - 2 * ε ↔ 1 / 2 ≤ γ ∧ ε ≤ min ((2 * γ - 1) / (2 + γ)) (1 / 4)
+MSS.gap_inverse (q n d : ℕ) (hd : 0 < d) :
+  (d ≤ min (n - 3) ((2 * q + 1) / 3 - 3) ↔ d + 3 ≤ n ∧ d + 2 + (d + 3) / 2 + 1 ≤ q) ∧
+    (d ≤ min (n - 3) (2 * q / 3 - 2) ↔ d + 3 ≤ n ∧ d + 2 + (d + 3) / 2 ≤ q)
+MSS.corner {γ A B C D : ℝ} (hg : 0 ≤ γ) :
+  (∀ (a b c d : ℝ), A ≤ a → b ≤ B → c ≤ C → D ≤ d → b - a ≤ γ * a ∧ b - a ≤ d - c) ↔ B - A ≤ γ * A ∧ B - A ≤ D - C
+MSS.eight_conflict {x y z : ℝ} (hy : 0 < y) (h : x < y) (row₁ : 2 * y ≤ z) (row₂ : z ≤ 3 * x / 2) : False
+'MSS.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.eight_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.gap_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.offer_gain {ι : Type} [DecidableEq ι] {A B C : ι} {γ q p r y : ℝ} (t : Trio A B C) (hq : 0 < q) (hp : 0 < p)
+  (hu : γ ≤ 1) (h : Pair γ q p r y) : Gain γ (offer A B C q p r y)
+MSS.levels {ι : Type} [DecidableEq ι] {A B C : ι} (t : Trio A B C) (q p r y : ℝ) :
+  have W := offer A B C q p r y;
+  W {A} = r ∧ W {A, B} = r + q ∧ W {A, C} = r + q + p ∧ W {B, C} = r + q + p + (q - y)
+MSS.key {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) {W : Finset ι → ℝ} (h : Gain γ W) :
+  W {B, C} - W {A, C} < W {A, B} - W {A} ∧ W {B, C} - W {A, C} + γ * W {A} ≤ W {A, B} - W {A}
+MSS.realize {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : Trio A B C) (hq : 0 < q) (hp : 0 < p)
+  (hu : γ ≤ 1) {r y : ℝ} (h : Pair γ q p r y) {R : ℝ → ℝ → ℝ → ℝ → Prop} (s : R (r / a) 1 1 ((q - y) / v)) :
+  Fits A B C γ a q p v R
+MSS.four {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : Trio A B C) (ha : 0 < a) (hq : 0 < q) (hp : 0 < p)
+  (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  (Fits A B C γ a q p v Up ↔ v < q) ∧ (Fits A B C γ a q p v Down ↔ γ * a < q) ∧ Fits A B C γ a q p v Plateau
+MSS.additive_iff {ι : Type} [DecidableEq ι] (W : Finset ι → ℝ) :
+  Gain 1 W ↔ ∃ x, (∀ (i : ι), 0 < x i) ∧ ∀ (S : Finset ι), W S = ∑ i ∈ S, x i
+MSS.forced_peak {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q v : ℝ} (t : Trio A B C) (ha : 0 < a) (hq : 0 < q)
+  (hv : 0 < v) (l : q ≤ γ * a) (u : q ≤ v) {W : Finset ι → ℝ} (h : Gain γ W) (z : W {A, C} < W {B, C}) :
+  W {A} / a < (W {A, B} - W {A}) / q ∧ (W {B, C} - W {A, C}) / v < (W {A, B} - W {A}) / q
+MSS.reject_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1) {b c d : ℝ}
+  (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) : Reject A B C γ a b c d ↔ b - a ≤ γ * a ∧ b - a ≤ d - c
+MSS.joint {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1)
+  {a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ : ℝ} (h : 0 < a₀) (aa : a₀ ≤ a₁) (ab : a₁ < b₀) (bb : b₀ ≤ b₁) (bc : b₁ < c₀) (cc : c₀ ≤ c₁)
+  (cd : c₁ < d₀) (dd : d₀ ≤ d₁) : Box A B C γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ ↔ b₁ - a₀ ≤ γ * a₀ ∧ b₁ - a₀ ≤ d₀ - c₁
+MSS.sam {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1) {ε : ℝ} (he : 0 ≤ ε)
+  (he' : ε < 1 / 2) :
+  Box A B C γ (2 - ε) (2 + ε) (3 - ε) (3 + ε) (4 - ε) (4 + ε) (6 - ε) (6 + ε) ↔
+    1 / 2 ≤ γ ∧ ε ≤ min ((2 * γ - 1) / (2 + γ)) (1 / 4)
+MSS.eight {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 < γ) (hu : γ ≤ 1) :
+  (∃ W, Gain γ W ∧ Ordered8 W A B C) ∧ ¬∃ W, Gain γ W ∧ Ordered8 W A B C ∧ BothRows W A B C γ
+MSS.prediction {ι : Type} [DecidableEq ι] {A B C : ι} {γ a b c d : ℝ} (t : Trio A B C) (hg : 0 ≤ γ) (hu : γ ≤ 1)
+  (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) :
+  Fits A B C γ a (b - a) (c - b) (d - c) Up ∨ Fits A B C γ a (b - a) (c - b) (d - c) Down ↔
+    d < c + (b - a) ∨ γ * a < b - a
+'MSS.offer_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.forced_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.reject_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.sam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MSS.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.robust8 {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 < γ) (hu : γ ≤ 1) :
+  ∃ V,
+    Gain γ V ∧
+      Ordered8 V A B C ∧
+        ∀ (a b c d e f g h : ℝ),
+          Near a 1 →
+            Near b (1 + 1 / γ) →
+              Near c (2 + 1 / γ) →
+                Near d 1 →
+                  Near e (3 / 2) →
+                    Near f (5 / 2) →
+                      Near g 1 →
+                        Near h 2 →
+                          (0 < a ∧ a < b ∧ b < c ∧ 0 < d ∧ d < e ∧ e < f ∧ 0 < g ∧ g < h) ∧
+                            ¬∃ W,
+                                Gain γ W ∧
+                                  Ordered8 W A B C ∧
+                                    Mono3 (W {B} / a) ((W {C} - W {B}) / (b - a)) ((W {B, C} - W {C}) / (c - b)) ∧
+                                      Mono3 (W {A} / d) ((W {C} - W {A}) / (e - d)) ((W {A, C} - W {C}) / (f - e))
+'MSS.robust8' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Adjust.increase {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} (h : MSS.Gain 1 W) (i : ι) {v : ℝ} (hv : 0 ≤ v) :
+  MSS.Gain 1 (MSS.Adjust.bump W i v)
+'MSS.Adjust.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Adjust.relax {ι : Type} [DecidableEq ι] {γ : ℝ} {W : Finset ι → ℝ} (h : MSS.Gain 1 W) (hu : γ ≤ 1) : MSS.Gain γ W
+'MSS.Adjust.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Adjust.two {ι : Type} [DecidableEq ι] {a b : ℝ} {S T : Finset ι} (ha : 0 < a) (ab : a < b) (s : S.Nonempty)
+  (t : ¬T ⊆ S) : ∃ W, MSS.Gain 1 W ∧ W S = a ∧ W T = b
+'MSS.Adjust.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Adjust.three {ι : Type} [DecidableEq ι] {a b : ℝ} {S T R : Finset ι} (ha : 0 < a) (ab : a < b) (s : S.Nonempty)
+  (t : ¬T ⊆ S) (rs : ¬R ⊆ S) (rt : ¬R ⊆ T) : ∃ W, MSS.Gain 1 W ∧ W S = a ∧ W T = b ∧ b < W R
+'MSS.Adjust.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Adjust.mono {ι : Type} [DecidableEq ι] {γ : ℝ} {S T : Finset ι} {W : Finset ι → ℝ} (h : MSS.Gain γ W) (st : S ⊆ T) :
+  W S ≤ W T
+'MSS.Adjust.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.rowNecessary {P : Prop} {L : ℝ → ℝ} {x y z : ℝ} {d : MSS.Three.Row} (xz : x < z) (yz : y < z)
+  (h : MSS.Three.Good P L) (r : d.matchesAt x y z L) : d.order x y z ∧ (P → d.shape x y z)
+'MSS.Three.rowNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.bridge (D : MSS.Three.Data) (γ : ℝ) (P : Prop) :
+  MSS.Three.Behavior D γ P ↔ ∃ W, MSS.Gain γ W ∧ D.orders W ∧ (P → D.shapes W)
+'MSS.Three.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.equivalence (D : MSS.Three.Data) (γ : ℝ) :
+  MSS.Three.Behavior D γ False ∧ ¬MSS.Three.Behavior D γ True ↔ D.reject γ
+'MSS.Three.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.exactBehavior {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast {q | ∃ D, D.cost = q ∧ MSS.Three.Behavior D γ False ∧ ¬MSS.Three.Behavior D γ True} 8
+'MSS.Three.exactBehavior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.openBehavior {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (a b c d e f g h : ℝ) :
+  MSS.Near a 1 →
+    MSS.Near b (1 + 1 / γ) →
+      MSS.Near c (2 + 1 / γ) →
+        MSS.Near d 1 →
+          MSS.Near e (3 / 2) →
+            MSS.Near f (5 / 2) →
+              MSS.Near g 1 →
+                MSS.Near h 2 →
+                  have D := MSS.Three.design a b c d e f g h;
+                  D.cost = 8 ∧ MSS.Three.Behavior D γ False ∧ ¬MSS.Three.Behavior D γ True
+'MSS.Three.openBehavior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.openEight {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  ∃ V,
+    MSS.Gain γ V ∧
+      ∀ (a b c d e f g h : ℝ),
+        MSS.Near a 1 →
+          MSS.Near b (1 + 1 / γ) →
+            MSS.Near c (2 + 1 / γ) →
+              MSS.Near d 1 →
+                MSS.Near e (3 / 2) →
+                  MSS.Near f (5 / 2) →
+                    MSS.Near g 1 →
+                      MSS.Near h 2 →
+                        have D := MSS.Three.design a b c d e f g h;
+                        D.cost = 8 ∧ D.orders V ∧ D.reject γ
+'MSS.Three.openEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.minimum {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) : IsLeast {q | ∃ D, D.cost = q ∧ D.reject γ} 8
+'MSS.Three.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fixed_curve {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (γ σ : ℝ) :
+  MSS.PL.Fixed D γ σ ↔ ∃ W L, MSS.Gain γ W ∧ MSS.PL.CurveFit D W (fun x => σ) L
+'MSS.PL.fixed_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.depthOne {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (D : MSS.PL.Report ι) (h : MSS.PL.Permitted D γ False)
+  (s : ∀ (j : ι), (D.nodes j).length ≤ 1) (σ : ℝ) : MSS.PL.Fixed D γ σ
+'MSS.PL.depthOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fixedLower {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (D : MSS.PL.Report ι) (hu : γ ≤ 1)
+  (h : MSS.PL.Permitted D γ False) (hq : D.support.card ≤ 2) (σ : ℝ) : MSS.PL.Fixed D γ σ
+'MSS.PL.fixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.twoGoods {γ : ℝ} (D : MSS.PL.Report (Fin 2)) (h : MSS.PL.Permitted D γ False) (σ : ℝ) : MSS.PL.Fixed D γ σ
+'MSS.PL.twoGoods' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.attain {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} (hg : 0 ≤ γ) (hu : γ ≤ 1)
+  (l : r.b - r.a ≤ γ * r.a) (v : r.b - r.a ≤ r.d - r.c) :
+  MSS.PL.Permitted (F.data r) γ False ∧ ¬MSS.PL.Permitted (F.data r) γ True
+'MSS.PL.Four.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fourMinimum {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast (MSS.PL.RejectSizes ι γ) 4
+'MSS.PL.fourMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fourGoods {γ : ℝ} (n : ℕ) (hn : 4 ≤ n) (hg : 0 < γ) (hu : γ ≤ 1) : IsLeast (MSS.PL.RejectSizes (Fin n) γ) 4
+'MSS.PL.fourGoods' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.openFour {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} (hg : 0 < γ)
+  (hu : γ ≤ 1) (a : 1 - γ / 16 < r.a ∧ r.a < 1 + γ / 16) (b : 1 + γ / 2 - γ / 16 < r.b ∧ r.b < 1 + γ / 2 + γ / 16)
+  (c : 2 + γ / 2 - γ / 16 < r.c ∧ r.c < 2 + γ / 2 + γ / 16) (d : 4 + γ / 2 - γ / 16 < r.d ∧ r.d < 4 + γ / 2 + γ / 16) :
+  (F.data r).support.card = 4 ∧ MSS.PL.Permitted (F.data r) γ False ∧ ¬MSS.PL.Permitted (F.data r) γ True
+'MSS.PL.openFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.openCoordinates {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1)
+  {a b c d : ℝ} (ha : 1 - γ / 16 < a ∧ a < 1 + γ / 16) (hb : 1 + γ / 2 - γ / 16 < b ∧ b < 1 + γ / 2 + γ / 16)
+  (hc : 2 + γ / 2 - γ / 16 < c ∧ c < 2 + γ / 2 + γ / 16) (hd : 4 + γ / 2 - γ / 16 < d ∧ d < 4 + γ / 2 + γ / 16) :
+  ∃ t,
+    t.a = a ∧
+      t.b = b ∧
+        t.c = c ∧
+          t.d = d ∧
+            (F.data t).support.card = 4 ∧ MSS.PL.Permitted (F.data t) γ False ∧ ¬MSS.PL.Permitted (F.data t) γ True
+'MSS.PL.openCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.implemented_iff {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (γ : ℝ) (P : Prop) :
+  MSS.PL.Implemented D γ P ↔ MSS.PL.Permitted D γ P
+'MSS.PL.implemented_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.exactFour {γ : ℝ} (n : ℕ) (hn : 4 ≤ n) (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D γ False ∧ ¬MSS.PL.Implemented D γ True} 4
+'MSS.PL.exactFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.strictPoints_all_gt (b x : ℝ) (ps : List (ℝ × ℝ)) (h : MSS.PL.strictPoints b x ps) (p : ℝ × ℝ) :
+  p ∈ ps → b < p.1 ∧ x < p.2
+'MSS.PL.strictPoints_all_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.affinePiece_strictMono (b x s : ℝ) (hs : 0 < s) : StrictMono (MSS.PL.affinePiece b x s)
+'MSS.PL.affinePiece_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.affinePiece_continuous (b x s : ℝ) : Continuous (MSS.PL.affinePiece b x s)
+'MSS.PL.affinePiece_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.affinePiece_right (b x c y : ℝ) (hbc : b < c) : MSS.PL.affinePiece b x ((y - x) / (c - b)) c = y
+'MSS.PL.affinePiece_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.spliceAt_continuous (b : ℝ) (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) (hfg : f b = g b) :
+  Continuous (MSS.PL.spliceAt b f g)
+'MSS.PL.spliceAt_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.spliceAt_strictMono (b : ℝ) (f g : ℝ → ℝ) (hf : StrictMono f) (hg : StrictMono g) (hfg : f b = g b) :
+  StrictMono (MSS.PL.spliceAt b f g)
+'MSS.PL.spliceAt_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.interpolate_spec (b x s : ℝ) (ps : List (ℝ × ℝ)) (hs : 0 < s) (hps : MSS.PL.strictPoints b x ps) :
+  Continuous (MSS.PL.interpolate b x s ps) ∧
+    StrictMono (MSS.PL.interpolate b x s ps) ∧
+      MSS.PL.interpolate b x s ps b = x ∧ ∀ p ∈ ps, MSS.PL.interpolate b x s ps p.1 = p.2
+'MSS.PL.interpolate_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.construct {σ : ℝ} {ps : List (ℝ × ℝ)} (h : MSS.PL.Test σ ps) :
+  ∃ L, MSS.PL.Loss L ∧ MSS.PL.Fits L ps ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ * L t
+'MSS.PL.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.run_of_convex {L : ℝ → ℝ} {σ : ℝ} (c : ConvexOn ℝ (Set.Ici 0) fun t => σ * L t) (a b x y : ℝ) (ha : 0 ≤ a)
+  (ab : a < b) (ea : L a = x) (eb : L b = y) (ps : List (ℝ × ℝ)) (ts : MSS.PL.Times b ps) (v : MSS.PL.Fits L ps) :
+  MSS.PL.Run σ b y ((y - x) / (b - a)) ps
+'MSS.PL.run_of_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.strict_of_loss {L : ℝ → ℝ} (h : MSS.PL.Loss L) (b x : ℝ) (hb : 0 ≤ b) (e : L b = x) (ps : List (ℝ × ℝ))
+  (ts : MSS.PL.Times b ps) (v : MSS.PL.Fits L ps) : MSS.PL.strictPoints b x ps
+'MSS.PL.strict_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.finite_test {ps : List (ℝ × ℝ)} (ts : MSS.PL.Times 0 ps) (σ : ℝ) :
+  MSS.PL.Test σ ps ↔ ∃ L, MSS.PL.Loss L ∧ MSS.PL.Fits L ps ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ * L t
+'MSS.PL.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.directions (L : ℝ → ℝ) :
+  (∃ σ, (σ = 1 ∨ σ = -1) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ * L t) ↔
+    ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+'MSS.PL.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.diff {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) :
+  {F.A} ≠ {F.A, F.B} ∧
+    {F.A} ≠ {F.A, F.C} ∧
+      {F.A} ≠ {F.B, F.C} ∧ {F.A, F.B} ≠ {F.A, F.C} ∧ {F.A, F.B} ≠ {F.B, F.C} ∧ {F.A, F.C} ≠ {F.B, F.C}
+'MSS.PL.Four.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.answers {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) :
+  F.answer r {F.A} = r.a ∧ F.answer r {F.A, F.B} = r.b ∧ F.answer r {F.A, F.C} = r.c ∧ F.answer r {F.B, F.C} = r.d
+'MSS.PL.Four.answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.cost {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) :
+  (F.data r).support.card = 4
+'MSS.PL.Four.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.mix_insert {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} {x : ι → ℝ} {l : List ι} (h : MSS.Utility.Inc W)
+  (hx : MSS.Utility.Cube x) (i : ι) (ni : i ∉ l) (S : Finset ι) (ns : i ∉ S) :
+  MSS.Utility.mix W x l S < MSS.Utility.mix W x l (insert i S)
+'MSS.Utility.mix_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.mix_order {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} {x y : ι → ℝ} {l : List ι} (h : MSS.Utility.Inc W)
+  (hx : MSS.Utility.Cube x) (hy : MSS.Utility.Cube y) (xy : x ≤ y) (nd : l.Nodup) (S : Finset ι)
+  (dis : ∀ i ∈ l, i ∉ S) :
+  MSS.Utility.mix W x l S ≤ MSS.Utility.mix W y l S ∧
+    ∀ i ∈ l, x i < y i → MSS.Utility.mix W x l S < MSS.Utility.mix W y l S
+'MSS.Utility.mix_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.mix_cont {ι : Type} [DecidableEq ι] (W : Finset ι → ℝ) (l : List ι) (S : Finset ι) :
+  Continuous fun x => MSS.Utility.mix W x l S
+'MSS.Utility.mix_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.vertex {ι : Type} [DecidableEq ι] (W : Finset ι → ℝ) (T S : Finset ι) (l : List ι) :
+  MSS.Utility.mix W (fun i => if i ∈ T then 1 else 0) l S = W (S ∪ T ∩ l.toFinset)
+'MSS.Utility.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.unitPos {γ : ℝ} {W : MSS.Three.Values} (h : MSS.Gain γ W) (i : Fin 3) : 0 < W {i}
+'MSS.Three.unitPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.bundle {γ : ℝ} {W : MSS.Three.Values} (h : MSS.Gain γ W) (i j : Fin 3) (ij : i ≠ j) :
+  W {i} < W {i, j} ∧ W {j} < W {i, j}
+'MSS.Three.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.implement {γ : ℝ} (D : MSS.Three.Data) (hu : γ ≤ 1) (s : MSS.Three.Solved D.d D.e D.f) :
+  ∃ V, MSS.Gain γ V ∧ D.orders V ∧ D.shapes V
+'MSS.Three.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.lower {γ : ℝ} (D : MSS.Three.Data) (hu : γ ≤ 1) (h : D.reject γ) : 8 ≤ D.cost
+'MSS.Three.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.shared {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (σ : ι → ℝ) :
+  MSS.PL.FiniteFit D W σ ↔ ∃ L, MSS.PL.CurveFit D W σ L
+'MSS.PL.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.full {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) {W : Finset ι → ℝ} (σ : ι → ℝ)
+  (hw : MSS.Utility.Inc W) (zero : W ∅ = 0) : MSS.PL.FiniteFit D W σ ↔ MSS.PL.Realized D W σ
+'MSS.PL.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.goodSpecific {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (γ : ℝ) :
+  (∃ W σ, MSS.Gain γ W ∧ (∀ (j : ι), σ j = 1 ∨ σ j = -1) ∧ MSS.PL.FiniteFit D W σ) ↔
+    ∃ W σ, MSS.Gain γ W ∧ (∀ (j : ι), σ j = 1 ∨ σ j = -1) ∧ MSS.PL.Realized D W σ
+'MSS.PL.goodSpecific' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fixedGoods {γ σ : ℝ} (n : ℕ) (hn : 3 ≤ n) (hg : 0 < γ) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) :
+  IsLeast {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D γ False ∧ ¬MSS.PL.Fixed D γ σ} 3
+'MSS.PL.fixedGoods' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fixedOpen {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (hu : γ ≤ 1)
+  (s : σ = 1 ∨ σ = -1) :
+  ∃ mid δ,
+    0 < δ ∧
+      ∀ (a b c : ℝ),
+        1 - δ < a →
+          a < 1 + δ →
+            2 - δ < b →
+              b < 2 + δ →
+                mid - δ < c →
+                  c < mid + δ →
+                    ∃ r,
+                      r.a = a ∧
+                        r.b = b ∧
+                          r.c = c ∧
+                            (G.data r).support.card = 3 ∧
+                              MSS.PL.Implemented (G.data r) γ False ∧ ¬MSS.PL.Fixed (G.data r) γ σ
+'MSS.PL.fixedOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.twoSaturation {γ : ℝ} (D : MSS.PL.Report (Fin 2)) (h : MSS.PL.Implemented D γ False) :
+  MSS.PL.Implemented D γ True ∧ ∀ (σ : ℝ), MSS.PL.Fixed D γ σ
+'MSS.PL.twoSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.component_spec {x : ℝ} (hx : 0 < x) {L : ℝ → ℝ} (h : MSS.PL.Loss L) :
+  Continuous (MSS.PL.component x L) ∧
+    StrictMono (MSS.PL.component x L) ∧
+      MSS.PL.component x L 0 = 0 ∧ MSS.PL.component x L 1 = x ∧ ∀ (t : ℝ), 0 ≤ t → MSS.PL.component x L (-t) = -L t
+'MSS.PL.component_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.additiveRealization {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} (k : MSS.Gain 1 W) {L : ι → ℝ → ℝ}
+  (h : ∀ (i : ι), MSS.PL.Loss (L i)) :
+  ∃ u,
+    (∀ (i : ι),
+        Continuous (u i) ∧ StrictMono (u i) ∧ u i 0 = 0 ∧ u i 1 = W {i} ∧ ∀ (t : ℝ), 0 ≤ t → u i (-t) = -L i t) ∧
+      ∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → ∑ i, u i (MSS.Utility.trade S j t i) = W S - L j t
+'MSS.PL.additiveRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Same.tie {x y u v : ℝ} (h : MSS.Three.Same x y u v) (t : x = y) : u = v
+'MSS.Three.Same.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Same.swap {x y u v : ℝ} (h : MSS.Three.Same x y u v) : MSS.Three.Same y x v u
+'MSS.Three.Same.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Same.trans {x y u v s t : ℝ} (h : MSS.Three.Same x y u v) (k : MSS.Three.Same u v s t) :
+  MSS.Three.Same x y s t
+'MSS.Three.Same.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Row.adapt {d : MSS.Three.Row} {x y z u v : ℝ} (o : d.order x y z) (xz : x < z) (yz : y < z) (hu : 0 < u)
+  (hv : 0 < v) (s : 0 < d.l → 0 < d.r → MSS.Three.Same x y u v) : d.order u v (u + v)
+'MSS.Three.Row.adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Row.short {d : MSS.Three.Row} {x y u v : ℝ} (o : d.order x y (x + y)) (h : ¬d.full) (hu : 0 < u) (hv : 0 < v)
+  (s : 0 < d.l → 0 < d.r → MSS.Three.Same x y u v) (hx : 0 < x) (hy : 0 < y) : d.ok u v
+'MSS.Three.Row.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Row.count (d : MSS.Three.Row) : d.full ↔ d.cost = 3
+'MSS.Three.Row.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Row.small {x y u v : ℝ} (d : MSS.Three.Row) (h : d.cost ≤ 1) (hx : 0 < x) (hy : 0 < y)
+  (o : d.order x y (x + y)) (hu : 0 < u) (hv : 0 < v) : d.ok u v
+'MSS.Three.Row.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.proportional {d : MSS.Three.Row} {x y : ℝ} (o : d.order x y (x + y)) (h : d.full) (hx : 0 < x) (hy : 0 < y)
+  {k : ℝ} (hk : 0 < k) :
+  have u := k * d.l;
+  have v := k * d.r;
+  0 < u ∧ 0 < v ∧ MSS.Three.Same x y u v ∧ d.ok u v
+'MSS.Three.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.triple {P : Prop} {a b c x y z : ℝ} (ha : 0 < a) (ab : a < b) (bc : b < c) (hx : 0 < x) (xy : x < y)
+  (yz : y < z) (r : P → MSS.Mono3 (x / a) ((y - x) / (b - a)) ((z - y) / (c - b))) :
+  ∃ L, MSS.Three.Good P L ∧ L a = x ∧ L b = y ∧ L c = z
+'MSS.Three.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.rowConstruct {P : Prop} {x y z : ℝ} (d : MSS.Three.Row) (hx : 0 < x) (hy : 0 < y) (xz : x < z) (yz : y < z)
+  (o : d.order x y z) (s : P → d.shape x y z) : ∃ L, MSS.Three.Good P L ∧ d.matchesAt x y z L
+'MSS.Three.rowConstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Solved.rot {d e f : MSS.Three.Row} (h : MSS.Three.Solved d e f) : MSS.Three.Solved e f d
+'MSS.Three.Solved.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.seven {d e f : MSS.Three.Row} {x y z : ℝ} (budget : d.cost + e.cost + f.cost ≤ 7) (hx : 0 < x) (hy : 0 < y)
+  (hz : 0 < z) (a : d.order x y (x + y)) (b : e.order y z (y + z)) (c : f.order z x (z + x)) : MSS.Three.Solved d e f
+'MSS.Three.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.affine_conv (σ b x s : ℝ) : ConvexOn ℝ Set.univ fun t => σ * MSS.PL.affinePiece b x s t
+'MSS.PL.affine_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.envelope (σ b x s : ℝ) (ps : List (ℝ × ℝ)) (h : MSS.PL.strictPoints b x ps) (r : MSS.PL.Run σ b x s ps) :
+  (ConvexOn ℝ Set.univ fun t => σ * MSS.PL.interpolate b x s ps t) ∧
+    (∀ t ≤ b, σ * MSS.PL.interpolate b x s ps t ≤ σ * MSS.PL.affinePiece b x s t) ∧
+      ∀ t ≥ b, σ * MSS.PL.affinePiece b x s t ≤ σ * MSS.PL.interpolate b x s ps t
+'MSS.PL.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.unbounded (b x s : ℝ) (ps : List (ℝ × ℝ)) (hs : 0 < s) (h : MSS.PL.strictPoints b x ps) (M : ℝ) :
+  ∃ t, b < t ∧ M < MSS.PL.interpolate b x s ps t
+'MSS.PL.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Report.mem {ι : Type} [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (S : Finset ι) :
+  (j, S) ∈ D.support ↔ ∃ t, D.asks j S t
+'MSS.PL.Report.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.permitted_iff {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (γ : ℝ) :
+  MSS.PL.Permitted D γ True ↔ ∃ W σ, MSS.Gain γ W ∧ (∀ (j : ι), σ j = 1 ∨ σ j = -1) ∧ MSS.PL.Realized D W σ
+'MSS.PL.permitted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.threeLower {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (D : MSS.PL.Report ι) (hu : γ ≤ 1)
+  (hq : D.support.card ≤ 3) (h : MSS.PL.Permitted D γ False) : MSS.PL.Permitted D γ True
+'MSS.PL.threeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.ne {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) :
+  {G.A} ≠ {G.B} ∧ {G.A} ≠ {G.A, G.B} ∧ {G.B} ≠ {G.A, G.B}
+'MSS.PL.Gifts.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.count {ι : Type} [DecidableEq ι] [Fintype ι] (G : MSS.PL.Gifts ι) (r : MSS.PL.Times3) :
+  (G.data r).support.card = 3
+'MSS.PL.Gifts.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.consistent {ι : Type} [DecidableEq ι] {γ : ℝ} (G : MSS.PL.Gifts ι) (r : MSS.PL.Times3) (hu : γ ≤ 1) :
+  MSS.PL.Permitted (G.data r) γ False
+'MSS.PL.Gifts.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.exclude {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (G : MSS.PL.Gifts ι) (r : MSS.PL.Times3)
+  (e : σ = 1 ∧ r.a < r.c - r.b ∨ σ = -1 ∧ r.c - r.b < γ * r.a) : ¬MSS.PL.Fixed (G.data r) γ σ
+'MSS.PL.Gifts.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.fixedExact {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (hu : γ ≤ 1)
+  (s : σ = 1 ∨ σ = -1) : IsLeast {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D γ False ∧ ¬MSS.PL.Fixed D γ σ} 3
+'MSS.PL.fixedExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.continuous_U {ι : Type} [DecidableEq ι] [Fintype ι] {L : ι → ℝ → ℝ} (W : Finset ι → ℝ)
+  (c : ∀ (i : ι), ContinuousOn (L i) (Set.Ici 0)) : Continuous (MSS.Utility.U W L)
+'MSS.Utility.continuous_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.strict_U {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} {L : ι → ℝ → ℝ} (h : MSS.Utility.Inc W)
+  (h0 : W ∅ = 0) (s : ∀ (i : ι), StrictMonoOn (L i) (Set.Ici 0)) : StrictMono (MSS.Utility.U W L)
+'MSS.Utility.strict_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.at_trade {ι : Type} [DecidableEq ι] [Fintype ι] {L : ι → ℝ → ℝ} (W : Finset ι → ℝ)
+  (h : ∀ (i : ι), L i 0 = 0) (S : Finset ι) (j : ι) (hj : j ∉ S) {t : ℝ} (ht : 0 ≤ t) :
+  MSS.Utility.U W L (MSS.Utility.trade S j t) = W S - L j t
+'MSS.Utility.at_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.implementation {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} {L : ι → ℝ → ℝ}
+  (h : MSS.Utility.Inc W) (h0 : W ∅ = 0) (zero : ∀ (i : ι), L i 0 = 0) (c : ∀ (i : ι), ContinuousOn (L i) (Set.Ici 0))
+  (s : ∀ (i : ι), StrictMonoOn (L i) (Set.Ici 0)) :
+  ∃ u,
+    Continuous u ∧
+      StrictMono u ∧ u 0 = 0 ∧ ∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t
+'MSS.Utility.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Space.noSingle {ι : Type} [DecidableEq ι] [Fintype ι] (γ : ℝ) (hu : γ ≤ 1) :
+  {q |
+      ∃ D,
+        MSS.Space.Single D ∧
+          D.support.card = q ∧
+            MSS.PL.Implemented D γ False ∧
+              (¬MSS.PL.Fixed D γ 1 ∨ ¬MSS.PL.Fixed D γ (-1) ∨ ¬MSS.PL.Implemented D γ True)} =
+    ∅
+'MSS.Space.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.noZero {ι : Type} [DecidableEq ι] [Fintype ι] :
+  {q |
+      ∃ D,
+        D.support.card = q ∧ MSS.PL.Implemented D 0 False ∧ (¬MSS.PL.Fixed D 0 (-1) ∨ ¬MSS.PL.Implemented D 0 True)} =
+    ∅
+'MSS.Space.noZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zero (σ k : ℝ) : MSS.Space.scale σ k 0 = 0
+'MSS.Space.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.increasing {σ k : ℝ} (s : σ = 1 ∨ σ = -1) (h : 0 < k) : StrictMono (MSS.Space.scale σ k)
+'MSS.Space.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.big {x y : ℝ} (lt : x < y) (A B : ℝ) (hb : 0 < B) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, A * Real.exp (k * x) ≤ B * (Real.exp (k * y) - Real.exp (k * x))
+'MSS.Space.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.adjacent {a b c x y z σ : ℝ} (ab : a < b) (bc : b < c) (xy : x < y) (yz : y < z) (s : σ = 1 ∨ σ = -1) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    σ * ((MSS.Space.scale σ k y - MSS.Space.scale σ k x) / (b - a)) ≤
+      σ * ((MSS.Space.scale σ k z - MSS.Space.scale σ k y) / (c - b))
+'MSS.Space.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.run {σ : ℝ} (s : σ = 1 ∨ σ = -1) (L : ℝ → ℝ) (h : MSS.PL.Loss L) (a b : ℝ) (ha : 0 ≤ a) (ab : a < b)
+  (ts : List ℝ) (ord : MSS.PL.Times b (List.map (fun t => (t, L t)) ts)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    MSS.PL.Run σ b (MSS.Space.scale σ k (L b)) ((MSS.Space.scale σ k (L b) - MSS.Space.scale σ k (L a)) / (b - a))
+      (List.map (fun t => (t, MSS.Space.scale σ k (L t))) ts)
+'MSS.Space.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.test {σ : ℝ} (s : σ = 1 ∨ σ = -1) (L : ℝ → ℝ) (h : MSS.PL.Loss L) (ts : List ℝ)
+  (ord : MSS.PL.Times 0 (List.map (fun t => (t, L t)) ts)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, MSS.PL.Test σ (List.map (fun t => (t, MSS.Space.scale σ k (L t))) ts)
+'MSS.Space.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.incMono {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} (h : MSS.Utility.Inc W) {S T : Finset ι} (st : S ⊆ T) :
+  W S ≤ W T
+'MSS.Space.incMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.submodular {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} (h : MSS.Utility.Inc W) (hz : W ∅ = 0) :
+  ∀ᶠ (k : ℝ) in Filter.atTop, MSS.Gain 0 fun S => MSS.Space.scale (-1) k (W S)
+'MSS.Space.submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.weaken {ι : Type} [DecidableEq ι] {γ : ℝ} {D : MSS.PL.Report ι} (h : MSS.PL.Permitted D γ False) :
+  MSS.Space.Consistent D
+'MSS.Space.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.simultaneous {ι : Type} [Fintype ι] {σ : ℝ} (D : MSS.PL.Report ι) (s : σ = 1 ∨ σ = -1) {L : ι → ℝ → ℝ}
+  (m : ∀ (j : ι), MSS.PL.Loss (L j)) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    ∀ (j : ι), MSS.PL.Test σ (List.map (fun t => (t, MSS.Space.scale σ k (L j t))) (D.nodes j))
+'MSS.Space.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.singleton {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (D : MSS.PL.Report ι) (u : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) : MSS.PL.Fixed D γ σ
+'MSS.Space.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zeroConcave {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  MSS.PL.Fixed D 0 (-1)
+'MSS.Space.zeroConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.free_of_fixed {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} {D : MSS.PL.Report ι} (s : σ = 1 ∨ σ = -1)
+  (f : MSS.PL.Fixed D γ σ) : MSS.PL.Implemented D γ True
+'MSS.Space.free_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.singleBoth {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (D : MSS.PL.Report ι) (u : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D) (hu : γ ≤ 1) : MSS.PL.Fixed D γ 1 ∧ MSS.PL.Fixed D γ (-1) ∧ MSS.PL.Implemented D γ True
+'MSS.Space.singleBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.zeroSaturation {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  MSS.PL.Fixed D 0 (-1) ∧ MSS.PL.Implemented D 0 True
+'MSS.Space.zeroSaturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.positiveFloor {ι : Type} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ} (h : MSS.Gain 0 W) :
+  ∃ γ, 0 < γ ∧ γ ≤ 1 ∧ MSS.Gain γ W
+'MSS.Space.positiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.endogenous {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Consistent D) :
+  ∃ γ, 0 < γ ∧ γ ≤ 1 ∧ MSS.PL.Fixed D γ (-1)
+'MSS.Space.endogenous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Space.convexZero {ι : Type} [DecidableEq ι] [Fintype ι] (G : MSS.PL.Gifts ι) :
+  IsLeast {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D 0 False ∧ ¬MSS.PL.Fixed D 0 1} 3
+'MSS.Space.convexZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.jump (a : Option Bool) (b : Bool) (s : List Bool) :
+  MSS.Variation.count a s ≤ MSS.Variation.cost a b + MSS.Variation.count (some b) s
+'MSS.Variation.jump' depends on axioms: [propext, Quot.sound]
+MSS.Variation.count_sub {s t : List Bool} (h : s.Sublist t) (a : Option Bool) :
+  MSS.Variation.count a s ≤ MSS.Variation.count a t
+'MSS.Variation.count_sub' depends on axioms: [propext, Quot.sound]
+MSS.Variation.triangle (x y z : ℝ) : (MSS.Variation.edge x z).Sublist (MSS.Variation.edge x y ++ MSS.Variation.edge y z)
+'MSS.Variation.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.erase (p : List ℝ) (y : ℝ) (l : List ℝ) :
+  (MSS.Variation.signs (p ++ l)).Sublist (MSS.Variation.signs (p ++ y :: l))
+'MSS.Variation.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.splitEdge {x m y : ℝ} (h : MSS.Variation.Between x m y) (l : List Bool) (a : Option Bool) :
+  MSS.Variation.count a (MSS.Variation.edge x m ++ (MSS.Variation.edge m y ++ l)) =
+    MSS.Variation.count a (MSS.Variation.edge x y ++ l)
+'MSS.Variation.splitEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.refineEdge {x m y : ℝ} (h : MSS.Variation.Between x m y) (p l : List ℝ) (a : Option Bool) :
+  MSS.Variation.count a (MSS.Variation.signs (p ++ x :: m :: y :: l)) =
+    MSS.Variation.count a (MSS.Variation.signs (p ++ x :: y :: l))
+'MSS.Variation.refineEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.merge {x m y : ℝ} (h : MSS.Variation.Between x m y) (p l : List ℝ) :
+  MSS.Variation.ν (p ++ m :: l) ≤ MSS.Variation.ν (p ++ x :: y :: l)
+'MSS.Variation.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.mass_pos {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s) : 0 < MSS.Variation.mass s
+'MSS.Variation.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.avg_between {p : MSS.Variation.Entry} {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s)
+  (hp : 0 < p.2) : MSS.Variation.Between p.1 (MSS.Variation.avg (p :: s)) (MSS.Variation.avg s)
+'MSS.Variation.avg_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.compress {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s) (p l : List ℝ) :
+  MSS.Variation.ν (p ++ MSS.Variation.avg s :: l) ≤ MSS.Variation.ν (p ++ (List.map Prod.fst s ++ l))
+'MSS.Variation.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.blocks_prefix {s b : List ℝ} (h : MSS.Variation.Blocks s b) (p : List ℝ) :
+  MSS.Variation.ν (p ++ b) ≤ MSS.Variation.ν (p ++ s)
+'MSS.Variation.blocks_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.averages {s b : List ℝ} (h : MSS.Variation.Blocks s b) : MSS.Variation.ν b ≤ MSS.Variation.ν s
+'MSS.Variation.averages' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Interval.realize {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  (h : MSS.Interval.System D γ σ) : MSS.Interval.Feasible D γ σ
+'MSS.Interval.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.rescale {ι : Type} [DecidableEq ι] (γ : ℝ) {W : Finset ι → ℝ} (g : MSS.Gain γ W) {r : ℝ} (hr : 0 < r) :
+  MSS.Gain γ fun S => r * W S
+'MSS.Interval.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.scaleLoss {L : ℝ → ℝ} (h : MSS.PL.Loss L) {r : ℝ} (hr : 0 < r) : MSS.PL.Loss fun t => r * L t
+'MSS.Interval.scaleLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.endpoint_iff {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  [Nonempty ι] : MSS.Interval.System D γ σ ↔ MSS.Interval.Feasible D γ σ
+'MSS.Interval.endpoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.downward {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ) {δ : ℝ}
+  (l : δ ≤ γ) (h : MSS.Interval.System D γ σ) : MSS.Interval.System D δ σ
+'MSS.Interval.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.independent {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) [Nonempty ι] :
+  (∃ τ, (∀ (i : ι), τ i = 1 ∨ τ i = -1) ∧ MSS.Interval.System D γ τ) ↔
+    ∃ τ, (∀ (i : ι), τ i = 1 ∨ τ i = -1) ∧ MSS.Interval.Feasible D γ τ
+'MSS.Interval.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Unit.identified {ι : Type} [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (A : MSS.Unit.Augmented D j)
+  (h : ∃ v, MSS.Unit.Representation D j v) :
+  ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ↔
+      MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) (some j) none) ∧
+    ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) ↔
+        MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) none (some j)) ∧
+      ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) = v none) ↔
+        MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none ∧
+          MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j))
+'MSS.Unit.identified' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.incomparable {ι : Type} [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (A : MSS.Unit.Augmented D j)
+  {v : Option ι → ℝ} (h : MSS.Unit.Representation D j v) (a : ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none)
+  (b : ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j)) :
+  (∃ u, MSS.Unit.Representation D j u ∧ u (some j) < u none) ∧
+    (∃ u, MSS.Unit.Representation D j u ∧ u none < u (some j)) ∧
+      ∃ u, MSS.Unit.Representation D j u ∧ u (some j) = u none
+'MSS.Unit.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.coarse (L : ℝ → ℝ) {s t : List ℝ} (h : s.Sublist t) {a : ℝ} (g : MSS.Variation.Grid a t) :
+  MSS.Variation.ν (MSS.Variation.slopes L a s) ≤ MSS.Variation.ν (MSS.Variation.slopes L a t)
+'MSS.Variation.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Unit.reportIdentification {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι)
+  (s : MSS.Space.Single D) (h : MSS.Space.Consistent D) :
+  ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ↔
+      MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) (some j) none) ∧
+    ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) ↔
+        MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) none (some j)) ∧
+      ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) = v none) ↔
+        MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none ∧
+          MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j))
+'MSS.Unit.reportIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.additive {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (h : MSS.Space.Single D)
+  {v : Option ι → ℝ} (r : MSS.Unit.Representation D j v) :
+  ∃ W L u,
+    MSS.Gain 1 W ∧
+      (∀ (i : ι), MSS.PL.Loss (L i) ∧ W {i} = v (some i)) ∧
+        L j 1 = v none ∧
+          (∀ (i : ι), Continuous (u i) ∧ StrictMono (u i) ∧ u i 0 = 0 ∧ u i 1 = v (some i)) ∧
+            ∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → ∑ i, u i (MSS.Utility.trade S p t i) = 0
+'MSS.Unit.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.augment {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (h : MSS.Space.Single D) :
+  MSS.Unit.Augmented D j
+'MSS.Unit.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.sufficiency {m : ℕ} {C : (Fin m → ℝ) → Prop}
+  (closed : ∀ (g h : Fin m → ℝ), C g → C h → ∀ (c : ℝ), 0 ≤ c → C fun j => g j + c * h j)
+  (base : ∃ g, C g ∧ ∀ (i : Fin m), 0 < g i) (rays : MSS.BundleCone.Rays C) (w : Fin m → ℝ)
+  (positive : ∀ (i : Fin m), 0 < w i) : MSS.BundleCone.Feasible C w
+'MSS.BundleCone.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.obstruction {m : ℕ} {C : (Fin m → ℝ) → Prop} {i : Fin m} {δ : ℝ}
+  (b : ∀ (g : Fin m → ℝ), C g → δ * g i ≤ MSS.BundleCone.Tail i g) (w : Fin m → ℝ) (positive : ∀ (j : Fin m), 0 < w j)
+  (narrow : MSS.BundleCone.Tail i w < δ * w i) : ¬MSS.BundleCone.Feasible C w
+'MSS.BundleCone.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.generated_obstruction {m : ℕ} {C : (Fin m → ℝ) → Prop} {i : Fin m} (s : List (Fin m → ℝ))
+  (mem : ∀ g ∈ s, C g ∧ ∀ (j : Fin m), 0 ≤ g j)
+  (generated : ∀ (g : Fin m → ℝ), C g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s)
+  (fail : ¬∃ g, C g ∧ (∀ (j : Fin m), 0 ≤ g j) ∧ 0 < g i ∧ ∀ (j : Fin m), i < j → g j = 0) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (w : Fin m → ℝ), (∀ (j : Fin m), 0 < w j) → MSS.BundleCone.Tail i w < δ * w i → ¬MSS.BundleCone.Feasible C w
+'MSS.BundleCone.generated_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.exactTurns (k : ℝ) (ps : List (ℝ × ℝ)) (hp : 0 < k) (h : MSS.PL.strictPoints 0 0 ps) :
+  MSS.Variation.MaxTurns (MSS.PL.interpolate 0 0 k ps)
+    (MSS.Variation.ν (MSS.Variation.slopes (MSS.PL.interpolate 0 0 k ps) 0 (List.map Prod.fst ps)))
+'MSS.Variation.exactTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.reportTurns {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (Y : ι → ℝ → ℝ)
+  (observed : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) (startZero : ∀ (j : ι), Y j 0 = 0)
+  (h : ∀ (j : ι), MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j))) :
+  ∃ L,
+    (∀ (j : ι),
+        MSS.PL.Loss (L j) ∧
+          MSS.Variation.MaxTurns (L j) (MSS.Variation.ν (MSS.Variation.secantTarget (Y j) (D.nodes j)))) ∧
+      ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+'MSS.Variation.reportTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.cap_iff {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (γ : ℝ) (k : ℕ) :
+  MSS.Variation.FiniteCap D γ k ↔ MSS.Variation.CurveCap D γ k
+'MSS.Variation.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.identicalBudgets {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (γ : ℝ) :
+  {k | MSS.Variation.FiniteCap D γ k} = {k | MSS.Variation.CurveCap D γ k}
+'MSS.Variation.identicalBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.Repeated.lower (L : ℝ → ℝ) (A b : ℝ) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) (ha : 0 < A) (hb : 0 < b) (e : MSS.Variation.Repeated.increments L A b s)
+  (f : L b - L 0 = A) :
+  ∃ t,
+    MSS.Variation.Grid 0 t ∧
+      MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s) ≤ MSS.Variation.ν (MSS.Variation.slopes L 0 t)
+'MSS.Variation.Repeated.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.Repeated.witness (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  ∃ L,
+    MSS.PL.Loss L ∧
+      L b = 1 ∧
+        MSS.Variation.Repeated.increments L 1 b s ∧
+          MSS.Variation.MaxTurns L (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.concaveCriterion {m : ℕ} {C : (Fin m → ℝ) → Prop}
+  (closed : ∀ (g h : Fin m → ℝ), C g → C h → ∀ (c : ℝ), 0 ≤ c → C fun j => g j + c * h j)
+  (base : ∃ g, C g ∧ ∀ (i : Fin m), 0 < g i) (s : List (Fin m → ℝ)) (mem : ∀ g ∈ s, C g ∧ ∀ (j : Fin m), 0 ≤ g j)
+  (generated : ∀ (g : Fin m → ℝ), C g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s) :
+  (∀ (w : Fin m → ℝ), (∀ (i : Fin m), 0 < w i) → MSS.BundleCone.Feasible C w) ↔ MSS.BundleCone.Rays C
+'MSS.BundleCone.concaveCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.convexSufficient {ι : Type} [DecidableEq ι] (S : ℕ → Finset ι) (m : ℕ) (fresh : MSS.BundleCone.Fresh S m)
+  (w : ℕ → ℝ) (pos : ∀ (i : ℕ), 0 < w i) : MSS.BundleCone.ConvexFeasible S m w
+'MSS.BundleCone.convexSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.Repeated.minimum (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  IsLeast (MSS.Variation.Repeated.Budgets b s) (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.commonGrid {s t : List ℝ} {a : ℝ} (hs : MSS.Variation.Grid a s) (ht : MSS.Variation.Grid a t) :
+  ∃ u, MSS.Variation.Grid a u ∧ s.Sublist u ∧ t.Sublist u
+'MSS.Variation.commonGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.refinedProfile (a x k : ℝ) (ps : List (ℝ × ℝ)) (hp : 0 < k) (strict : MSS.PL.strictPoints a x ps)
+  (s : List ℝ) (g : MSS.Variation.Grid a s) (covers : ∀ p ∈ ps, p.1 ∈ s) (previous : ℝ) :
+  MSS.Variation.steps previous
+      (MSS.Variation.slopes (MSS.PL.interpolate a x k ps) a s ++ [MSS.Variation.tailSlope a x k ps]) =
+    MSS.Variation.steps previous (MSS.Variation.profile a x k ps)
+'MSS.Variation.refinedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.forceStrict {V : Type} [Fintype V] {G : MSS.Unit.Graph V} {u : V → ℝ} (h : MSS.Unit.Fits G u) {x y : V} :
+  (∀ (v : V → ℝ), MSS.Unit.Fits G v → v x < v y) ↔ MSS.Unit.StrictPath G x y
+'MSS.Unit.forceStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.forceEqual {V : Type} {G : MSS.Unit.Graph V} {u : V → ℝ} (h : MSS.Unit.Fits G u) {x y : V} :
+  (∀ (v : V → ℝ), MSS.Unit.Fits G v → v x = v y) ↔ MSS.Unit.Reach G x y ∧ MSS.Unit.Reach G y x
+'MSS.Unit.forceEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.Repeated.menuMinimum (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  IsLeast (MSS.Variation.Repeated.MenuBudgets b s) (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.menuMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.convexCriterion {ι : Type} [DecidableEq ι] (S : ℕ → Finset ι) (m : ℕ) (s : S 0 = ∅) :
+  (∀ (w : ℕ → ℝ), (∀ (i : ℕ), 0 < w i) → MSS.BundleCone.ConvexFeasible S m w) ↔ MSS.BundleCone.Fresh S m
+'MSS.BundleCone.convexCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Unit.quotientPath {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) {a b : Option ι}
+  (h : MSS.Space.Consistent D) :
+  MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) a b ↔
+    MSS.Unit.Reach (MSS.Unit.reportGraph D j) a b ∧ ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) b a
+'MSS.Unit.quotientPath' depends on axioms: [propext, Classical.choice, Quot.sound]

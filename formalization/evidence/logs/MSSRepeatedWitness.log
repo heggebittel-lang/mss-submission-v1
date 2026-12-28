@@ -1,0 +1,8 @@
+MSS.Variation.Repeated.witness (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  ∃ L,
+    MSS.PL.Loss L ∧
+      L b = 1 ∧
+        MSS.Variation.Repeated.increments L 1 b s ∧
+          MSS.Variation.MaxTurns L (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

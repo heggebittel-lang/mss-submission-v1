@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/formalization/_build/
+*.olean
+*.ilean
+*.aux
+*.synctex.gz

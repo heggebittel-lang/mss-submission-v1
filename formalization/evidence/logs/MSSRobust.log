@@ -1,0 +1,20 @@
+MSS.robust8 {ι : Type} [DecidableEq ι] {A B C : ι} {γ : ℝ} (t : Trio A B C) (hg : 0 < γ) (hu : γ ≤ 1) :
+  ∃ V,
+    Gain γ V ∧
+      Ordered8 V A B C ∧
+        ∀ (a b c d e f g h : ℝ),
+          Near a 1 →
+            Near b (1 + 1 / γ) →
+              Near c (2 + 1 / γ) →
+                Near d 1 →
+                  Near e (3 / 2) →
+                    Near f (5 / 2) →
+                      Near g 1 →
+                        Near h 2 →
+                          (0 < a ∧ a < b ∧ b < c ∧ 0 < d ∧ d < e ∧ e < f ∧ 0 < g ∧ g < h) ∧
+                            ¬∃ W,
+                                Gain γ W ∧
+                                  Ordered8 W A B C ∧
+                                    Mono3 (W {B} / a) ((W {C} - W {B}) / (b - a)) ((W {B, C} - W {C}) / (c - b)) ∧
+                                      Mono3 (W {A} / d) ((W {C} - W {A}) / (e - d)) ((W {A, C} - W {C}) / (f - e))
+'MSS.robust8' depends on axioms: [propext, Classical.choice, Quot.sound]

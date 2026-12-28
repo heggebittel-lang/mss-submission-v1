@@ -1,0 +1,35 @@
+MSS.Variation.jump (a : Option Bool) (b : Bool) (s : List Bool) :
+  MSS.Variation.count a s ≤ MSS.Variation.cost a b + MSS.Variation.count (some b) s
+'MSS.Variation.jump' depends on axioms: [propext, Quot.sound]
+MSS.Variation.count_sub {s t : List Bool} (h : s.Sublist t) (a : Option Bool) :
+  MSS.Variation.count a s ≤ MSS.Variation.count a t
+'MSS.Variation.count_sub' depends on axioms: [propext, Quot.sound]
+MSS.Variation.triangle (x y z : ℝ) : (MSS.Variation.edge x z).Sublist (MSS.Variation.edge x y ++ MSS.Variation.edge y z)
+'MSS.Variation.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.erase (p : List ℝ) (y : ℝ) (l : List ℝ) :
+  (MSS.Variation.signs (p ++ l)).Sublist (MSS.Variation.signs (p ++ y :: l))
+'MSS.Variation.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.splitEdge {x m y : ℝ} (h : MSS.Variation.Between x m y) (l : List Bool) (a : Option Bool) :
+  MSS.Variation.count a (MSS.Variation.edge x m ++ (MSS.Variation.edge m y ++ l)) =
+    MSS.Variation.count a (MSS.Variation.edge x y ++ l)
+'MSS.Variation.splitEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.refineEdge {x m y : ℝ} (h : MSS.Variation.Between x m y) (p l : List ℝ) (a : Option Bool) :
+  MSS.Variation.count a (MSS.Variation.signs (p ++ x :: m :: y :: l)) =
+    MSS.Variation.count a (MSS.Variation.signs (p ++ x :: y :: l))
+'MSS.Variation.refineEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.merge {x m y : ℝ} (h : MSS.Variation.Between x m y) (p l : List ℝ) :
+  MSS.Variation.ν (p ++ m :: l) ≤ MSS.Variation.ν (p ++ x :: y :: l)
+'MSS.Variation.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.mass_pos {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s) : 0 < MSS.Variation.mass s
+'MSS.Variation.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.avg_between {p : MSS.Variation.Entry} {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s)
+  (hp : 0 < p.2) : MSS.Variation.Between p.1 (MSS.Variation.avg (p :: s)) (MSS.Variation.avg s)
+'MSS.Variation.avg_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.compress {s : List MSS.Variation.Entry} (h : MSS.Variation.Valid s) (p l : List ℝ) :
+  MSS.Variation.ν (p ++ MSS.Variation.avg s :: l) ≤ MSS.Variation.ν (p ++ (List.map Prod.fst s ++ l))
+'MSS.Variation.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.blocks_prefix {s b : List ℝ} (h : MSS.Variation.Blocks s b) (p : List ℝ) :
+  MSS.Variation.ν (p ++ b) ≤ MSS.Variation.ν (p ++ s)
+'MSS.Variation.blocks_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.averages {s b : List ℝ} (h : MSS.Variation.Blocks s b) : MSS.Variation.ν b ≤ MSS.Variation.ν s
+'MSS.Variation.averages' depends on axioms: [propext, Classical.choice, Quot.sound]

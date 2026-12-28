@@ -1,0 +1,19 @@
+MSS.Variation.Repeated.minimum (b : ℝ) (hb : 0 < b) (s : List MSS.Variation.Repeated.GapWidth)
+  (h : MSS.Variation.Repeated.Positive s) :
+  IsLeast (MSS.Variation.Repeated.Budgets b s) (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.commonGrid {s t : List ℝ} {a : ℝ} (hs : MSS.Variation.Grid a s) (ht : MSS.Variation.Grid a t) :
+  ∃ u, MSS.Variation.Grid a u ∧ s.Sublist u ∧ t.Sublist u
+'MSS.Variation.commonGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.refinedProfile (a x k : ℝ) (ps : List (ℝ × ℝ)) (hp : 0 < k) (strict : MSS.PL.strictPoints a x ps)
+  (s : List ℝ) (g : MSS.Variation.Grid a s) (covers : ∀ p ∈ ps, p.1 ∈ s) (previous : ℝ) :
+  MSS.Variation.steps previous
+      (MSS.Variation.slopes (MSS.PL.interpolate a x k ps) a s ++ [MSS.Variation.tailSlope a x k ps]) =
+    MSS.Variation.steps previous (MSS.Variation.profile a x k ps)
+'MSS.Variation.refinedProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.forceStrict {V : Type} [Fintype V] {G : MSS.Unit.Graph V} {u : V → ℝ} (h : MSS.Unit.Fits G u) {x y : V} :
+  (∀ (v : V → ℝ), MSS.Unit.Fits G v → v x < v y) ↔ MSS.Unit.StrictPath G x y
+'MSS.Unit.forceStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.forceEqual {V : Type} {G : MSS.Unit.Graph V} {u : V → ℝ} (h : MSS.Unit.Fits G u) {x y : V} :
+  (∀ (v : V → ℝ), MSS.Unit.Fits G v → v x = v y) ↔ MSS.Unit.Reach G x y ∧ MSS.Unit.Reach G y x
+'MSS.Unit.forceEqual' depends on axioms: [propext, Classical.choice, Quot.sound]

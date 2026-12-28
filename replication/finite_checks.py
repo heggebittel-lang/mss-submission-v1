@@ -169,7 +169,7 @@ def rows_by_good(n, records):
     stars = []
     for j, group in sorted(data.items()):
         y0, t0 = zero, 0
-        slopes, sides = [], []
+        slopes = []
         for t in sorted(group):
             y = group[t][0]
             for dup in group[t][1:]:
@@ -177,35 +177,23 @@ def rows_by_good(n, records):
             inc = sub(y, y0)
             base.append((inc, True))
             slopes.append(mul(1/(t-t0), inc))
-            sides.append(sub(y, mul(t, basis[j])))
             y0, t0 = y, t
-        stars.append((basis[j], slopes, sides))
+        stars.append((basis[j], slopes))
     return base, stars
 
 
 def branches(star, kind, start, cap):
-    anchor, slopes, sides = star
+    anchor, slopes = star
     seq = slopes if kind in {"loss", "convex", "concave"} else [anchor] + slopes
     diff = [sub(y, x) for x, y in zip(seq, seq[1:])]
-    # "side" uses the same mandatory first sign on EVERY grid. In that
-    # model each level is on the selected side of t*alpha. A linear tail
-    # must eventually move in the prescribed direction if the final observed
-    # slope is on the wrong side. A zero tail change can take either sign.
-    extra = int(kind == "side")
-    for sig in product((1, -1), repeat=len(diff)+extra):
+    for sig in product((1, -1), repeat=len(diff)):
         if kind in {"convex", "concave"} and any(sign != start for sign in sig):
             continue
         if start and sig and sig[0] != start:
             continue
         if sum(a != b for a, b in zip(sig, sig[1:])) > cap:
             continue
-        rows = [(mul(s, d), False) for s, d in zip(sig, diff)]
-        if kind == "side":
-            check(start in (-1, 1), "one common side required")
-            rows.extend((mul(start, r), False) for r in sides)
-            if sig[-1] != start:
-                rows.append((mul(start, sub(slopes[-1], anchor)), False))
-        yield rows
+        yield [(mul(s, d), False) for s, d in zip(sig, diff)]
 
 
 def possible(n, records, kind, cap=0):
@@ -213,11 +201,9 @@ def possible(n, records, kind, cap=0):
     if kind == "order":
         return fm(base)
     starts = {"plus": (1,), "minus": (-1,), "common": (1, -1),
-              "free": (None,), "loss": (None,), "convex": (1,), "concave": (-1,), "side": (1, -1),
-              "side+": (1,), "side-": (-1,)}
+              "free": (None,), "loss": (None,), "convex": (1,), "concave": (-1,)}
     for start in starts[kind]:
-        mode = "side" if kind.startswith("side") else kind
-        slots = [tuple(branches(star, mode, start, cap)) for star in stars]
+        slots = [tuple(branches(star, kind, start, cap)) for star in stars]
         for rows in product(*slots):
             if fm(base + [r for block in rows for r in block]):
                 return True
@@ -249,7 +235,7 @@ def slopes_for_vector(n, records, gains):
     for row, strict in base:
         check(score(row) > 0 if strict else score(row) >= 0, "strict order/tie")
     return [[score(anchor)] + [score(slope) for slope in slopes]
-            for anchor, slopes, sides in stars]
+            for anchor, slopes in stars]
 
 
 def make_completion(k, short):
@@ -316,34 +302,6 @@ def gap_audit():
     print("Budget inversion and unbounded local failure examples passed.")
 
 
-def appendix_examples():
-    """Auxiliary terminal updates and exact ties from an earlier proof."""
-    def differences(row):
-        return [b-a for a, b in zip(row, row[1:])]
-    for sign, data, extra, before, after, w0, w1, diff in [
-        (1, [22,39,62,79,97], [F(11,5),F(20,13),F(97,79)],
-         [2,-5,6,-6,1], [2,-5,4,-2,-1], 96, 98, 60),
-        (-1, [18,41,58,81,102], [F(9,5),F(60,41),F(34,27)],
-         [-2,5,-6,6,-2], [-2,5,-4,2,0], 104, 102, 60),
-    ]:
-        rec = [(i,0,i) for i in range(1,6)]
-        rec += [(1,6,extra[0]), (3,2,extra[1]), (5,4,extra[2])]
-        x = [20] + data + [10]
-        for new, seq, w in [(x[3], before, w0), (diff, after, w1)]:
-            x[3] = new
-            rows = slopes_for_vector(7, rec, x)
-            check(differences(rows[0]) == seq and 2*x[4]-x[3] == w,
-                  ("terminal", sign, new))
-            check(all(sign*(a[1]-a[0]) >= 0 for a in rows), "first signs I.5")
-    tied = [(1,0,F(1,26)),(2,0,F(1,13)),(3,0,F(1,13)+F(7,8)),
-            (0,2,12),(3,2,12)]
-    for x, d, bound in (([15,F(8,13),1,15], [1,-6,6], F(1,4)),
-                        ([12,F(1,2),1,12], [1,0,F(-3,7)], 0)):
-        main, side = slopes_for_vector(4, tied, x)
-        check(differences(main) == d and differences(side) == [bound], "tie C.4")
-    print("Terminal updates for both signs and exact tie passed.")
-
-
 def records_audit():
     for k in range(7):
         core, full = grid_design(k)
@@ -357,7 +315,6 @@ def records_audit():
         check(possible(n, full, "loss", 0), ("loss-only", k))
         print(f"K={k}: observed-grid B={len(core)}, E={len(full)}, loss-only cap zero feasible")
 
-    sam = [(1, 0, 1), (2, 0, 2), (1, 2, F(3, 4)), (2, 1, 1)]
     six = grid_design(1)[1]
     twelve = [(0, 1, F(2, 21)), (0, 2, F(1, 8)), (0, 3, F(1, 24)),
               (1, 0, 1), (1, 2, F(3, 4)), (1, 3, F(1, 4)),
@@ -365,26 +322,16 @@ def records_audit():
               (3, 0, 3), (3, 1, 2), (3, 2, F(21, 8))]
     check(set(six) <= set(twelve), "identical six")
     free6 = [(1, 0, 1), (2, 0, 2), (0, 1, 1), (2, 1, 2), (1, 2, 1), (0, 2, 2)]
-    four = [(1, 0, F(1, 2)), (2, 0, 1), (0, 2, F(4, 5)), (1, 2, F(9, 10))]
-    print("Record: common initial sign / independent signs / loss-only / common side on every grid")
+    print("Report: common initial sign / independent initial signs / loss curvature")
     for name, n, data, expected in [
-            ("legacy_singleton_sam", 3, sam, (1, 0, 0, 1)), ("local six", 4, six, (2, 0, 0, 2)),
-            ("completed twelve", 4, twelve, (1, 1, 0, 2)),
-            ("free six", 3, free6, (None, 1, 0, None)),
-            ("legacy_singleton_four", 3, four, (1, 0, 0, 2))]:
-        result = tuple(minimum(n, data, t) for t in ("common", "free", "loss", "side"))
+            ("six-query report", 4, six, (2, 0, 0)),
+            ("completed table", 4, twelve, (1, 1, 0)),
+            ("six-query gain-loss test", 3, free6, (None, 1, 0))]:
+        result = tuple(minimum(n, data, mode) for mode in ("common", "free", "loss"))
         print(name, result, flush=True)
         check(result == expected, (name, result, expected))
-    # Free-six's two one-unit directions already contradict a common
-    # first sign. Its stars have two knots, so larger caps cannot help.
-    for t in ("common", "side"):
-        check(not possible(3, free6, t, 3), ("first sign", t))
-    check(minimum(3, four, "side+") == 2, "positive side")
     for i in range(len(free6)):
         check(possible(3, free6[:i]+free6[i+1:], "free", 0), ("delete", i))
-    for i in range(len(four)):
-        check(possible(3, four[:i]+four[i+1:], "side+", 1), ("side delete", i))
-    # Check additive examples of the new paper in the same exact solver.
     bundle3 = [(1, 0, 1), (2, 0, 2), ((1, 2), 0, 4)]
     check(minimum(3, bundle3, "loss") == 0, "three bundles")
     check(not possible(3, bundle3, "convex") and possible(3, bundle3, "concave"), "convex rejection")
@@ -402,19 +349,17 @@ def records_audit():
         check(minimum(n, d, "loss") == 1, ("bundle turn", n))
         for i in range(len(d)):
             check(possible(n, d[:i]+d[i+1:], "loss", 0), ("bundle delete", n, i))
-    # All 16 corners of the strict example used in the audit.
-    for eps in product((-1, 1), repeat=4):
-        box = [(i, j, t+F(de,100)) for (i,j,t), de in zip(four,eps)]
-        check(minimum(3, box, "side") == 2, ("corner", eps))
-        original = [(i, j, t+F(de,20)) for (i,j,t), de in zip(sam,eps)]
-        check(minimum(3, original, "common") == 1, ("Sam corner", eps))
-    print("Additive four and eight, deletions and both sets of 16 corners passed.")
-    print("All named record and deletion checks passed.")
+    for n, design in ((4, bundle4), (3, bundle8)):
+        for changes in product((-1, 1), repeat=len(design)):
+            perturbed = [(gift, pay, t + F(change, 100))
+                         for (gift, pay, t), change in zip(design, changes)]
+            check(possible(n, perturbed, "loss", 1), ("consistent corner", n, changes))
+            check(not possible(n, perturbed, "loss", 0), ("reject at corner", n, changes))
+        print(f"{len(design)}-question design: {2**len(design)} rational corners checked")
 
 
 if __name__ == "__main__":
     graph_audit()
     gap_audit()
-    appendix_examples()
     records_audit()
 

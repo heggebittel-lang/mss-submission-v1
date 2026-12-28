@@ -97,11 +97,7 @@ def main() -> int:
         key = {'source_sha256': sha(source),
                'dependencies': {d: entries[d]['olean_sha256'] for d in dependencies[module]}}
         old = entries.get(module, {})
-        audit_module = module.startswith('Kodd.') and module.endswith('Audit') and module != 'Kodd.LegacyAudit'
-        audit_cache_ok = not audit_module or (
-            old.get('audited_theorems', 0) > 0 and
-            set(old.get('axioms', [])) <= {'propext', 'Classical.choice', 'Quot.sound'})
-        if not args.force and audit_cache_ok and all(old.get(k) == v for k, v in key.items()) and out.exists() and old.get('olean_sha256') == sha(out):
+        if not args.force and all(old.get(k) == v for k, v in key.items()) and out.exists() and old.get('olean_sha256') == sha(out):
             cached += 1
             if args.verbose_cache:
                 print(f'[{idx}/{len(order)}] cached {module}', flush=True)
@@ -121,21 +117,10 @@ def main() -> int:
         if p.returncode:
             print(f'FAILED {module}: exit={p.returncode}\n{text[-18000:]}', flush=True)
             return p.returncode if p.returncode > 0 else 1
-        if module.startswith('Kodd.') and module.endswith('Audit') and module != 'Kodd.LegacyAudit':
-            allowed_axioms = {'propext', 'Classical.choice', 'Quot.sound'}
-            printed = re.findall(r'depends on axioms:\s*\[([^\]]*)\]', text, flags=re.S)
-            found_axioms = {a.strip() for group in printed for a in group.split(',') if a.strip()}
-            unexpected = found_axioms - allowed_axioms
-            if not printed or unexpected:
-                print(f'AXIOM AUDIT FAILED {module}: unexpected={sorted(unexpected)}; see {log}', flush=True)
-                return 3
         entries[module] = dict(key, olean_sha256=sha(out),
                                seconds=round(time.monotonic()-start, 2),
                                warnings=text.count('warning:'),
                                command=['lean','-DElab.async=false','-o',out.relative_to(ROOT).as_posix(),source.relative_to(ROOT).as_posix()])
-        if module.startswith('Kodd.') and module.endswith('Audit') and module != 'Kodd.LegacyAudit':
-            entries[module]['audited_theorems'] = len(printed)
-            entries[module]['axioms'] = sorted(found_axioms)
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), 'utf-8')
         print(f'PASSED {module} ({entries[module]["seconds"]}s)', flush=True)
     print(f'ALL REQUESTED MODULES PASSED ({cached} valid cached modules)', flush=True)

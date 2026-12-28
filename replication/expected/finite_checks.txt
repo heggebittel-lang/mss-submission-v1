@@ -15,7 +15,6 @@ K=3, no extra good, formal signed routes: 92
 12 10080 10080 10080
 36 graph-count checks passed, total over parameter cells: 383217
 Budget inversion and unbounded local failure examples passed.
-Terminal updates for both signs and exact tie passed.
 K=0: observed-grid B=3, E=4, loss-only cap zero feasible
 K=1: observed-grid B=5, E=6, loss-only cap zero feasible
 K=2: observed-grid B=6, E=7, loss-only cap zero feasible
@@ -32,14 +31,12 @@ K=3: observed-grid B=8, E=9, loss-only cap zero feasible
 K=4: observed-grid B=9, E=10, loss-only cap zero feasible
 K=5: observed-grid B=11, E=12, loss-only cap zero feasible
 K=6: observed-grid B=12, E=13, loss-only cap zero feasible
-Record: common initial sign / independent signs / loss-only / common side on every grid
-legacy_singleton_sam (1, 0, 0, 1)
-local six (2, 0, 0, 2)
-completed twelve (1, 1, 0, 2)
-free six (None, 1, 0, None)
-legacy_singleton_four (1, 0, 0, 2)
+Report: common initial sign / independent initial signs / loss curvature
+six-query report (2, 0, 0)
+completed table (1, 1, 0)
+six-query gain-loss test (None, 1, 0)
 Three-question fixed directions and exact ties passed.
 Manuscript design: 4 questions, 4 goods
 Manuscript design: 8 questions, 3 goods
-Additive four and eight, deletions and both sets of 16 corners passed.
-All named record and deletion checks passed.
+4-question design: 16 rational corners checked
+8-question design: 256 rational corners checked

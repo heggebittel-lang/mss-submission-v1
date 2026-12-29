@@ -75,6 +75,22 @@ MSS.Cycles.criterion {V : Type} {R : V → V → ℝ → Prop} (pos : ∀ (x y :
 MSS.Cycles.sixAttainment : IsLeast {k | MSS.Cycles.six k} 1
 'MSS.Cycles.sixAttainment' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+## MSSEndpoint
+MSS.Critical.endpoint.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
+  (τ : Kodd.Ori) (x : I → F) (r : I → MSS.Critical.Rule I F) (rank : I → ℕ) (p : ∀ (i : I), 0 < x i)
+  (h : ∀ (i : I), MSS.Critical.valid τ x rank i (r i)) :
+  ∃ β,
+    (∀ (i : I), 0 < β i ∧ Kodd.compatibleEntry (x i - β i) τ) ∧
+      (∀ (i : I), r i = MSS.Critical.Rule.fixed → β i = x i) ∧
+        (∀ (i j : I) (c : F), r i = MSS.Critical.Rule.link j c → β i = c * β j) ∧
+          (∀ (i j : I), r i = MSS.Critical.Rule.second j → β i = MSS.Critical.later τ (x i) (β j) ∧ β j < β i) ∧
+            ∀ (k : ℕ) (i : I), rank i ≤ k → MSS.Critical.stage τ x r k i = β i
+'MSS.Critical.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.feedback.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori)
+  {b c x H T : F} (hb : 0 < b) (_hc : 0 < c) (hx : 0 < x) (ht : 0 < T) (first : Kodd.compatibleEntry (x - b * H) τ)
+  (other : Kodd.compatibleEntry (H - c * x) τ) : Kodd.compatibleEntry (T - c * (b * T)) τ ∧ b * T - b * T = 0
+'MSS.Critical.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ## MSSGap
 MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Singleton.bound n q b) :
   ∃ ι x S U E,
@@ -86,6 +102,54 @@ MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Sin
 'MSS.Singleton.sharpOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
 MSS.Singleton.gapMaximum (n q : ℕ) (b : Bool) : IsGreatest (MSS.Singleton.drops n q b) (MSS.Singleton.bound n q b)
 'MSS.Singleton.gapMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSGraph
+MSS.Critical.singles.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
+  (τ : Kodd.Ori) (x c z d : I → F) (target : I → Option I) (pc : ∀ (i : I), 0 < c i) (pz : ∀ (i : I), 0 < z i)
+  (pd : ∀ (i : I), 0 < d i) (orig : ∀ (i : I), Kodd.compatibleEntry (x i - c i * z i) τ)
+  (transfer : ∀ (i j : I), target i = some j → Kodd.compatibleEntry (z i - d i * x j) τ)
+  (loopless : ∀ (i : I), target i ≠ some i) (unique : ∀ (i j : I), target i ≠ none → target j ≠ none → i = j) :
+  ∃ β Z,
+    (∀ (i : I), 0 < β i ∧ Kodd.compatibleEntry (x i - β i) τ ∧ β i = c i * Z i) ∧
+      (∀ (i : I), target i = none → Z i = z i) ∧ ∀ (i j : I), target i = some j → target j = none ∧ Z i = d i * β j
+'MSS.Critical.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.tied.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori) {b c z x H : F}
+  (hb : 0 < b) (p : Kodd.compatibleEntry (x - b * H) τ) (q : Kodd.compatibleEntry (H - c * z) τ) :
+  Kodd.compatibleEntry (x - b * (c * z)) τ ∧
+    ∀ (t y : F),
+      H = y →
+        MSS.Critical.mix t H (c * z) = MSS.Critical.mix t y (c * z) ∧
+          MSS.Critical.mix t H (c * z) - c * z = (1 - t) * (H - c * z)
+'MSS.Critical.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.protect.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {l x r L X R h k : F}
+  (hh : 0 < h) (hk : 0 < k) (a : l < x) (b : x < r) (left : (x - l) / h < (r - x) / k → L ≤ l ∧ x ≤ X)
+  (right : (r - x) / k < (x - l) / h → X ≤ x ∧ r ≤ R) :
+  ((x - l) / h < (r - x) / k → 0 < (X - L) / h) ∧
+    ((r - x) / k < (x - l) / h → 0 < (R - X) / k) ∧
+      ∀ (t : F),
+        (MSS.Critical.mix t r R - MSS.Critical.mix t x X) / k - (MSS.Critical.mix t x X - MSS.Critical.mix t l L) / h =
+          MSS.Critical.delta t ((x - l) / h) ((r - x) / k) ((X - L) / h) ((R - X) / k)
+'MSS.Critical.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.ordered_normal_form_exists.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (hK : 1 ≤ K) (hhigh : D.FixedFits τ (K + 1))
+  (hnot : ¬D.FixedFits τ K) (hcount : D.queryCount = Kodd.OrderedReport.fixedBudget K) :
+  Nonempty (Kodd.OrderedReport.CriticalNormalForm D τ K)
+'Kodd.OrderedReport.ordered_normal_form_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.normal_focal_unique_high.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
+  (hK : 1 ≤ K) (u : Kodd.OrderedReport.StarSpec n F) (hu : u ∈ D.stars) (hdepth : K + 2 ≤ u.knots.length) : u = N.focal
+'Kodd.OrderedReport.normal_focal_unique_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.ordered_exact_tie_shape.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} {τ : Kodd.Ori} {D : Kodd.OrderedReport.Dataset n F} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
+  (u : Kodd.OrderedReport.StarSpec n F) (hu : u ∈ D.stars) (hne : u ≠ N.focal) (k : Kodd.OrderedReport.KnotClass n F)
+  (hk : k ∈ u.knots) (hcard : k.sources.card = 2) :
+  ∃ q ∈ Kodd.everyOther N.tail,
+    N.head = N.focal.target ∧ k.sources = {N.focal.target, q.rep} ∧ N.initialGain N.focal.target = N.initialGain q.rep
+'Kodd.OrderedReport.ordered_exact_tie_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.two_query_shape.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (u : Kodd.OrderedReport.StarSpec n F) (hcount : u.queryCount = 2) :
+  (∃ a b, u.knots = [a, b] ∧ a.sources = {a.rep} ∧ b.sources = {b.rep}) ∨ ∃ k, u.knots = [k] ∧ k.sources.card = 2
+'Kodd.OrderedReport.two_query_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSLift
 MSSLift.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapped_eval`:
@@ -131,6 +195,42 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+## MSSPath
+MSS.Critical.firstZero.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
+  [Fintype I] (x y : I → F) (p : ∀ (i : I), 0 < x i) :
+  ∃ s,
+    0 < s ∧
+      s ≤ 1 ∧
+        (∀ (t : F), 0 ≤ t → t ≤ s → ∀ (i : I), 0 ≤ MSS.Critical.mix t (x i) (y i)) ∧
+          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : I), 0 < MSS.Critical.mix t (x i) (y i)) ∧
+            (s = 1 ∨ ∃ i, MSS.Critical.mix s (x i) (y i) = 0)
+'MSS.Critical.firstZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.stop.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {K : ℕ} {J : Type u_2}
+  (k : 1 ≤ K) (τ : Kodd.Ori) (a b A B : Fin (K + 1) → F) (h : F) (outside : J → F) (tail : F → J → List F)
+  (short : ∀ (t : F) (j : J), (tail t j).length ≤ 1) (first : Kodd.compatibleEntry h τ)
+  (ext : ∀ (j : J), Kodd.compatibleEntry (outside j) τ) (pa : ∀ (i : Fin (K + 1)), 0 < a i)
+  (pb : ∀ (i : Fin (K + 1)), 0 < b i) (ne : ∀ (i : Fin (K + 1)), b i ≠ a i)
+  (up : ∀ (i : Fin (K + 1)), a i < b i → 0 < A i) (down : ∀ (i : Fin (K + 1)), b i < a i → 0 < B i) :
+  ∃ s,
+    0 < s ∧
+      s ≤ 1 ∧
+        (∀ (t : F),
+            0 ≤ t →
+              t ≤ s → ∀ (i : Fin (K + 1)), 0 < MSS.Critical.mix t (a i) (A i) ∧ 0 < MSS.Critical.mix t (b i) (B i)) ∧
+          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : Fin (K + 1)), MSS.Critical.delta t (a i) (b i) (A i) (B i) ≠ 0) ∧
+            ∃ σ,
+              Kodd.reversalAtMost σ K
+                  (MSS.Critical.mix s h 0 :: List.ofFn fun i => MSS.Critical.delta s (a i) (b i) (A i) (B i)) ∧
+                ∀ (j : J), Kodd.reversalAtMost σ K (MSS.Critical.mix s (outside j) 0 :: tail s j)
+'MSS.Critical.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.keepOrder.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {t a b A B : F}
+  (l : 0 ≤ t) (u : t ≤ 1) (h : a < b) (k : A < B) : MSS.Critical.mix t a A < MSS.Critical.mix t b B
+'MSS.Critical.keepOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.keepTrade.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori)
+  {t x z X Z c : F} (l : 0 ≤ t) (u : t ≤ 1) (h : Kodd.compatibleEntry (x - c * z) τ) (e : X = c * Z) :
+  Kodd.compatibleEntry (MSS.Critical.mix t x X - c * MSS.Critical.mix t z Z) τ
+'MSS.Critical.keepTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSSingleton
 MSS.Cycles.linearLosses {J G : Type} (P : J → G → ℝ → Prop) (pos : ∀ (j : J) (i : G) (r : ℝ), P j i r → 0 < r) :

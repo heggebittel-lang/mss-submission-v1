@@ -1,7 +1,7 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-94 local modules in dependency closure
-ALL REQUESTED MODULES PASSED (94 valid cached modules)
+97 local modules in dependency closure
+ALL REQUESTED MODULES PASSED (97 valid cached modules)
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-94 modules, 22 audits, 184 compiler warnings
+97 modules, 35 audits, 184 compiler warnings
 Source and dependency hashes checked. Audited axioms: propext, Classical.choice, Quot.sound.
 Local object hashes and compiler logs checked.

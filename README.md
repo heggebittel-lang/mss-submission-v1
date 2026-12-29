@@ -4,6 +4,7 @@ Research materials by **Yushang Cheng**.
 
 - [Replication](replication/README.md) contains exact-rational checks, expected outputs, and TikZ figure sources. No participant data were collected.
 - [Formalization](formalization/README.md) contains the Lean 4 project, build instructions, and verification logs.
+- [Singleton reports](singleton/README.md) contains the ordered-field budgets, completion and maximal discrepancy proofs, and results on independent starts.
 - [Theorem concordance](THEOREM_MAP.md) lists the Lean statements and the scope of each formal result.
 - [Copyright and permissions](LICENSE) and [third-party notices](THIRD_PARTY.md) apply to this repository.
 

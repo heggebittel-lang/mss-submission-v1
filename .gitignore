@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 /formalization/_build/
+/singleton/_build/
 *.olean
 *.ilean
 *.aux

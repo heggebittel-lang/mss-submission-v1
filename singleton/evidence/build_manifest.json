@@ -1534,6 +1534,22 @@
         "_build/build/MSSSingleton.olean",
         "MSSSingleton.lean"
       ]
+    },
+    "MSSBend": {
+      "source_sha256": "9b817f5a7f919d9409d6deaa96f2bd35c9294ff147af24c24ba9cf6d27379fd7",
+      "dependencies": {
+        "MSSSingleton": "e382856ccb9ef59bef1b8409902925138e55c441e74115ee1c738686b7ae464d"
+      },
+      "olean_sha256": "354f5b1ffc1aded857aebd0de8b051d4f0661579aecb09e5691dabfeb3c63364",
+      "seconds": 14.66,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSBend.olean",
+        "MSSBend.lean"
+      ]
     }
   }
 }

@@ -1,3 +1,11 @@
+## MSSBend
+MSS.Five.sixLower {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e) {k : ℕ}
+  {α : Row n ℝ} (hi : freeAt (singletonData E a ha) k α) (lo : ¬∃ g, freeAt (singletonData E a ha) 0 g) : 6 ≤ E.card
+'MSS.Five.sixLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Five.fiveRaw {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e)
+  (budget : E.card ≤ 5) {α : Row n ℝ} (h : base (singletonData E a ha) α) : ∃ g, freeAt (singletonData E a ha) 0 g
+'MSS.Five.fiveRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ## MSSBridge
 MSS.Singleton.sameFit {n : ℕ} {ι : Type} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → ℝ)
   (ha : ∀ (i : ι), 0 < a i) (E : Finset (Kodd.CompensationArc n)) (b : Kodd.CompensationArc n → ℝ)

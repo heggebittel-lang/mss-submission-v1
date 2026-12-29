@@ -7,7 +7,7 @@ python build.py --mathlib "/path/to/mathlib4"
 python verify.py
 ~~~
 
-The default target is MSSSingleton. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+The default target is MSSBend, which imports MSSSingleton. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
 
 ## Reading the results
 

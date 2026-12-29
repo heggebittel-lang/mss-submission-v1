@@ -1035,6 +1035,22 @@
         "_build/build/MSSStrict.olean",
         "MSSStrict.lean"
       ]
+    },
+    "MSSGlobal": {
+      "source_sha256": "450fcb2d06fc4a7b8ba95236a071583126b9eaa3db7668304cd1d8add9cece4c",
+      "dependencies": {
+        "MSSTurns": "fdff949b38d657d9450cc6df2888c706457205997734d146e5ae9a09f45c4347"
+      },
+      "olean_sha256": "26bf434c42cfc9383b8b3c451c29c80aa031e02965c07579b26bf2ef7ca5094b",
+      "seconds": 15.83,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSGlobal.olean",
+        "MSSGlobal.lean"
+      ]
     }
   }
 }

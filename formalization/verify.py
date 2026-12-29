@@ -34,6 +34,7 @@ for name, entry in mods.items():
     if outputs:
         texts.append(log)
 required = [
+    'MSS.Variation.allGrid','MSS.Variation.freeGrid','MSS.Variation.sharedGrid',
     'MSS.Binary.transfer',
     'MSS.Binary.two',
     'MSS.Binary.fixedMin',

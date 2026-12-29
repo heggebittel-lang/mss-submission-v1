@@ -1,0 +1,29 @@
+MSS.Variation.allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List ℝ) (ha : 0 < A) (hd : 0 < d)
+  (h : MSS.PL.strictPoints 0 0 (ps ++ [(b, y)]))
+  (last : MSS.Variation.slopes (MSS.PL.interpolate 0 0 A (ps ++ [(b, y)])) 0 (List.map Prod.fst ps ++ [b]) = p ++ [d]) :
+  (∃ L,
+      Continuous L ∧
+        StrictMono L ∧
+          L 0 = 0 ∧
+            (∀ z ∈ ps ++ [(b, y)], L z.1 = z.2) ∧
+              (∀ (t : ℝ), 0 ≤ t → 0 ≤ τ * (L t - A * t)) ∧
+                ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.anchored τ A (MSS.Variation.slopes L 0 s) ≤ K) ↔
+    (∀ z ∈ ps ++ [(b, y)], 0 ≤ τ * (z.2 - A * z.1)) ∧
+      MSS.Variation.anchored τ A (p ++ [d, MSS.Variation.terminal τ A d]) ≤ K
+'MSS.Variation.allGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.freeGrid (A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List ℝ) (ha : 0 < A) (hd : 0 < d)
+  (h : MSS.PL.strictPoints 0 0 (ps ++ [(b, y)]))
+  (last : MSS.Variation.slopes (MSS.PL.interpolate 0 0 A (ps ++ [(b, y)])) 0 (List.map Prod.fst ps ++ [b]) = p ++ [d]) :
+  (∃ L,
+      Continuous L ∧
+        StrictMono L ∧
+          L 0 = 0 ∧
+            (∀ z ∈ ps ++ [(b, y)], L z.1 = z.2) ∧
+              ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (A :: MSS.Variation.slopes L 0 s) ≤ K) ↔
+    MSS.Variation.ν (A :: (p ++ [d])) ≤ K
+'MSS.Variation.freeGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.sharedGrid.{u_1, u_2} {W : Type u_1} {I : Type u_2} (rows : W → I → MSS.Variation.Row)
+  (allowed : W → Prop) (start : ℝ → Prop) (K : ℕ) :
+  (∃ w τ, allowed w ∧ start τ ∧ ∀ (i : I), MSS.Variation.finiteRow (rows w i) τ K) ↔
+    ∃ w τ, allowed w ∧ start τ ∧ ∃ L, ∀ (i : I), MSS.Variation.curveRow (rows w i) τ K (L i)
+'MSS.Variation.sharedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]

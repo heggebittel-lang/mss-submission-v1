@@ -9,6 +9,6 @@ python build.py --mathlib "/path/to/mathlib4"
 python verify.py
 ~~~
 
-If needed, pass `--lean "/path/to/lean"` explicitly. The default targets are `MSSRepeatedMenu`, `MSSConvexCriterion`, `MSSQuotientPath`, `MSSCoverage`, `MSSBinaryEight`, and `MSSStrict`. Their dependency closure includes 64 source modules. The build writes local outputs to `_build/`.
+If needed, pass `--lean "/path/to/lean"` explicitly. The default targets are `MSSRepeatedMenu`, `MSSConvexCriterion`, `MSSQuotientPath`, `MSSCoverage`, `MSSBinaryEight`, `MSSStrict`, and `MSSGlobal`. Their dependency closure includes 65 source modules. The build writes local outputs to `_build/`.
 
-To verify that the repository sources match the published evidence without compiling, run `python verify.py --published`. The published logs report 194 audited declarations. The reported axiom dependencies are `propext`, `Classical.choice`, and `Quot.sound`. See the [theorem map](../THEOREM_MAP.md) for the exact mathematical scope.
+To verify that the repository sources match the published evidence without compiling, run `python verify.py --published`. The published logs report 197 audited declarations. The reported axiom dependencies are `propext`, `Classical.choice`, and `Quot.sound`. See the [theorem map](../THEOREM_MAP.md) for the exact mathematical scope.

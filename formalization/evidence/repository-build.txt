@@ -171,3 +171,82 @@ Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7a
 [55/56] cached MSSVolume
 [56/56] cached MSSFiniteMenu
 ALL REQUESTED MODULES PASSED (56 valid cached modules)
+
+Binary design and volume build times from build_manifest.json (seconds)
+MSSBinary 14.58
+MSSBinaryEight 16.84
+MSSBinaryFour 14.61
+MSSBinaryVolume 16.05
+MSSCoverage 14.69
+MSSRobustVolume 17.84
+MSSSections 18.36
+MSSStrict 12.69
+
+Final dependency and hash check
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+64 local modules in dependency closure
+[1/64] cached MSS
+[2/64] cached MSSVariation
+[3/64] cached MSSGain
+[4/64] cached MSSFour
+[5/64] cached MSSBox
+[6/64] cached MSSEight
+[7/64] cached MSSRow
+[8/64] cached MSSSeven
+[9/64] cached MSSModel
+[10/64] cached MSSAudit
+[11/64] cached MSSRobust
+[12/64] cached MSSExact
+[13/64] cached MSSMix
+[14/64] cached MSSUtility
+[15/64] cached MSSInterp
+[16/64] cached MSSShape
+[17/64] cached MSSLoss
+[18/64] cached MSSReport
+[19/64] cached MSSRowCurve
+[20/64] cached MSSBehavior
+[21/64] cached MSSAdjust
+[22/64] cached MSSSmall
+[23/64] cached MSSMenu
+[24/64] cached MSSFourMin
+[25/64] cached MSSFixed
+[26/64] cached MSSTriad
+[27/64] cached MSSResults
+[28/64] cached MSSFinal
+[29/64] cached MSSScale
+[30/64] cached MSSSaturation
+[31/64] cached MSSBlocks
+[32/64] cached MSSGrid
+[33/64] cached MSSGridExact
+[34/64] cached MSSProfile
+[35/64] cached MSSTurns
+[36/64] cached MSSReportTurns
+[37/64] cached MSSRepeated
+[38/64] cached MSSRepeatedWitness
+[39/64] cached MSSCone
+[40/64] cached MSSGenerators
+[41/64] cached MSSCriterion
+[42/64] cached MSSGraph
+[43/64] cached MSSOrder
+[44/64] cached MSSUnit
+[45/64] cached MSSUnitReport
+[46/64] cached MSSInterval
+[47/64] cached MSSNextAudit
+[48/64] cached MSSRepeatedMenu
+[49/64] cached MSSConvex
+[50/64] cached MSSConvexCriterion
+[51/64] cached MSSQuotientPath
+[52/64] cached MSSRetention
+[53/64] cached MSSPosted
+[54/64] cached MSSPrice
+[55/64] cached MSSVolume
+[56/64] cached MSSSections
+[57/64] cached MSSRobustVolume
+[58/64] cached MSSBinaryVolume
+[59/64] cached MSSCoverage
+[60/64] cached MSSFiniteMenu
+[61/64] cached MSSBinary
+[62/64] cached MSSBinaryFour
+[63/64] cached MSSBinaryEight
+[64/64] cached MSSStrict
+ALL REQUESTED MODULES PASSED (64 valid cached modules)

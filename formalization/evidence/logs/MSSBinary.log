@@ -1,0 +1,10 @@
+MSS.Binary.transfer {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} {N : MSS.PL.Report ι → Prop} {s : Bool} {n : ℕ}
+  (h : n ∈ MSS.Binary.sizes ι γ s N) : ∃ D, D.support.card ≤ n ∧ MSS.PL.Implemented D γ False ∧ ¬N D
+'MSS.Binary.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.two (γ : ℝ) (s : Bool) (σ : ℝ) :
+  (MSS.Binary.sizes (Fin 2) γ s fun D => MSS.PL.Implemented D γ True) = ∅ ∧
+    (MSS.Binary.sizes (Fin 2) γ s fun D => MSS.PL.Fixed D γ σ) = ∅
+'MSS.Binary.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.fixedMin {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (hu : γ ≤ 1)
+  (s : Bool) (dir : σ = 1 ∨ σ = -1) : IsLeast (MSS.Binary.sizes ι γ s fun D => MSS.PL.Fixed D γ σ) 3
+'MSS.Binary.fixedMin' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+MSS.Binary.exactFour {γ : ℝ} (n : ℕ) (hn : 4 ≤ n) (hg : 0 < γ) (hu : γ ≤ 1) (s : Bool) :
+  IsLeast (MSS.Binary.sizes (Fin n) γ s fun D => MSS.PL.Implemented D γ True) 4
+'MSS.Binary.exactFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.exactFixed {γ : ℝ} (n : ℕ) (hn : 3 ≤ n) (hg : 0 < γ) (hu : γ ≤ 1) (s : Bool) {σ : ℝ} (dir : σ = 1 ∨ σ = -1) :
+  IsLeast (MSS.Binary.sizes (Fin n) γ s fun D => MSS.PL.Fixed D γ σ) 3
+'MSS.Binary.exactFixed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+MSS.Volume.fullCorollary2 {ι : Type} [DecidableEq ι] {A B C : ι} (t : MSS.Trio A B C) {γ e T : ℝ} (hg : 0 < γ)
+  (hu : γ ≤ 1) (he : 0 ≤ e) (ht : 0 < T) :
+  (volume (MSS.Volume.centers A B C γ e T)).toReal / (volume (MSS.Volume.omegaSet T)).toReal =
+    1 / (2 + 1 / γ) * max (1 - (12 + 4 / γ) * e / T) 0 ^ 4
+'MSS.Volume.fullCorollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.robustVolume {γ T e : ℝ} (hg : 0 < γ) (he : 0 ≤ e) :
+  have H := 2 + 1 / γ;
+  have L := max (T - (12 + 4 / γ) * e) 0;
+  volume (MSS.Volume.robust γ e T) = ENNReal.ofReal (L ^ 4 / (24 * H))
+'MSS.Volume.robustVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.corollary2 {γ e T : ℝ} (hg : 0 < γ) (he : 0 ≤ e) (ht : 0 < T) :
+  (volume (MSS.Volume.robust γ e T)).toReal / (volume (MSS.Volume.omegaSet T)).toReal =
+    1 / (2 + 1 / γ) * max (1 - (12 + 4 / γ) * e / T) 0 ^ 4
+'MSS.Volume.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]

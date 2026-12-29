@@ -1,0 +1,2 @@
+MSS.Volume.denominator {T : ℝ} (ht : 0 < T) : volume (MSS.Volume.omegaSet T) = ENNReal.ofReal (T ^ 4 / 24)
+'MSS.Volume.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]

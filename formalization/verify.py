@@ -33,7 +33,26 @@ for name, entry in mods.items():
         reported[declaration] = dependencies
     if outputs:
         texts.append(log)
-required = ['MSS.retention_iff','MSS.fourth_iff','MSS.cutoff','MSS.Posted.binary_iff',
+required = [
+    'MSS.Binary.transfer',
+    'MSS.Binary.two',
+    'MSS.Binary.fixedMin',
+    'MSS.Binary.lower8',
+    'MSS.Binary.exclude8',
+    'MSS.Binary.exactEight',
+    'MSS.Binary.exactFour',
+    'MSS.Binary.exactFixed',
+    'MSS.Volume.binaryShare',
+    'MSS.Volume.proposition6',
+    'MSS.Volume.bestCoverage',
+    'MSS.Volume.table4',
+    'MSS.Volume.fullCorollary2',
+    'MSS.Volume.robustVolume',
+    'MSS.Volume.corollary2',
+    'MSS.Volume.denominator',
+    'MSS.Binary.strictNull',
+    'MSS.Binary.strictPattern',
+    'MSS.retention_iff','MSS.fourth_iff','MSS.cutoff','MSS.Posted.binary_iff',
     'MSS.Space.finiteMenu','MSS.Posted.upper','MSS.Posted.optimal','MSS.Posted.table',
     'MSS.Posted.simplex','MSS.Posted.integratedShare','MSS.Posted.slice',
     'MSS.Posted.robustShare','MSS.Posted.detected',

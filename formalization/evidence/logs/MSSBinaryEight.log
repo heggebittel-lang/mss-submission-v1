@@ -1,0 +1,7 @@
+MSS.Binary.lower8 {γ : ℝ} (hu : γ ≤ 1) {s : Bool} {n : ℕ} (h : n ∈ MSS.Binary.sizes3 γ s) : 8 ≤ n
+'MSS.Binary.lower8' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.exclude8 {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  ¬∃ R, MSS.Three.Behavior R γ True ∧ ∀ q ∈ MSS.Binary.prices γ, MSS.Binary.seen R false q
+'MSS.Binary.exclude8' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.exactEight {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (s : Bool) : IsLeast (MSS.Binary.sizes3 γ s) 8
+'MSS.Binary.exactEight' depends on axioms: [propext, Classical.choice, Quot.sound]

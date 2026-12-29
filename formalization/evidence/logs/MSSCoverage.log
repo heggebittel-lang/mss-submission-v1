@@ -1,0 +1,9 @@
+MSS.Volume.proposition6 {ι : Type} [DecidableEq ι] {A B C : ι} {γ T : ℝ} (t : MSS.Trio A B C) (hg : 0 < γ) (ho : γ ≤ 1)
+  (ht : 0 < T) : IsGreatest (MSS.Volume.shares A B C γ T) (3 / (16 * MSS.Posted.scale γ ^ 2))
+'MSS.Volume.proposition6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.bestCoverage {ι : Type} [DecidableEq ι] {A B C : ι} {γ T : ℝ} (t : MSS.Trio A B C) (hg : 0 < γ) (ho : γ ≤ 1)
+  (ht : 0 < T) : IsGreatest (MSS.Volume.coverage A B C γ T) (3 / (16 * MSS.Posted.scale γ ^ 2) / (1 / (2 + 1 / γ)))
+'MSS.Volume.bestCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.table4 {ι : Type} [DecidableEq ι] {A B C : ι} {T : ℝ} (t : MSS.Trio A B C) (ht : 0 < T) :
+  IsGreatest (MSS.Volume.coverage A B C 1 T) (81 / 1024) ∧ IsGreatest (MSS.Volume.coverage A B C (1 / 2) T) (27 / 484)
+'MSS.Volume.table4' depends on axioms: [propext, Classical.choice, Quot.sound]

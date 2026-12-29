@@ -1,0 +1,8 @@
+MSS.Binary.strictNull {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m : Bool)
+  (n : MSS.Posted.Null A B C γ u w h k i j l m) : MSS.Binary.strictFit A B C γ u w h k i j l m True
+'MSS.Binary.strictNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.strictPattern {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) :
+  MSS.Binary.strictFit A B C γ u w h k true false false true False
+'MSS.Binary.strictPattern' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -905,6 +905,136 @@
         "_build/build/MSSVolume.olean",
         "MSSVolume.lean"
       ]
+    },
+    "MSSBinary": {
+      "source_sha256": "35b1c577c93712d6dc947079b788dccb8a8944fdf507295f6567dbe091f3a7e7",
+      "dependencies": {
+        "MSSFiniteMenu": "6898f4c015ae7eb27f784cf6bdca5a4b235fb13f8b6dce6527844edeb69d833d",
+        "MSSPosted": "3ab6ccec97e26bc98fcde33090776913825b23ca25adb5dc589ca185ec6071e7"
+      },
+      "olean_sha256": "23ad02307d73a3306d837ec9fb757e116cc76ca8fafd7c9024532be48064e23f",
+      "seconds": 14.58,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSBinary.olean",
+        "MSSBinary.lean"
+      ]
+    },
+    "MSSBinaryFour": {
+      "source_sha256": "5798ef22100b0c4e66d34252d0cac0fa4c3cf4e9be0b04103a46c07f1facbd4c",
+      "dependencies": {
+        "MSSBinary": "23ad02307d73a3306d837ec9fb757e116cc76ca8fafd7c9024532be48064e23f"
+      },
+      "olean_sha256": "47156a03a36f5c8cbdf8be3b6c76070890344528398dcc6ad09a38d719092d83",
+      "seconds": 14.61,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSBinaryFour.olean",
+        "MSSBinaryFour.lean"
+      ]
+    },
+    "MSSBinaryEight": {
+      "source_sha256": "fe99fb472cd98b7e6eaf621de38aa56edf679afab1b9754508e5c42982503fd2",
+      "dependencies": {
+        "MSSBinaryFour": "47156a03a36f5c8cbdf8be3b6c76070890344528398dcc6ad09a38d719092d83"
+      },
+      "olean_sha256": "3ff76edac6c21ab9c173c42107d48ecaeb608aab2c7b8d4b948df0fa45c4a5cc",
+      "seconds": 16.84,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSBinaryEight.olean",
+        "MSSBinaryEight.lean"
+      ]
+    },
+    "MSSSections": {
+      "source_sha256": "b93351245b2a5cd156836d0dcda4af0b3df5249478f33f99a036bc728af7e238",
+      "dependencies": {
+        "MSSVolume": "78c29563b8f9431b733d49f8da5412a0538ccb774432afd843cbf61ba76412b2"
+      },
+      "olean_sha256": "a47a0e8776fd75f55734144ae111b2d6fe37a8ea65594ee6e98e4eda24f2e6ad",
+      "seconds": 18.36,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSSections.olean",
+        "MSSSections.lean"
+      ]
+    },
+    "MSSRobustVolume": {
+      "source_sha256": "3bc0687b0deb1144c5853db162b71bc1ec1e0aae8bfde3d979fe106448bce32f",
+      "dependencies": {
+        "MSSSections": "a47a0e8776fd75f55734144ae111b2d6fe37a8ea65594ee6e98e4eda24f2e6ad"
+      },
+      "olean_sha256": "1f06eb23fe895dcd84e6a78a5e5ecdb683beee701d1716661efbe8bbc9948be1",
+      "seconds": 17.84,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSRobustVolume.olean",
+        "MSSRobustVolume.lean"
+      ]
+    },
+    "MSSBinaryVolume": {
+      "source_sha256": "3dcb22997bb8f803fef8400bac4269860d7b61c06611e0e2e4a25b559661e075",
+      "dependencies": {
+        "MSSSections": "a47a0e8776fd75f55734144ae111b2d6fe37a8ea65594ee6e98e4eda24f2e6ad"
+      },
+      "olean_sha256": "882f5207ed6993641b56160b09695af3f8763a1e4904daf03084bdf58b19dbe7",
+      "seconds": 16.05,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSBinaryVolume.olean",
+        "MSSBinaryVolume.lean"
+      ]
+    },
+    "MSSCoverage": {
+      "source_sha256": "0aa2f50bd981d276f09ba424c82e0088693a2e310cd4d34cecc063d32d9e3a8c",
+      "dependencies": {
+        "MSSRobustVolume": "1f06eb23fe895dcd84e6a78a5e5ecdb683beee701d1716661efbe8bbc9948be1",
+        "MSSBinaryVolume": "882f5207ed6993641b56160b09695af3f8763a1e4904daf03084bdf58b19dbe7"
+      },
+      "olean_sha256": "82029b571475c98b8f562fa6c99ea8d7b3ca9237be27c134b7f5393846be4004",
+      "seconds": 14.69,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSCoverage.olean",
+        "MSSCoverage.lean"
+      ]
+    },
+    "MSSStrict": {
+      "source_sha256": "b6c4d2456e5e4510f61958ff50062592f48cdffcd3ba59c5462c623235f0336f",
+      "dependencies": {
+        "MSSBinaryFour": "47156a03a36f5c8cbdf8be3b6c76070890344528398dcc6ad09a38d719092d83"
+      },
+      "olean_sha256": "319d823d65b5c0e834e2b9ac5ff591d303440454bec518a6cdb8ec336f402cf8",
+      "seconds": 12.69,
+      "warnings": 0,
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSStrict.olean",
+        "MSSStrict.lean"
+      ]
     }
   }
 }

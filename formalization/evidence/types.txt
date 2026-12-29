@@ -843,3 +843,125 @@ MSS.Variation.sharedGrid.{u_1, u_2} {W : Type u_1} {I : Type u_2} (rows : W → 
   (∃ w τ, allowed w ∧ start τ ∧ ∀ (i : I), MSS.Variation.finiteRow (rows w i) τ K) ↔
     ∃ w τ, allowed w ∧ start τ ∧ ∃ L, ∀ (i : I), MSS.Variation.curveRow (rows w i) τ K (L i)
 'MSS.Variation.sharedGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.BundleCone.generators {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι) (m : ℕ) :
+  ∃ s,
+    (∀ g ∈ s, MSS.BundleCone.cone S g ∧ ∀ (i : Fin m), 0 ≤ g i) ∧
+      ∀ (g : Fin m → ℝ), MSS.BundleCone.cone S g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s
+'MSS.BundleCone.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.orderedConcave {m : ℕ} {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι)
+  (base : ∃ g, MSS.BundleCone.interiorGain S g ∧ ∀ (i : Fin m), 0 < g i) :
+  (∀ (w : Fin m → ℝ), (∀ (i : Fin m), 0 < w i) → MSS.BundleCone.Feasible (MSS.BundleCone.interiorGain S) w) ↔
+    MSS.BundleCone.Rays (MSS.BundleCone.cone S)
+'MSS.BundleCone.orderedConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.concaveOpen {m : ℕ} {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι)
+  (fail : ¬MSS.BundleCone.Rays (MSS.BundleCone.cone S)) :
+  MSS.BundleCone.Excluded (MSS.BundleCone.Feasible (MSS.BundleCone.interiorGain S))
+'MSS.BundleCone.concaveOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.convexOpen {m : ℕ} {ι : Type} [DecidableEq ι] (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (fail : ¬MSS.BundleCone.Fresh S m) :
+  MSS.BundleCone.Excluded fun w => MSS.BundleCone.ConvexFeasible S m (MSS.BundleCone.stretch w)
+'MSS.BundleCone.convexOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Unit.threeLower {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (s : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D)
+  (force :
+    (∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ∨
+      ∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) :
+  3 ≤ D.support.card
+'MSS.Unit.threeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.strictThree {ι : Type} {D : MSS.PL.Report ι} {A j k : ι} {u v w : ℝ} (a : D.asks j {A} u) (b : D.asks k {A} v)
+  (c : D.asks k {j} w) (hu : u ≤ 1) (l : w < v) (f : Option ι → ℝ) (r : MSS.Unit.Representation D j f) :
+  f (some j) < f none
+'MSS.Unit.strictThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.PL.arbitraryKinks {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (σ : ι → ℝ)
+  (add : MSS.Gain 1 W) (fit : MSS.PL.FiniteFit D W σ) :
+  ∃ L d,
+    MSS.PL.CurveFit D W σ L ∧
+      (∀ (j : ι), 0 < d j) ∧
+        ∀ (ρ : ι → ℝ),
+          (∀ (j : ι), 0 < ρ j) →
+            ∃ u,
+              (∀ (j : ι),
+                  Continuous (u j) ∧
+                    StrictMono (u j) ∧
+                      u j 0 = 0 ∧
+                        u j 1 = W {j} ∧
+                          (∀ (t : ℝ), 0 ≤ t → u j (-t) = -L j t) ∧
+                            HasDerivWithinAt (L j) (d j) (Set.Ici 0) 0 ∧
+                              HasDerivWithinAt (u j) (d j / ρ j) (Set.Ici 0) 0 ∧
+                                d j / (d j / ρ j) = ρ j ∧ (ρ j = 1 → HasDerivAt (u j) (d j) 0)) ∧
+                ∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → ∑ i, u i (MSS.Utility.trade S j t i) = W S - L j t
+'MSS.PL.arbitraryKinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.calibrated {x d ρ : ℝ} (hx : 0 < x) (hd : 0 < d) (hp : 0 < ρ) {L : ℝ → ℝ} (loss : MSS.PL.Loss L)
+  (init : MSS.PL.Initial L d) :
+  ∃ u,
+    Continuous u ∧
+      StrictMono u ∧
+        u 0 = 0 ∧
+          u 1 = x ∧
+            (∀ (t : ℝ), 0 ≤ t → u (-t) = -L t) ∧
+              HasDerivWithinAt L d (Set.Ici 0) 0 ∧
+                HasDerivWithinAt u (d / ρ) (Set.Ici 0) 0 ∧ d / (d / ρ) = ρ ∧ (ρ = 1 → HasDerivAt u d 0)
+'MSS.PL.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.Repeated.forceTurns (K n : ℕ) (hn : K + 4 ≤ n) :
+  ∃ s,
+    MSS.Variation.Repeated.Positive s ∧
+      (MSS.Variation.Repeated.knots 1 s).length + 1 = 2 * K + 5 ∧
+        s.length + 2 ≤ n ∧ IsLeast (MSS.Variation.Repeated.MenuBudgets 1 s) (K + 1)
+'MSS.Variation.Repeated.forceTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Unit.threeExact {ι : Type} [Fintype ι] [DecidableEq ι] (A j k : ι) (aj : A ≠ j) (ak : A ≠ k) (jk : j ≠ k) :
+  IsLeast
+    {q |
+      ∃ D,
+        D.support.card = q ∧
+          MSS.Space.Single D ∧
+            MSS.Space.Consistent D ∧
+              ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ∨
+                ∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j))}
+    3
+'MSS.Unit.threeExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.zeroVariation (L : ℝ → ℝ) :
+  (∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes L 0 s) = 0) ↔
+    ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+'MSS.Variation.zeroVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.reportGrid {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (pos : ∀ (j : ι), 0 < W {j}) (τ : ℝ)
+  (K : ℕ) :
+  (∃ Y,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        ∀ (j : ι), MSS.Variation.checkRow τ (W {j}) K (List.map (fun t => (t, Y j t)) (D.nodes j))) ↔
+    ∃ L,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) ∧ ∀ (j : ι), MSS.Variation.onAll τ (W {j}) K (L j)
+'MSS.Variation.reportGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Variation.fourCurve {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : MSS.Trio A B C) (ha : 0 < a)
+  (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  ∃ W L,
+    MSS.Gain γ W ∧
+      MSS.PL.Loss L ∧
+        L a = W {A} ∧
+          L (a + q) = W {A, B} ∧
+            L (a + q + p) = W {A, C} ∧
+              L (a + q + p + v) = W {B, C} ∧
+                (∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes L 0 s) ≤ 1) ∧
+                  (q ≤ min (γ * a) v → MSS.Variation.MaxTurns L 1)
+'MSS.Variation.fourCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Incidence.evenCount (t : ℕ) : Fintype.card (MSS.Incidence.Even t) = 2 * (t + 1).factorial
+'MSS.Incidence.evenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddRows (t ell : ℕ) :
+  Fintype.card (MSS.Incidence.Single t ell) = (t + 1) * (t + ell) * t.factorial ∧
+    Fintype.card (MSS.Incidence.Other t ell) = (t * t + ell * (t + 1)) * t.factorial ∧
+      Fintype.card (MSS.Incidence.Feedback t) = (t + 1) * t.factorial ∧
+        Fintype.card (MSS.Incidence.Double t (t + 1)) = (t + 1).choose 2 * t.factorial ∧
+          Fintype.card (MSS.Incidence.Double t t) = t.choose 2 * t.factorial ∧
+            Fintype.card (MSS.Incidence.WithJ t) = t * t.factorial
+'MSS.Incidence.oddRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddCount (t ell : ℕ) :
+  Fintype.card (MSS.Incidence.Odd t ell) = (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Incidence.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]

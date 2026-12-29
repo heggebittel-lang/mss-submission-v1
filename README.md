@@ -12,6 +12,6 @@ Manuscript source **Manuscript.tex**, SHA-256 (UTF-8, LF, file bytes)
 
 `f9b81a78ddf59f9ae1228ce957084a9f018dda7991e03905e80b631cabdc4b73`
 
-Lean checks include local retention, the fourth-choice cutoff, strict binary witnesses, minimum menu sizes, the finite-menu quantifier, four-dimensional Lebesgue volumes and optimal prices. The [concordance](THEOREM_MAP.md) specifies which results are covered by the Lean evidence.
+Lean checks include the minimum for strict unit comparisons, arbitrary positive one-sided derivative ratios, ordered bundle criteria, all-grid tests, local retention, the fourth-choice cutoff, strict binary witnesses, minimum menu sizes, the finite-menu quantifier, four-dimensional Lebesgue volumes and optimal prices. The [concordance](THEOREM_MAP.md) specifies which results are covered by the Lean evidence.
 
 Correspondence and permission requests may be sent to Yushang Cheng at 1302573502@qq.com.

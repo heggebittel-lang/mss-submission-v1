@@ -1,0 +1,30 @@
+MSS.PL.arbitraryKinks {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (σ : ι → ℝ)
+  (add : MSS.Gain 1 W) (fit : MSS.PL.FiniteFit D W σ) :
+  ∃ L d,
+    MSS.PL.CurveFit D W σ L ∧
+      (∀ (j : ι), 0 < d j) ∧
+        ∀ (ρ : ι → ℝ),
+          (∀ (j : ι), 0 < ρ j) →
+            ∃ u,
+              (∀ (j : ι),
+                  Continuous (u j) ∧
+                    StrictMono (u j) ∧
+                      u j 0 = 0 ∧
+                        u j 1 = W {j} ∧
+                          (∀ (t : ℝ), 0 ≤ t → u j (-t) = -L j t) ∧
+                            HasDerivWithinAt (L j) (d j) (Set.Ici 0) 0 ∧
+                              HasDerivWithinAt (u j) (d j / ρ j) (Set.Ici 0) 0 ∧
+                                d j / (d j / ρ j) = ρ j ∧ (ρ j = 1 → HasDerivAt (u j) (d j) 0)) ∧
+                ∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → ∑ i, u i (MSS.Utility.trade S j t i) = W S - L j t
+'MSS.PL.arbitraryKinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.calibrated {x d ρ : ℝ} (hx : 0 < x) (hd : 0 < d) (hp : 0 < ρ) {L : ℝ → ℝ} (loss : MSS.PL.Loss L)
+  (init : MSS.PL.Initial L d) :
+  ∃ u,
+    Continuous u ∧
+      StrictMono u ∧
+        u 0 = 0 ∧
+          u 1 = x ∧
+            (∀ (t : ℝ), 0 ≤ t → u (-t) = -L t) ∧
+              HasDerivWithinAt L d (Set.Ici 0) 0 ∧
+                HasDerivWithinAt u (d / ρ) (Set.Ici 0) 0 ∧ d / (d / ρ) = ρ ∧ (ρ = 1 → HasDerivAt u d 0)
+'MSS.PL.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]

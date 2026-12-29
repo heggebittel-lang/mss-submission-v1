@@ -1,0 +1,8 @@
+MSS.Variation.reportGrid {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (pos : ∀ (j : ι), 0 < W {j}) (τ : ℝ)
+  (K : ℕ) :
+  (∃ Y,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        ∀ (j : ι), MSS.Variation.checkRow τ (W {j}) K (List.map (fun t => (t, Y j t)) (D.nodes j))) ↔
+    ∃ L,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) ∧ ∀ (j : ι), MSS.Variation.onAll τ (W {j}) K (L j)
+'MSS.Variation.reportGrid' depends on axioms: [propext, Classical.choice, Quot.sound]

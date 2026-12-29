@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_MATHLIB = os.environ.get('MATHLIB_DIR')
 DEFAULT_LEAN = os.environ.get('LEAN', 'lean')
 IMPORT = re.compile(r'^(?:public\s+)?import\s+([A-Za-z0-9_.]+)', re.M)
-PAPER_AUDITS = ('MSSRoute',)
+PAPER_AUDITS = ('MSSFreeOne',)
 
 
 def sha(path: Path) -> str:

@@ -1,0 +1,12 @@
+MSS.Variation.fourCurve {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : MSS.Trio A B C) (ha : 0 < a)
+  (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  ∃ W L,
+    MSS.Gain γ W ∧
+      MSS.PL.Loss L ∧
+        L a = W {A} ∧
+          L (a + q) = W {A, B} ∧
+            L (a + q + p) = W {A, C} ∧
+              L (a + q + p + v) = W {B, C} ∧
+                (∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes L 0 s) ≤ 1) ∧
+                  (q ≤ min (γ * a) v → MSS.Variation.MaxTurns L 1)
+'MSS.Variation.fourCurve' depends on axioms: [propext, Classical.choice, Quot.sound]

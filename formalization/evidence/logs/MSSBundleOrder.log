@@ -1,0 +1,18 @@
+MSS.BundleCone.generators {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι) (m : ℕ) :
+  ∃ s,
+    (∀ g ∈ s, MSS.BundleCone.cone S g ∧ ∀ (i : Fin m), 0 ≤ g i) ∧
+      ∀ (g : Fin m → ℝ), MSS.BundleCone.cone S g → ∃ l, MSS.BundleCone.genSum l = g ∧ ∀ p ∈ l, 0 ≤ p.1 ∧ p.2 ∈ s
+'MSS.BundleCone.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.orderedConcave {m : ℕ} {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι)
+  (base : ∃ g, MSS.BundleCone.interiorGain S g ∧ ∀ (i : Fin m), 0 < g i) :
+  (∀ (w : Fin m → ℝ), (∀ (i : Fin m), 0 < w i) → MSS.BundleCone.Feasible (MSS.BundleCone.interiorGain S) w) ↔
+    MSS.BundleCone.Rays (MSS.BundleCone.cone S)
+'MSS.BundleCone.orderedConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.concaveOpen {m : ℕ} {ι : Type} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι)
+  (fail : ¬MSS.BundleCone.Rays (MSS.BundleCone.cone S)) :
+  MSS.BundleCone.Excluded (MSS.BundleCone.Feasible (MSS.BundleCone.interiorGain S))
+'MSS.BundleCone.concaveOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.convexOpen {m : ℕ} {ι : Type} [DecidableEq ι] (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (fail : ¬MSS.BundleCone.Fresh S m) :
+  MSS.BundleCone.Excluded fun w => MSS.BundleCone.ConvexFeasible S m (MSS.BundleCone.stretch w)
+'MSS.BundleCone.convexOpen' depends on axioms: [propext, Classical.choice, Quot.sound]

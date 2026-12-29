@@ -87,10 +87,12 @@ theorem dupLast (p : List ℝ) (d : ℝ) : ν (p ++ [d,d]) = ν (p ++ [d]) := by
   cases p with
   | nil => simp [ν,signs,steps,edge]
   | cons b t => exact congrArg (count none) (aux t b)
-theorem allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List ℝ)
+theorem gridWith (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List ℝ)
     (ha : 0 < A) (hd : 0 < d) (h : strictPoints 0 0 (ps ++ [(b,y)]))
+    (P : (ℝ → ℝ) → Prop)
+    (realize : ∀ l, strictPoints 0 0 l → P (interpolate 0 0 A l))
     (last : slopes (interpolate 0 0 A (ps ++ [(b,y)])) 0 (ps.map Prod.fst ++ [b]) = p ++ [d]) :
-    (∃ L : ℝ → ℝ, Continuous L ∧ StrictMono L ∧ L 0 = 0 ∧
+    (∃ L : ℝ → ℝ, P L ∧ L 0 = 0 ∧
       (∀ z ∈ ps ++ [(b,y)], L z.1 = z.2) ∧ (∀ t : ℝ, 0 ≤ t → 0 ≤ τ*(L t-A*t)) ∧
       ∀ s, Grid 0 s → anchored τ A (slopes L 0 s) ≤ K) ↔
     (∀ z ∈ ps ++ [(b,y)], 0 ≤ τ*(z.2-A*z.1)) ∧ anchored τ A (p ++ [d,terminal τ A d]) ≤ K := by
@@ -107,7 +109,7 @@ theorem allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List 
     obtain ⟨w,i,rfl⟩ := List.mem_map.mp mem
     exact (m w i).trans (v w i).symm
   constructor
-  · rintro ⟨L,_,_,z,m,a,c⟩
+  · rintro ⟨L,_,z,m,a,c⟩
     constructor
     · intro w i
       rw [← m w i]
@@ -134,13 +136,13 @@ theorem allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List 
       split <;> linarith
     obtain ⟨h',tail⟩ := extendLast 0 0 A b y r ps h rp
     let L := interpolate 0 0 A (ps ++ [(b,y),(b+1,y+r)])
-    obtain ⟨cont,mono,z,v⟩ := interpolate_spec _ _ _ _ ha h'
+    obtain ⟨_,_,z,v⟩ := interpolate_spec _ _ _ _ ha h'
     have w : ∀ i ∈ ps ++ [(b,y)], L i.1 = i.2 := by
       intro i hi
       apply v
       simp at hi ⊢
       tauto
-    refine ⟨L,cont,mono,z,w,?_,?_⟩
+    refine ⟨L,realize _ h',z,w,?_,?_⟩
     · intro t ht
       apply avgLine _ _ _ _ _ _ h' (by simp) _ (by rw [tail]; exact rt) t ht
       intro i hi
@@ -161,6 +163,20 @@ theorem allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List 
       change anchored τ A (slopes L 0 (ps.map Prod.fst ++ [b,b+1])) ≤ K
       rw [slopesAppend,same L z w,slopes,slopes,sec,List.append_assoc]
       exact c
+
+theorem allGrid (τ A b y d : ℝ) (K : ℕ) (ps : List (ℝ × ℝ)) (p : List ℝ)
+    (ha : 0 < A) (hd : 0 < d) (h : strictPoints 0 0 (ps ++ [(b,y)]))
+    (last : slopes (interpolate 0 0 A (ps ++ [(b,y)])) 0 (ps.map Prod.fst ++ [b]) = p ++ [d]) :
+    (∃ L : ℝ → ℝ, Continuous L ∧ StrictMono L ∧ L 0 = 0 ∧
+      (∀ z ∈ ps ++ [(b,y)], L z.1 = z.2) ∧ (∀ t : ℝ, 0 ≤ t → 0 ≤ τ*(L t-A*t)) ∧
+      ∀ s, Grid 0 s → anchored τ A (slopes L 0 s) ≤ K) ↔
+    (∀ z ∈ ps ++ [(b,y)], 0 ≤ τ*(z.2-A*z.1)) ∧ anchored τ A (p ++ [d,terminal τ A d]) ≤ K := by
+  have hP (l) (hl : strictPoints 0 0 l) :
+      Continuous (interpolate 0 0 A l) ∧ StrictMono (interpolate 0 0 A l) :=
+    ⟨(interpolate_spec _ _ _ _ ha hl).1,(interpolate_spec _ _ _ _ ha hl).2.1⟩
+  simpa only [and_assoc] using gridWith τ A b y d K ps p ha hd h
+    (fun L => Continuous L ∧ StrictMono L) hP last
+
 end
 end MSS.Variation
 #check MSS.Variation.allGrid
@@ -222,3 +238,4 @@ end MSS.Variation
 #print axioms MSS.Variation.freeGrid
 #check MSS.Variation.sharedGrid
 #print axioms MSS.Variation.sharedGrid
+

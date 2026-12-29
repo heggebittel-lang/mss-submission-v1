@@ -1,0 +1,4 @@
+MSS.Variation.zeroVariation (L : ℝ → ℝ) :
+  (∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes L 0 s) = 0) ↔
+    ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+'MSS.Variation.zeroVariation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+MSS.Variation.Repeated.forceTurns (K n : ℕ) (hn : K + 4 ≤ n) :
+  ∃ s,
+    MSS.Variation.Repeated.Positive s ∧
+      (MSS.Variation.Repeated.knots 1 s).length + 1 = 2 * K + 5 ∧
+        s.length + 2 ≤ n ∧ IsLeast (MSS.Variation.Repeated.MenuBudgets 1 s) (K + 1)
+'MSS.Variation.Repeated.forceTurns' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,7 +7,11 @@ python build.py --mathlib "/path/to/mathlib4"
 python verify.py
 ~~~
 
-The default target is MSSRoute. It imports the full singleton project. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+The default target is MSSFreeOne, which imports MSSRawSix and MSSRoute. It imports the full singleton project. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+
+## Appendix F
+
+[MSSRawSix](MSSRawSix.lean) works with six directed trades on any three distinct goods. It normalizes the six thresholds and proves a least query count on the same report space as the five-question lower bound. [MSSFreeOne](MSSFreeOne.lean) preserves gain comparisons and ties, then shifts every gain by the same nonnegative constant to control the first two loss secants. Each row chooses its own initial sign.
 
 ## Appendix H
 

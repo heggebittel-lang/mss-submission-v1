@@ -91,6 +91,12 @@ MSS.Critical.feedback.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOr
   (other : Kodd.compatibleEntry (H - c * x) τ) : Kodd.compatibleEntry (T - c * (b * T)) τ ∧ b * T - b * T = 0
 'MSS.Critical.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+## MSSFreeOne
+MSS.Five.singletonFree {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
+  (ha : ∀ e ∈ E, 0 < a e) (α : Kodd.Row n ℝ) (h : Kodd.base (Kodd.singletonData E a ha) α) :
+  ∃ g, Kodd.freeAt (Kodd.singletonData E a ha) 1 g
+'MSS.Five.singletonFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ## MSSGap
 MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Singleton.bound n q b) :
   ∃ ι x S U E,
@@ -352,6 +358,10 @@ MSS.Critical.keepTrade.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictO
 'MSS.Critical.keepTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSRanked
+
+## MSSRawSix
+MSS.Five.sixExact (n : ℕ) (h : 3 ≤ n) : IsLeast (MSS.Five.budgets n) 6
+'MSS.Five.sixExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSRoute
 MSS.Singleton.pathRealMinimum {n K : ℕ} (hn : K + 3 ≤ n) :

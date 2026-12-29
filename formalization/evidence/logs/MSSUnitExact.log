@@ -1,0 +1,11 @@
+MSS.Unit.threeExact {ι : Type} [Fintype ι] [DecidableEq ι] (A j k : ι) (aj : A ≠ j) (ak : A ≠ k) (jk : j ≠ k) :
+  IsLeast
+    {q |
+      ∃ D,
+        D.support.card = q ∧
+          MSS.Space.Single D ∧
+            MSS.Space.Consistent D ∧
+              ((∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ∨
+                ∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j))}
+    3
+'MSS.Unit.threeExact' depends on axioms: [propext, Classical.choice, Quot.sound]

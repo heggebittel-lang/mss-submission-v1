@@ -1,0 +1,13 @@
+MSS.Incidence.evenCount (t : ℕ) : Fintype.card (MSS.Incidence.Even t) = 2 * (t + 1).factorial
+'MSS.Incidence.evenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddRows (t ell : ℕ) :
+  Fintype.card (MSS.Incidence.Single t ell) = (t + 1) * (t + ell) * t.factorial ∧
+    Fintype.card (MSS.Incidence.Other t ell) = (t * t + ell * (t + 1)) * t.factorial ∧
+      Fintype.card (MSS.Incidence.Feedback t) = (t + 1) * t.factorial ∧
+        Fintype.card (MSS.Incidence.Double t (t + 1)) = (t + 1).choose 2 * t.factorial ∧
+          Fintype.card (MSS.Incidence.Double t t) = t.choose 2 * t.factorial ∧
+            Fintype.card (MSS.Incidence.WithJ t) = t * t.factorial
+'MSS.Incidence.oddRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddCount (t ell : ℕ) :
+  Fintype.card (MSS.Incidence.Odd t ell) = (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Incidence.oddCount' depends on axioms: [propext, Classical.choice, Quot.sound]

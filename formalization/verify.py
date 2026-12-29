@@ -34,6 +34,10 @@ for name, entry in mods.items():
     if outputs:
         texts.append(log)
 required = [
+    'MSS.Unit.threeExact','MSS.PL.arbitraryKinks','MSS.BundleCone.generators',
+    'MSS.BundleCone.orderedConcave','MSS.BundleCone.convexOpen','MSS.BundleCone.concaveOpen',
+    'MSS.Variation.reportGrid','MSS.Variation.zeroVariation','MSS.Variation.fourCurve',
+    'MSS.Variation.Repeated.forceTurns','MSS.Incidence.oddCount','MSS.Incidence.evenCount',
     'MSS.Variation.allGrid','MSS.Variation.freeGrid','MSS.Variation.sharedGrid',
     'MSS.Binary.transfer',
     'MSS.Binary.two',

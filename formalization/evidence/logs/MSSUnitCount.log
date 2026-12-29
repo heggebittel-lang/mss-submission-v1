@@ -1,0 +1,11 @@
+MSS.Unit.threeLower {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (j : ι) (s : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D)
+  (force :
+    (∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v (some j) < v none) ∨
+      ∀ (v : Option ι → ℝ), MSS.Unit.Representation D j v → v none < v (some j)) :
+  3 ≤ D.support.card
+'MSS.Unit.threeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.strictThree {ι : Type} {D : MSS.PL.Report ι} {A j k : ι} {u v w : ℝ} (a : D.asks j {A} u) (b : D.asks k {A} v)
+  (c : D.asks k {j} w) (hu : u ≤ 1) (l : w < v) (f : Option ι → ℝ) (r : MSS.Unit.Representation D j f) :
+  f (some j) < f none
+'MSS.Unit.strictThree' depends on axioms: [propext, Classical.choice, Quot.sound]

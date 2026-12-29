@@ -42,6 +42,8 @@ if not published:
     types.write_text("\n".join(logs),"utf8",newline="\n")
 t = types.read_text("utf8")
 check("sorryAx" not in t and "error:" not in t, "Audit log failure")
+for root in ('MSS.Singleton.pathRealMinimum','MSS.Singleton.pathSubfieldMinimum'):
+    check(root in names and root+': project proof dependency checks passed' in t, root+' missing dependency audit')
 for name in names:
     check(re.search("'"+re.escape(name)+r"' depends on axioms: \[propext, Classical.choice, Quot.sound\]",t), name+" axiom check failed")
 print(manifest["lean_version"])

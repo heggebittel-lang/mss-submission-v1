@@ -7,7 +7,11 @@ python build.py --mathlib "/path/to/mathlib4"
 python verify.py
 ~~~
 
-The default target is MSSGraph, which imports MSSEndpoint, MSSPath, MSSBend and MSSSingleton transitively. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+The default target is MSSRoute. It imports the full singleton project. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+
+## Appendix H
+
+[MSSRanked](MSSRanked.lean) assigns ranks to the single-row network and implements the direct feedback update. [MSSStopped](MSSStopped.lean) applies the first-zero construction to the actual focal curvature rows and proves feasibility and first-sign compatibility throughout the path. [MSSIntegrated](MSSIntegrated.lean) handles the critical configurations, including double rows, and returns a fit on the original dataset. [MSSRoute](MSSRoute.lean) derives the two exact common-start budgets and checks selected project dependencies in the elaborated proofs. The checks require the ranked, feedback, first-zero and double-row branches and reject the earlier common lower bound and exact minimum theorems. The fixed-sign bound, normal form, zero-order case and open attainment results are shared by both proofs.
 
 ## Reading the results
 

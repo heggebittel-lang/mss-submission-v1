@@ -151,6 +151,125 @@ Kodd.OrderedReport.two_query_shape.{u_1} {n : ℕ} {F : Type u_1} [Field F] [Lin
   (∃ a b, u.knots = [a, b] ∧ a.sources = {a.rep} ∧ b.sources = {b.rep}) ∨ ∃ k, u.knots = [k] ∧ k.sources.card = 2
 'Kodd.OrderedReport.two_query_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+## MSSIntegrated
+Kodd.rankedNetwork.{u_1, u_2} {F : Type u_1} {I : Type u_2} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (τ : Kodd.Ori) (dep : I → Option I) (A w x : I → F) (hA : ∀ (i : I), 0 < A i) (hw : ∀ (i : I), 0 < w i)
+  (hsingle : ∀ (i j : I), dep i = some j → ∀ (k : I), k ≠ i → dep k = none) (hnoloop : ∀ (i : I), dep i ≠ some i)
+  (px : ∀ (i : I), 0 < x i)
+  (hinitial :
+    ∀ (i : I),
+      Kodd.directionNonnegative τ
+        (x i -
+          match dep i with
+          | none => A i
+          | some j => w i * x j)) :
+  ∃ y,
+    (∀ (i : I), 0 < y i) ∧
+      (∀ (i : I),
+          y i =
+            match dep i with
+            | none => A i
+            | some j => w i * y j) ∧
+        ∀ (i : I), Kodd.directionNonnegative τ (x i - y i)
+'Kodd.rankedNetwork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.rankedHead.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : ℕ} (S E : Finset (Fin n))
+  (first J head : Fin n) (b : F) (α : Kodd.Row n F) (τ : Kodd.Ori) (hh : head ∈ S) (target : ↥S → Fin n) (c : ↥S → F)
+  (hb : 0 < b) (ha : ∀ (i : Fin n), 0 < α i) (hc : ∀ (i : ↥S), 0 < c i) (hne : first ≠ J)
+  (hhead : head = first ∨ head = J) (hfirstS : first ∈ S ↔ head = first) (hJS : J ∈ S ↔ head = J) (hfirstE : first ∉ E)
+  (hES : ∀ i ∈ E, i ∉ S) (hunique : ∀ (i j : ↥S), target i ∉ E → target j ∉ E → i = j)
+  (hnoSelf : ∀ (i : ↥S), target i ≠ ↑i) (hnoJ : ∀ (i : ↥S), target i ≠ J)
+  (hnoJfirst : ∀ (i : ↥S), ↑i = J → target i ≠ first)
+  (hproxy : Kodd.directionNonnegative τ (α first - Kodd.headFactor b first head * α head))
+  (hinitial : ∀ (i : ↥S), Kodd.directionNonnegative τ (α ↑i - c i * α (target i))) :
+  ∃ ν,
+    (∀ (i : ↥S), 0 < ν i) ∧
+      (∀ (i : ↥S), Kodd.headLift S first J head b α ν hh ↑i = c i * Kodd.headLift S first J head b α ν hh (target i)) ∧
+        (∀ (i : ↥S), Kodd.directionNonnegative τ (α ↑i - ν i)) ∧
+          Kodd.directionNonnegative τ (α first - Kodd.headLift S first J head b α ν hh first)
+'Kodd.rankedHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.directHead.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : ℕ} (D : Kodd.Data n F)
+  (st : Kodd.Star n F) (α : Kodd.Row n F) (τ : Kodd.Ori) (K : ℕ) (i : Fin n) (f s : Kodd.Knot n F)
+  (ks : List (Kodd.Knot n F)) (hst : st ∈ D.stars) (hhigh : Kodd.fixedAt D τ (K + 1) α)
+  (hknots : st.knots = f :: s :: ks) (hfrep : f.rep = Kodd.basisRow i) (hkeepI : ∀ q ∈ s :: ks, q.rep i = 0)
+  (_htarget : st.target ≠ i) (hkeepJ : ∀ q ∈ st.knots, q.rep st.target = 0)
+  (htiesI : ∀ q ∈ st.knots, ∀ r ∈ q.sources, r i = q.rep i)
+  (htiesJ : ∀ q ∈ st.knots, ∀ r ∈ q.sources, r st.target = q.rep st.target) (hbf : 0 < f.threshold)
+  (hbs : f.threshold < s.threshold) (hdepth : st.knots.length ≤ K + 2)
+  (houtside : ∀ u ∈ D.stars, u ≠ st → u.knots.length ≤ K + 1) (hunusedI : Kodd.unusedSourceOutside D st i)
+  (hunusedJ : Kodd.unusedSourceOutside D st st.target) (unique : ∀ u ∈ D.stars, u ≠ st → u.target ≠ st.target)
+  (hmove : Kodd.directionNonnegative τ (α i - f.threshold * (Kodd.rowEval s.rep α / s.threshold))) :
+  have T := Kodd.rowEval s.rep α / s.threshold;
+  have U := f.threshold * T;
+  have H := T;
+  Kodd.fixedAt D τ K (Function.update (Function.update α i U) st.target H)
+'Kodd.directHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.stoppedFit.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : ℕ} (D : Kodd.Data n F)
+  (st : Kodd.Star n F) (α β : Kodd.Row n F) (τ : Kodd.Ori) (K : ℕ) (hK : 1 ≤ K) (hst : st ∈ D.stars)
+  (hhigh : Kodd.fixedAt D τ (K + 1) α) (hnot : ¬Kodd.reversalAtMost τ K (Kodd.curvature st α))
+  (hdepth : st.knots.length = K + 2) (hthresholds : Kodd.increasingFrom 0 (List.map Kodd.Knot.threshold st.knots))
+  (hpositive : ∀ (i : Fin n), 0 < β i) (hties : ∀ u ∈ D.stars, Kodd.ties u β) (hmove : Kodd.oddMovement τ α β st.knots)
+  (hfzero : Kodd.zeroHead (Kodd.curvature st β))
+  (houtside :
+    ∀ u ∈ D.stars,
+      u ≠ st → u.knots.length ≤ 2 ∧ Kodd.increasingFrom 0 (Kodd.gainValues u β) ∧ Kodd.zeroHead (Kodd.curvature u β)) :
+  ∃ s,
+    0 < s ∧
+      s ≤ 1 ∧
+        (∀ (t : F),
+            0 ≤ t →
+              t ≤ s →
+                Kodd.base D (Kodd.affineGains t α β) ∧
+                  ∀ u ∈ D.stars, Kodd.headCompatible τ (Kodd.curvature u (Kodd.affineGains t α β))) ∧
+          (∀ (t : F),
+              0 ≤ t →
+                t < s →
+                  ∀ r ∈ Kodd.alternatingRows τ.flip (Kodd.curvatureRows st).tail,
+                    0 < Kodd.rowEval r (Kodd.affineGains t α β)) ∧
+            (s = 1 ∨ 0 ∈ (Kodd.curvature st (Kodd.affineGains s α β)).tail) ∧ Kodd.commonAt D K (Kodd.affineGains s α β)
+'Kodd.stoppedFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_ordered_neutral_endpoint.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} {τ : Kodd.Ori} {D : Kodd.OrderedReport.Dataset n F} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
+  (hall : ∀ u ∈ Kodd.OrderedReport.activeOutside D N.focal, u.queryCount = 1)
+  (hnoJfirst :
+    ∀ (u : Kodd.OrderedReport.ActiveQuery D N.focal), u.source = N.focal.target → (↑u).target ≠ N.first.rep) :
+  ∃ β,
+    (∀ (i : Fin n), 0 < β i) ∧
+      (∀ u ∈ D.toData.stars, Kodd.ties u β) ∧
+        Kodd.oddMovement τ N.initialGain β N.focal.toStar.knots ∧
+          Kodd.zeroHead (Kodd.curvature N.focal.toStar β) ∧
+            ∀ u ∈ D.toData.stars,
+              u ≠ N.focal.toStar →
+                u.knots.length ≤ 2 ∧ Kodd.increasingFrom 0 (Kodd.gainValues u β) ∧ Kodd.zeroHead (Kodd.curvature u β)
+'Kodd.OrderedReport.path_ordered_neutral_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_ordered_feedback_escape.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
+  (hK : 1 ≤ K) (hall : ∀ v ∈ Kodd.OrderedReport.activeOutside D N.focal, v.queryCount = 1)
+  (u : Kodd.OrderedReport.ActiveQuery D N.focal) (hsource : u.source = N.focal.target)
+  (htarget : (↑u).target = N.first.rep) : D.CommonFits K
+'Kodd.OrderedReport.path_ordered_feedback_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_ordered_even_targets_escape.{u_1} {F : Type u_1} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] {n K : ℕ} {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori}
+  (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (hK : 1 ≤ K)
+  (htargets : Kodd.OrderedReport.activeTargetSet D N.focal = Kodd.OrderedReport.evenSourceSet N.second N.tail) :
+  D.CommonFits K
+'Kodd.OrderedReport.path_ordered_even_targets_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_ordered_singleton_escape.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n K : ℕ} {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
+  (hK : 1 ≤ K) (hall : ∀ u ∈ Kodd.OrderedReport.activeOutside D N.focal, u.queryCount = 1) : D.CommonFits K
+'Kodd.OrderedReport.path_ordered_singleton_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_critical_common_escape.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n : ℕ} (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (K : ℕ) (hK : 1 ≤ K)
+  (hQ : D.queryCount ≤ Kodd.OrderedReport.fixedBudget K) (hh : D.FixedFits τ (K + 1)) : D.CommonFits K
+'Kodd.OrderedReport.path_critical_common_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_common_lower.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : ℕ}
+  (D : Kodd.OrderedReport.Dataset n F) (K : ℕ) (hQ : D.queryCount ≤ Kodd.OrderedReport.fixedBudget K)
+  (hh : D.CommonFits (K + 1)) : D.CommonFits K
+'Kodd.OrderedReport.path_common_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.path_common_budget_lower.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {n : ℕ} (D : Kodd.OrderedReport.Dataset n F) (K : ℕ) (hh : D.CommonFits (K + 1)) (hl : ¬D.CommonFits K) :
+  Kodd.OrderedReport.fixedBudget K + 1 ≤ D.queryCount
+'Kodd.OrderedReport.path_common_budget_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ## MSSLift
 MSSLift.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapped_eval`:
   [LinearOrder F]
@@ -232,6 +351,18 @@ MSS.Critical.keepTrade.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictO
   Kodd.compatibleEntry (MSS.Critical.mix t x X - c * MSS.Critical.mix t z Z) τ
 'MSS.Critical.keepTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+## MSSRanked
+
+## MSSRoute
+MSS.Singleton.pathRealMinimum {n K : ℕ} (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n ℝ true K) (MSS.Singleton.price true K)
+'MSS.Singleton.pathRealMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.pathSubfieldMinimum {n K : ℕ} (B : Subfield ℝ) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n (↥B) true K) (MSS.Singleton.price true K)
+'MSS.Singleton.pathSubfieldMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.pathRealMinimum: project proof dependency checks passed
+MSS.Singleton.pathSubfieldMinimum: project proof dependency checks passed
+
 ## MSSSingleton
 MSS.Cycles.linearLosses {J G : Type} (P : J → G → ℝ → Prop) (pos : ∀ (j : J) (i : G) (r : ℝ), P j i r → 0 < r) :
   (∃ s g, (∀ (j : J), 0 < s j) ∧ (∀ (i : G), 0 < g i) ∧ ∀ (j : J) (i : G) (r : ℝ), P j i r → g i = s j * r) ↔
@@ -247,3 +378,5 @@ Kodd.complete_saturation {n : ℕ} (a : Kodd.CompensationArc n → ℝ) (ha : �
 Kodd.complete_projection_saturation {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
   (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.projectsComplete E a τ K ↔ Kodd.projectsComplete E a τ 1
 'Kodd.complete_projection_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSStopped

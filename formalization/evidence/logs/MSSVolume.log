@@ -1,0 +1,27 @@
+MSS.Posted.integratedShare (T u w h k : ℝ) :
+  ((T - k) * ∫ (b : ℝ) in u..w, (b - u) * (h - b)) / (T ^ 4 / 24) = MSS.Posted.share T u w h k
+'MSS.Posted.integratedShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.simplex {γ e T a q p v : ℝ} (hg : 0 < γ) (he : 0 ≤ e) :
+  e < a ∧ 2 * e < q ∧ 2 * e < p ∧ 2 * e < v ∧ a + q + p + v + e < T ∧ q + 2 * e ≤ γ * (a - e) ∧ q + 2 * e ≤ v - 2 * e ↔
+    ∃ x z y r,
+      0 < x ∧
+        0 < z ∧
+          0 ≤ y ∧
+            0 ≤ r ∧
+              q = 2 * e + x ∧
+                p = 2 * e + z ∧
+                  a = e + (4 * e + x) / γ + y ∧ v = 6 * e + x + r ∧ (2 + 1 / γ) * x + z + y + r < T - (12 + 4 / γ) * e
+'MSS.Posted.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.slice {H : ℝ} (hH : 0 < H) (L : ℝ) : ∫ (x : ℝ) in 0..L / H, (L - H * x) ^ 3 / 6 = L ^ 4 / (24 * H)
+'MSS.Posted.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.robustShare {γ T : ℝ} (hg : 0 < γ) (ht : 0 < T) (e : ℝ) :
+  have H := 2 + 1 / γ;
+  have L := max (T - (12 + 4 / γ) * e) 0;
+  (∫ (x : ℝ) in 0..L / H, (L - H * x) ^ 3 / 6) / (T ^ 4 / 24) = 1 / H * max (1 - (12 + 4 / γ) * e / T) 0 ^ 4
+'MSS.Posted.robustShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.detected {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k a b c d : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m : Bool) (ia : MSS.Posted.Choice i a u)
+  (jb : MSS.Posted.Choice j b w) (lc : MSS.Posted.Choice l c h) (md : MSS.Posted.Choice m d k) (na : a ≠ u) (nb : b ≠ w)
+  (nc : c ≠ h) (nd : d ≠ k) :
+  ¬MSS.Posted.Null A B C γ u w h k i j l m ↔ (u < a ∧ b < w ∧ c < h ∧ k < d) ∧ w - u ≤ k - h ∧ w - u ≤ γ * u
+'MSS.Posted.detected' depends on axioms: [propext, Classical.choice, Quot.sound]

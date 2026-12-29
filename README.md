@@ -7,6 +7,10 @@ Research materials by **Yushang Cheng**.
 - [Theorem concordance](THEOREM_MAP.md) lists the Lean statements and the scope of each formal result.
 - [Copyright and permissions](LICENSE) and [third-party notices](THIRD_PARTY.md) apply to this repository.
 
-Manuscript LaTeX source SHA-256
-`ceee8ad1eeffd0a20eca66ae65cdf8f2c6edcdfe48f8ebac7fca27aedbf85afc`.
+Manuscript source **Manuscript.tex**, SHA-256 (UTF-8, LF, file bytes)
+
+`f9b81a78ddf59f9ae1228ce957084a9f018dda7991e03905e80b631cabdc4b73`
+
+Lean checks include local retention, the fourth-choice cutoff, binary offers, the finite-menu quantifier, slice integrals and optimal prices. The [concordance](THEOREM_MAP.md) specifies which results are covered by the Lean evidence.
+
 Correspondence and permission requests may be sent to Yushang Cheng at 1302573502@qq.com.

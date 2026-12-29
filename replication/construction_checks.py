@@ -4,7 +4,7 @@ from collections import Counter
 
 if not __debug__:
     raise SystemExit("Run without -O so that the test assertions are active.")
-# Appendix E. J = 0. Even targets are required. Allow one additional
+# Appendix H, proving (E.1). J = 0. Even targets are required. Allow one additional
 # good outside the focal list. The two factors include boundary equality.
 cnt=Counter()
 for m in range(3,9):

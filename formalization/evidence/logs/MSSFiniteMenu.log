@@ -1,0 +1,9 @@
+MSS.Space.finiteMenu {ι E : Type} [DecidableEq ι] [Fintype ι] [Fintype E] (pay : E → ι) (gift : E → Finset ι)
+  (price : E → ℝ) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        ∀ (answer : E → Bool),
+          (∃ D, MSS.Space.Compatible pay gift price answer D ∧ MSS.Space.Consistent D) →
+            ∃ D, MSS.Space.Compatible pay gift price answer D ∧ ∀ (γ : ℝ), 0 < γ → γ ≤ ε → MSS.PL.Fixed D γ (-1)
+'MSS.Space.finiteMenu' depends on axioms: [propext, Classical.choice, Quot.sound]

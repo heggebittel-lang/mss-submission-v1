@@ -1,0 +1,8 @@
+All-grid tail, assigned zero sign and two cycle examples passed.
+Local retention at (2,3,4,6): 49 concave witnesses and five boundary checks passed.
+Strict additive fits for the other 15 patterns: 1890.
+YNNY price/floor tests: 630, excluding both shapes: 161.
+Appendix G: strict fits and four directions for the eight offers passed.
+Corollary 2: 25 exact volume checks via vertices in threshold coordinates passed.
+Table 4: gamma=1, prices=(3, 6, 9, 12)/16, share=27/1024, coverage=81/1024.
+Table 4: gamma=1/2, prices=(12, 18, 27, 33)/44, share=27/1936, coverage=27/484.

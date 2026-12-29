@@ -33,7 +33,11 @@ for name, entry in mods.items():
         reported[declaration] = dependencies
     if outputs:
         texts.append(log)
-required = ['MSS.Unit.reportIdentification','MSS.Unit.quotientPath',
+required = ['MSS.retention_iff','MSS.fourth_iff','MSS.cutoff','MSS.Posted.binary_iff',
+    'MSS.Space.finiteMenu','MSS.Posted.upper','MSS.Posted.optimal','MSS.Posted.table',
+    'MSS.Posted.simplex','MSS.Posted.integratedShare','MSS.Posted.slice',
+    'MSS.Posted.robustShare','MSS.Posted.detected',
+    'MSS.Unit.reportIdentification','MSS.Unit.quotientPath',
     'MSS.BundleCone.convexCriterion','MSS.BundleCone.concaveCriterion',
     'MSS.Variation.identicalBudgets','MSS.Variation.Repeated.minimum']
 assert all(d in reported for d in required), set(required)-reported.keys()
@@ -42,4 +46,3 @@ print(summary, end='')
 if '--published' not in sys.argv:
     (results/'verification.txt').write_text(summary,encoding='utf8')
     (results/'types.txt').write_text('\n'.join(texts),encoding='utf8')
-

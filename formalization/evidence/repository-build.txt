@@ -1,9 +1,173 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 51 local modules in dependency closure
+[1/51] checking MSS
+PASSED MSS (86.97s)
+[2/51] checking MSSVariation
+PASSED MSSVariation (9.78s)
+[3/51] checking MSSGain
+PASSED MSSGain (11.16s)
+[4/51] checking MSSFour
+PASSED MSSFour (10.17s)
+[5/51] checking MSSBox
+PASSED MSSBox (9.91s)
+[6/51] checking MSSEight
+PASSED MSSEight (10.7s)
+[7/51] checking MSSRow
+PASSED MSSRow (11.59s)
+[8/51] checking MSSSeven
+PASSED MSSSeven (11.66s)
+[9/51] checking MSSModel
+PASSED MSSModel (9.75s)
+[10/51] checking MSSAudit
+PASSED MSSAudit (9.27s)
+[11/51] checking MSSRobust
+PASSED MSSRobust (20.72s)
+[12/51] checking MSSExact
+PASSED MSSExact (12.42s)
+[13/51] checking MSSMix
+PASSED MSSMix (29.59s)
+[14/51] checking MSSUtility
+PASSED MSSUtility (12.67s)
+[15/51] checking MSSInterp
+PASSED MSSInterp (16.28s)
+[16/51] checking MSSShape
+PASSED MSSShape (11.17s)
+[17/51] checking MSSLoss
+PASSED MSSLoss (10.67s)
+[18/51] checking MSSReport
+PASSED MSSReport (11.12s)
+[19/51] checking MSSRowCurve
+PASSED MSSRowCurve (12.62s)
+[20/51] checking MSSBehavior
+PASSED MSSBehavior (12.19s)
+[21/51] checking MSSAdjust
+PASSED MSSAdjust (9.84s)
+[22/51] checking MSSSmall
+PASSED MSSSmall (11.17s)
+[23/51] checking MSSMenu
+PASSED MSSMenu (10.97s)
+[24/51] checking MSSFourMin
+PASSED MSSFourMin (12.53s)
+[25/51] checking MSSFixed
+PASSED MSSFixed (11.05s)
+[26/51] checking MSSTriad
+PASSED MSSTriad (12.39s)
+[27/51] checking MSSResults
+PASSED MSSResults (12.16s)
+[28/51] checking MSSFinal
+PASSED MSSFinal (10.41s)
+[29/51] checking MSSScale
+PASSED MSSScale (24.78s)
+[30/51] checking MSSSaturation
+PASSED MSSSaturation (12.91s)
+[31/51] checking MSSBlocks
+PASSED MSSBlocks (12.7s)
+[32/51] checking MSSGrid
+PASSED MSSGrid (11.83s)
+[33/51] checking MSSGridExact
+PASSED MSSGridExact (11.78s)
+[34/51] checking MSSProfile
+PASSED MSSProfile (11.7s)
+[35/51] checking MSSTurns
+PASSED MSSTurns (11.56s)
+[36/51] checking MSSReportTurns
+PASSED MSSReportTurns (11.72s)
+[37/51] checking MSSRepeated
+PASSED MSSRepeated (12.08s)
+[38/51] checking MSSRepeatedWitness
+PASSED MSSRepeatedWitness (12.12s)
+[39/51] checking MSSCone
+PASSED MSSCone (9.67s)
+[40/51] checking MSSGenerators
+PASSED MSSGenerators (9.19s)
+[41/51] checking MSSCriterion
+PASSED MSSCriterion (9.75s)
+[42/51] checking MSSGraph
+PASSED MSSGraph (11.36s)
+[43/51] checking MSSOrder
+PASSED MSSOrder (10.16s)
+[44/51] checking MSSUnit
+PASSED MSSUnit (10.53s)
+[45/51] checking MSSUnitReport
+PASSED MSSUnitReport (11.44s)
+[46/51] checking MSSInterval
+PASSED MSSInterval (11.67s)
+[47/51] checking MSSNextAudit
+PASSED MSSNextAudit (11.25s)
 [48/51] checking MSSRepeatedMenu
-PASSED MSSRepeatedMenu (12.52s)
+PASSED MSSRepeatedMenu (11.67s)
+[49/51] checking MSSConvex
+PASSED MSSConvex (9.74s)
 [50/51] checking MSSConvexCriterion
-PASSED MSSConvexCriterion (10.19s)
+PASSED MSSConvexCriterion (10.17s)
 [51/51] checking MSSQuotientPath
-PASSED MSSQuotientPath (11.7s)
-ALL REQUESTED MODULES PASSED (48 valid cached modules)
+PASSED MSSQuotientPath (11.78s)
+ALL REQUESTED MODULES PASSED (0 valid cached modules)
+
+Extension module build times from build_manifest.json (seconds)
+MSSRetention 12.16
+MSSPosted 15.55
+MSSPrice 12.22
+MSSVolume 17.44
+MSSFiniteMenu 11.8
+
+Final dependency and hash check
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+56 local modules in dependency closure
+[1/56] cached MSS
+[2/56] cached MSSVariation
+[3/56] cached MSSGain
+[4/56] cached MSSFour
+[5/56] cached MSSBox
+[6/56] cached MSSEight
+[7/56] cached MSSRow
+[8/56] cached MSSSeven
+[9/56] cached MSSModel
+[10/56] cached MSSAudit
+[11/56] cached MSSRobust
+[12/56] cached MSSExact
+[13/56] cached MSSMix
+[14/56] cached MSSUtility
+[15/56] cached MSSInterp
+[16/56] cached MSSShape
+[17/56] cached MSSLoss
+[18/56] cached MSSReport
+[19/56] cached MSSRowCurve
+[20/56] cached MSSBehavior
+[21/56] cached MSSAdjust
+[22/56] cached MSSSmall
+[23/56] cached MSSMenu
+[24/56] cached MSSFourMin
+[25/56] cached MSSFixed
+[26/56] cached MSSTriad
+[27/56] cached MSSResults
+[28/56] cached MSSFinal
+[29/56] cached MSSScale
+[30/56] cached MSSSaturation
+[31/56] cached MSSBlocks
+[32/56] cached MSSGrid
+[33/56] cached MSSGridExact
+[34/56] cached MSSProfile
+[35/56] cached MSSTurns
+[36/56] cached MSSReportTurns
+[37/56] cached MSSRepeated
+[38/56] cached MSSRepeatedWitness
+[39/56] cached MSSCone
+[40/56] cached MSSGenerators
+[41/56] cached MSSCriterion
+[42/56] cached MSSGraph
+[43/56] cached MSSOrder
+[44/56] cached MSSUnit
+[45/56] cached MSSUnitReport
+[46/56] cached MSSInterval
+[47/56] cached MSSNextAudit
+[48/56] cached MSSRepeatedMenu
+[49/56] cached MSSConvex
+[50/56] cached MSSConvexCriterion
+[51/56] cached MSSQuotientPath
+[52/56] cached MSSRetention
+[53/56] cached MSSPosted
+[54/56] cached MSSPrice
+[55/56] cached MSSVolume
+[56/56] cached MSSFiniteMenu
+ALL REQUESTED MODULES PASSED (56 valid cached modules)

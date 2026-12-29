@@ -666,3 +666,81 @@ MSS.Unit.quotientPath {ι : Type} [DecidableEq ι] (D : MSS.PL.Report ι) (j : �
   MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) a b ↔
     MSS.Unit.Reach (MSS.Unit.reportGraph D j) a b ∧ ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) b a
 'MSS.Unit.quotientPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.cutoff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a : ℝ} (t : MSS.Trio A B C) {b c d : ℝ} (ha : 0 < a) (hb : a < b)
+  (hc : b < c) (hg : 0 ≤ γ) (hu : γ ≤ 1) (bound : b - a ≤ γ * a)
+  (fit :
+    c < d → MSS.Fits A B C γ a (b - a) (c - b) (d - c) MSS.Up ∨ MSS.Fits A B C γ a (b - a) (c - b) (d - c) MSS.Down) :
+  d < c + (b - a)
+'MSS.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.retention_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v ρ : ℝ} (t : MSS.Trio A B C) (ha : 0 < a)
+  (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hu : γ ≤ 1) :
+  MSS.Retains A B C γ a q p v ρ ↔ 0 < ρ ∧ ρ ≤ 1 ∧ γ ≤ ρ ∧ ρ < q / a
+'MSS.retention_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.fourth_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : MSS.Trio A B C) (ha : 0 < a) (hq : 0 < q)
+  (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  MSS.Fits A B C γ a q p v MSS.Up ∨ MSS.Fits A B C γ a q p v MSS.Down ↔ v < q ∨ γ * a < q
+'MSS.fourth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Posted.binary_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m : Bool) :
+  ¬MSS.Posted.Null A B C γ u w h k i j l m ↔
+    (i = true ∧ j = false ∧ l = false ∧ m = true) ∧ w - u ≤ k - h ∧ w - u ≤ γ * u
+'MSS.Posted.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Posted.upper {T γ u w h k : ℝ} (hg : 0 < γ) (hu : 0 < u) (hw : u < w) (hh : w < h) (hk : h < k) (ht : k < T)
+  (x : w - u ≤ k - h) (y : w - u ≤ γ * u) : MSS.Posted.share T u w h k ≤ 3 / (16 * MSS.Posted.scale γ ^ 2)
+'MSS.Posted.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.optimal {T γ : ℝ} (hg : 0 < γ) (ht : 0 < T) :
+  have x := T / (2 * MSS.Posted.scale γ);
+  have u := x / γ;
+  have w := u + x;
+  have k := 3 * T / 4;
+  have h := k - x;
+  0 < u ∧
+    u < w ∧
+      w < h ∧
+        h < k ∧ k < T ∧ w - u ≤ k - h ∧ w - u ≤ γ * u ∧ MSS.Posted.share T u w h k = 3 / (16 * MSS.Posted.scale γ ^ 2)
+'MSS.Posted.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.table :
+  3 / (16 * MSS.Posted.scale 1 ^ 2) / (1 / (2 + 1 / 1)) = 81 / 1024 ∧
+    3 / (16 * MSS.Posted.scale (1 / 2) ^ 2) / (1 / (2 + 1 / (1 / 2))) = 27 / 484
+'MSS.Posted.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Space.finiteMenu {ι E : Type} [DecidableEq ι] [Fintype ι] [Fintype E] (pay : E → ι) (gift : E → Finset ι)
+  (price : E → ℝ) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        ∀ (answer : E → Bool),
+          (∃ D, MSS.Space.Compatible pay gift price answer D ∧ MSS.Space.Consistent D) →
+            ∃ D, MSS.Space.Compatible pay gift price answer D ∧ ∀ (γ : ℝ), 0 < γ → γ ≤ ε → MSS.PL.Fixed D γ (-1)
+'MSS.Space.finiteMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+MSS.Posted.integratedShare (T u w h k : ℝ) :
+  ((T - k) * ∫ (b : ℝ) in u..w, (b - u) * (h - b)) / (T ^ 4 / 24) = MSS.Posted.share T u w h k
+'MSS.Posted.integratedShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.simplex {γ e T a q p v : ℝ} (hg : 0 < γ) (he : 0 ≤ e) :
+  e < a ∧ 2 * e < q ∧ 2 * e < p ∧ 2 * e < v ∧ a + q + p + v + e < T ∧ q + 2 * e ≤ γ * (a - e) ∧ q + 2 * e ≤ v - 2 * e ↔
+    ∃ x z y r,
+      0 < x ∧
+        0 < z ∧
+          0 ≤ y ∧
+            0 ≤ r ∧
+              q = 2 * e + x ∧
+                p = 2 * e + z ∧
+                  a = e + (4 * e + x) / γ + y ∧ v = 6 * e + x + r ∧ (2 + 1 / γ) * x + z + y + r < T - (12 + 4 / γ) * e
+'MSS.Posted.simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.slice {H : ℝ} (hH : 0 < H) (L : ℝ) : ∫ (x : ℝ) in 0..L / H, (L - H * x) ^ 3 / 6 = L ^ 4 / (24 * H)
+'MSS.Posted.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.robustShare {γ T : ℝ} (hg : 0 < γ) (ht : 0 < T) (e : ℝ) :
+  have H := 2 + 1 / γ;
+  have L := max (T - (12 + 4 / γ) * e) 0;
+  (∫ (x : ℝ) in 0..L / H, (L - H * x) ^ 3 / 6) / (T ^ 4 / 24) = 1 / H * max (1 - (12 + 4 / γ) * e / T) 0 ^ 4
+'MSS.Posted.robustShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Posted.detected {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k a b c d : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m : Bool) (ia : MSS.Posted.Choice i a u)
+  (jb : MSS.Posted.Choice j b w) (lc : MSS.Posted.Choice l c h) (md : MSS.Posted.Choice m d k) (na : a ≠ u) (nb : b ≠ w)
+  (nc : c ≠ h) (nd : d ≠ k) :
+  ¬MSS.Posted.Null A B C γ u w h k i j l m ↔ (u < a ∧ b < w ∧ c < h ∧ k < d) ∧ w - u ≤ k - h ∧ w - u ≤ γ * u
+'MSS.Posted.detected' depends on axioms: [propext, Classical.choice, Quot.sound]

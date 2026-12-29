@@ -1,0 +1,5 @@
+MSS.Posted.binary_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ u w h k : ℝ} (t : MSS.Trio A B C) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m : Bool) :
+  ¬MSS.Posted.Null A B C γ u w h k i j l m ↔
+    (i = true ∧ j = false ∧ l = false ∧ m = true) ∧ w - u ≤ k - h ∧ w - u ≤ γ * u
+'MSS.Posted.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

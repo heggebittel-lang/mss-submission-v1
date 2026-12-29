@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_MATHLIB = os.environ.get('MATHLIB_DIR')
 DEFAULT_LEAN = os.environ.get('LEAN', 'lean')
 IMPORT = re.compile(r'^(?:public\s+)?import\s+([A-Za-z0-9_.]+)', re.M)
-PAPER_AUDITS = ('MSSRepeatedMenu', 'MSSConvexCriterion', 'MSSQuotientPath')
+PAPER_AUDITS = ('MSSRepeatedMenu', 'MSSConvexCriterion', 'MSSQuotientPath', 'MSSVolume', 'MSSFiniteMenu')
 
 
 def sha(path: Path) -> str:
@@ -50,8 +50,8 @@ def main() -> int:
         args.lean = args.lean.resolve()
     os.chdir(ROOT)
     output = ROOT / '_build'
-    (output / 'build').mkdir(exist_ok=True)
-    (output / 'logs').mkdir(exist_ok=True)
+    (output / 'build').mkdir(parents=True, exist_ok=True)
+    (output / 'logs').mkdir(parents=True, exist_ok=True)
     paths = [output / 'build', args.mathlib / '.lake/build/lib/lean']
     paths += [p / '.lake/build/lib/lean' for p in
               sorted((args.mathlib / '.lake/packages').glob('*')) if p.is_dir()]
@@ -129,4 +129,3 @@ def main() -> int:
 
 if __name__ == '__main__':
     raise SystemExit(main())
-

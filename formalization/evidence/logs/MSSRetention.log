@@ -1,0 +1,14 @@
+MSS.cutoff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a : ℝ} (t : MSS.Trio A B C) {b c d : ℝ} (ha : 0 < a) (hb : a < b)
+  (hc : b < c) (hg : 0 ≤ γ) (hu : γ ≤ 1) (bound : b - a ≤ γ * a)
+  (fit :
+    c < d → MSS.Fits A B C γ a (b - a) (c - b) (d - c) MSS.Up ∨ MSS.Fits A B C γ a (b - a) (c - b) (d - c) MSS.Down) :
+  d < c + (b - a)
+'MSS.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.retention_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v ρ : ℝ} (t : MSS.Trio A B C) (ha : 0 < a)
+  (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) (hu : γ ≤ 1) :
+  MSS.Retains A B C γ a q p v ρ ↔ 0 < ρ ∧ ρ ≤ 1 ∧ γ ≤ ρ ∧ ρ < q / a
+'MSS.retention_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.fourth_iff {ι : Type} [DecidableEq ι] {A B C : ι} {γ a q p v : ℝ} (t : MSS.Trio A B C) (ha : 0 < a) (hq : 0 < q)
+  (hp : 0 < p) (hv : 0 < v) (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  MSS.Fits A B C γ a q p v MSS.Up ∨ MSS.Fits A B C γ a q p v MSS.Down ↔ v < q ∨ γ * a < q
+'MSS.fourth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

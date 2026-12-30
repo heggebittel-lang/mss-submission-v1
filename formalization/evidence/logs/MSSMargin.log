@@ -1,0 +1,3 @@
+MSS.Interval.positiveMargin {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ) :
+  MSS.Interval.System D γ σ ↔ ∃ δ ∈ MSS.Interval.Program D γ σ, 0 < δ
+'MSS.Interval.positiveMargin' depends on axioms: [propext, Classical.choice, Quot.sound]

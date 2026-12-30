@@ -6,16 +6,19 @@ namespace Kodd.OrderedReport
 
 variable {n : ℕ} {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
+omit [IsStrictOrderedRing F] in
 theorem queryCount_split (D : Dataset n F) (st : StarSpec n F)
     (pre post : List (StarSpec n F)) (h : D.stars = pre ++ st :: post) :
     D.queryCount = st.queryCount + ((pre ++ post).map StarSpec.queryCount).sum := by
   simp only [Dataset.queryCount,h,List.map_append,List.map_cons,List.sum_append,List.sum_cons]
   omega
 
+omit [IsStrictOrderedRing F] in
 theorem other_star_mem_rest {st t : StarSpec n F} {pre post : List (StarSpec n F)}
     (h : t ∈ pre ++ st :: post) (hne : t ≠ st) : t ∈ pre ++ post := by
   simpa only [List.mem_append,List.mem_cons,hne,false_or] using h
 
+omit [IsStrictOrderedRing F] in
 theorem star_depth_le_count (st : StarSpec n F) : st.knots.length ≤ st.queryCount := by
   unfold StarSpec.queryCount
   induction st.knots with
@@ -33,6 +36,7 @@ theorem list_count_mem_le_sum (xs : List ℕ) {c : ℕ} (hc : c ∈ xs) : c ≤ 
     · exact Nat.le_add_right _ _
     · exact (ih h).trans (Nat.le_add_left _ _)
 
+omit [IsStrictOrderedRing F] in
 theorem outside_depth_le_count (D : Dataset n F) (st u : StarSpec n F)
     (hst : st ∈ D.stars) (hu : u ∈ D.stars) (hne : u ≠ st) :
     u.knots.length ≤ D.queryCount-st.queryCount := by
@@ -52,15 +56,17 @@ def endpoints : List (StarSpec n F) → Finset (Fin n)
   | [] => ∅
   | st :: sts => knotEndpoints st.target st.knots ∪ endpoints sts
 
+omit [IsStrictOrderedRing F] in
 private theorem mem_knotEndpoints {j i : Fin n} {ks : List (KnotClass n F)} :
     i ∈ knotEndpoints j ks ↔ (i = j ∧ ks ≠ []) ∨ ∃ k ∈ ks, i ∈ k.sources := by
   induction ks with
   | nil => simp [knotEndpoints]
   | cons k ks ih =>
-    simp only [knotEndpoints,Finset.mem_union,Finset.mem_insert,ih,List.cons_ne_nil,and_true,
+    simp only [knotEndpoints,Finset.mem_union,Finset.mem_insert,ih,
       List.mem_cons,exists_eq_or_imp]
     tauto
 
+omit [IsStrictOrderedRing F] in
 private theorem mem_endpoints {ts : List (StarSpec n F)} {i : Fin n} :
     i ∈ endpoints ts ↔ ∃ t ∈ ts, StarUses t i := by
   induction ts with
@@ -68,6 +74,7 @@ private theorem mem_endpoints {ts : List (StarSpec n F)} {i : Fin n} :
   | cons t ts ih =>
     simp only [endpoints,Finset.mem_union,mem_knotEndpoints,ih,List.mem_cons,exists_eq_or_imp,StarUses]
 
+omit [IsStrictOrderedRing F] in
 private theorem card_knotEndpoints (j : Fin n) (ks : List (KnotClass n F)) :
     (knotEndpoints j ks).card ≤ (ks.map fun k => k.sources.card).sum + if ks = [] then 0 else 1 := by
   induction ks with
@@ -96,6 +103,7 @@ noncomputable def activeStarCount (ts : List (StarSpec n F)) : ℕ := by
   classical
   exact (ts.filter fun st => decide (st.knots ≠ [])).length
 
+omit [IsStrictOrderedRing F] in
 private theorem endpoint_card (ts : List (StarSpec n F)) :
     (endpoints ts).card ≤ (ts.map StarSpec.queryCount).sum + activeStarCount ts := by
   classical
@@ -114,6 +122,7 @@ private theorem endpoint_card (ts : List (StarSpec n F)) :
         List.map_cons,List.sum_cons,endpoints] at *
       omega
 
+omit [IsStrictOrderedRing F] in
 theorem activeStarCount_le_queries (ts : List (StarSpec n F)) :
     activeStarCount ts ≤ (ts.map StarSpec.queryCount).sum := by
   classical
@@ -176,8 +185,10 @@ private theorem filter_length_mono {A : Type*} (p q : A → Bool) (L : List A)
   | cons a L ih =>
     have htail := ih (fun b hb => h b (List.mem_cons_of_mem a hb))
     have hhead := h a (by simp)
-    cases hp : p a <;> cases hq : q a <;> simp_all <;> omega
+    cases hp : p a <;> cases hq : q a <;> simp_all
+    omega
 
+omit [IsStrictOrderedRing F] in
 theorem protection_count_le_slots (D : Dataset n F) (st : StarSpec n F)
     (pre post : List (StarSpec n F)) (hs : D.stars = pre ++ st :: post) :
     targetExternalBit D st + externallyProtectedCount D st ≤
@@ -217,6 +228,7 @@ theorem protection_count_le_slots (D : Dataset n F) (st : StarSpec n F)
   have hh := hcap.trans ((hitCount_card _ E hdis).trans hc)
   omega
 
+omit [IsStrictOrderedRing F] in
 theorem protection_count_le_twice (D : Dataset n F) (st : StarSpec n F) (hst : st ∈ D.stars) :
     targetExternalBit D st + externallyProtectedCount D st ≤ 2*(D.queryCount-st.queryCount) := by
   obtain ⟨pre,post,hs⟩ := List.mem_iff_append.mp hst

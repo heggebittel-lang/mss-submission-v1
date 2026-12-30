@@ -1,0 +1,38 @@
+MSS.Tables.Nine.calibration :
+  MSS.Tables.Nine.revised 0 = MSS.Tables.Nine.original 0 ∧
+    MSS.Tables.Nine.revised 1 = MSS.Tables.Nine.original 1 ∧
+      ∀ (i : Fin 5), 1 ≤ ↑i → MSS.Tables.Nine.revised i.succ = MSS.Tables.Nine.revised i.castSucc + 1 / 10 ^ (2 * ↑i)
+'MSS.Tables.Nine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.readings :
+  List.map MSS.Tables.Nine.price (MSS.Tables.Nine.whole 0) = [1, 2, 3, 4, 5] ∧
+    List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 1) = [1] ∧
+      List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 2) = [3] ∧
+        List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 3) = [2] ∧
+          List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 4) = [1 / 4] ∧ MSS.Tables.Nine.short 5 = []
+'MSS.Tables.Nine.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.preserves :
+  (MSS.Tables.support MSS.Tables.Nine.whole).card = 30 ∧
+    Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) ⊆
+      Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯)
+'MSS.Tables.Nine.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.size : (MSS.Tables.support MSS.Tables.Nine.short).card = 9
+'MSS.Tables.Nine.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.fullSupport : MSS.Tables.support MSS.Tables.Nine.whole = Finset.univ
+'MSS.Tables.Nine.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.shortFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) Kodd.Ori.plus 4
+    MSS.Tables.Nine.original
+'MSS.Tables.Nine.shortFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.lower (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row 6 ℝ)
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) τ k x) :
+  τ = Kodd.Ori.plus ∧ 4 ≤ k
+'MSS.Tables.Nine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯) Kodd.Ori.plus 1
+    MSS.Tables.Nine.revised
+'MSS.Tables.Nine.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.minima (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯ P) 4 ∧
+    IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯ P) 1 ∧
+      IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price P) 1
+'MSS.Tables.Nine.minima' depends on axioms: [propext, Classical.choice, Quot.sound]

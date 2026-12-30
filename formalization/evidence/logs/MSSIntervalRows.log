@@ -1,0 +1,16 @@
+MSS.Interval.Survey.intersection {ι E : Type} [DecidableEq ι] [Fintype E] (D : MSS.Interval.Survey ι E) (k : D.Key)
+  (t : ℝ) : t ∈ Set.Icc (D.lower k) (D.upper k) ↔ ∀ (e : E), D.key e = k → t ∈ Set.Icc (D.lo e) (D.hi e)
+'MSS.Interval.Survey.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.Survey.overlap_iff {ι E : Type} [DecidableEq ι] [Fintype E] (D : MSS.Interval.Survey ι E) :
+  D.Overlap ↔ ∀ (i j : E), D.pay i = D.pay j → D.gift i = D.gift j → D.lo i ≤ D.hi j
+'MSS.Interval.Survey.overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.Survey.compress_iff {ι E : Type} [DecidableEq ι] [Fintype E] (D : MSS.Interval.Survey ι E) (γ : ℝ)
+  (σ : ι → ℝ) : MSS.Interval.Feasible D γ σ ↔ ∃ (h : D.Overlap), MSS.Interval.Feasible (D.compressed h) γ σ
+'MSS.Interval.Survey.compress_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.Survey.compressedOptimum {ι E : Type} [DecidableEq ι] [Fintype E] (D : MSS.Interval.Survey ι E) (γ : ℝ)
+  (σ : ι → ℝ) [Fintype ι] [Nonempty ι] :
+  MSS.Interval.Feasible D γ σ ↔ ∃ (h : D.Overlap), ∃ δ, IsGreatest (MSS.Interval.Program (D.compressed h) γ σ) δ ∧ 0 < δ
+'MSS.Interval.Survey.compressedOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.Survey.disjoint {ι E : Type} [DecidableEq ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ) {i j : E}
+  (p : D.pay i = D.pay j) (s : D.gift i = D.gift j) (u : D.hi i < D.lo j) : ¬MSS.Interval.Feasible D γ σ
+'MSS.Interval.Survey.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+MSS.PL.Gifts.twoGain {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) {a b γ y : ℝ} (ha : 0 < a) (ab : a ≤ b)
+  (hu : γ ≤ 1) (hy : 0 < y) (uy : y ≤ a) (ly : γ * a ≤ y) : MSS.Gain γ (G.twoValue a b y)
+'MSS.PL.Gifts.twoGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.questions {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) [Fintype ι] (t : MSS.PL.Gifts.Spacings) :
+  (G.three t).support.card = 3
+'MSS.PL.Gifts.questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.tiedNodes {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) [Fintype ι] (t : MSS.PL.Gifts.Spacings)
+  (e : t.a = t.b) :
+  (G.three t).support.card = 3 ∧
+    ((G.three t).nodes G.J).length = 2 ∧
+      ∀ (W : Finset ι → ℝ) (σ : ι → ℝ), MSS.PL.FiniteFit (G.three t) W σ → W {G.A} = W {G.B}
+'MSS.PL.Gifts.tiedNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.limits {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) {γ : ℝ} [Fintype ι] (t : MSS.PL.Gifts.Spacings)
+  {σ : ℝ} (h : MSS.PL.Fixed (G.three t) γ σ) : (σ = 1 → t.c ≤ t.a + t.b) ∧ (σ = -1 → γ * t.a ≤ t.c - t.b)
+'MSS.PL.Gifts.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.constructThree {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) {γ y : ℝ} [Fintype ι]
+  (t : MSS.PL.Gifts.Spacings) {σ : ℝ} (hu : γ ≤ 1) (p : 0 < y) (u : y ≤ t.a) (l : γ * t.a ≤ y)
+  (s : σ ≤ σ * (y / (t.c - t.b))) : MSS.PL.Fixed (G.three t) γ σ
+'MSS.PL.Gifts.constructThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Gifts.triad {ι : Type} [DecidableEq ι] (G : MSS.PL.Gifts ι) {γ : ℝ} [Fintype ι] (t : MSS.PL.Gifts.Spacings)
+  (hu : γ ≤ 1) :
+  (MSS.PL.Fixed (G.three t) γ 1 ↔ t.c ≤ t.a + t.b) ∧
+    (MSS.PL.Fixed (G.three t) γ (-1) ↔ γ * t.a ≤ t.c - t.b) ∧ MSS.PL.Implemented (G.three t) γ True
+'MSS.PL.Gifts.triad' depends on axioms: [propext, Classical.choice, Quot.sound]

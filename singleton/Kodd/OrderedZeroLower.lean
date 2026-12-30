@@ -25,6 +25,7 @@ private theorem unique_count_one {A : Type*} (w : A → ℕ) (L : List A)
       · have hle := list_count_mem_le_sum _ (List.mem_map.mpr ⟨b,hb,rfl⟩ : w b ∈ xs.map w)
         omega
 
+omit [IsStrictOrderedRing F] in
 private theorem one_query_star (st : StarSpec n F) (h : st.queryCount = 1) :
     ∃ k : KnotClass n F, st.knots = [k] ∧ k.sources.card = 1 := by
   have hd := star_depth_le_count st
@@ -35,6 +36,7 @@ private theorem one_query_star (st : StarSpec n F) (h : st.queryCount = 1) :
   obtain ⟨k,hk⟩ := List.length_eq_one_iff.mp (show st.knots.length = 1 by omega)
   exact ⟨k,hk,by simpa [StarSpec.queryCount,hk] using h⟩
 
+omit [IsStrictOrderedRing F] in
 private theorem singleton_tie (α : Row n F) {k : KnotClass n F} (h : k.sources.card = 1) :
     ∀ i ∈ k.sources, α i = α k.rep :=
   fun _ hi => congrArg α (Finset.card_le_one_iff.mp h.le hi k.rep_mem)

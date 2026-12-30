@@ -1,0 +1,19 @@
+MSS.Variation.Repeated.Goods.questions {ι : Type} {s : List MSS.Variation.Repeated.GapWidth} {b : ℝ} [DecidableEq ι]
+  [Fintype ι] (D : MSS.Variation.Repeated.Goods ι s.length) (hb : 0 < b) (hs : MSS.Variation.Repeated.Positive s) :
+  (D.report hb hs).support.card = 2 * s.length + 1
+'MSS.Variation.Repeated.Goods.questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.Repeated.Goods.budget_iff {ι : Type} {s : List MSS.Variation.Repeated.GapWidth} {b : ℝ} [DecidableEq ι]
+  (D : MSS.Variation.Repeated.Goods ι s.length) (hb : 0 < b) (hs : MSS.Variation.Repeated.Positive s) (k : ℕ) :
+  MSS.Variation.CurveCap (D.report hb hs) 1 k ↔ k ∈ MSS.Variation.Repeated.Budgets b s
+'MSS.Variation.Repeated.Goods.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.Repeated.Goods.rawMinimum {ι : Type} {s : List MSS.Variation.Repeated.GapWidth} {b : ℝ} [DecidableEq ι]
+  (D : MSS.Variation.Repeated.Goods ι s.length) (hb : 0 < b) (hs : MSS.Variation.Repeated.Positive s) :
+  IsLeast {k | MSS.Variation.CurveCap (D.report hb hs) 1 k} (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s)) ∧
+    IsLeast {k | MSS.Variation.FiniteCap (D.report hb hs) 1 k}
+      (MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s))
+'MSS.Variation.Repeated.Goods.rawMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.Repeated.forceRaw {ι : Type} [DecidableEq ι] [Fintype ι] (K : ℕ) (hn : K + 4 ≤ Fintype.card ι) :
+  ∃ D,
+    D.support.card = 2 * K + 5 ∧
+      IsLeast {k | MSS.Variation.CurveCap D 1 k} (K + 1) ∧ IsLeast {k | MSS.Variation.FiniteCap D 1 k} (K + 1)
+'MSS.Variation.Repeated.forceRaw' depends on axioms: [propext, Classical.choice, Quot.sound]

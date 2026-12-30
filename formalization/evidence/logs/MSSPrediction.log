@@ -1,0 +1,30 @@
+MSS.Binary.readings {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) (W : Finset ι → ℝ)
+  (L : ι → ℝ → ℝ) :
+  (∀ (j : ι) (S : Finset ι) (t : ℝ), (F.data r).asks j S t → L j t = W S) ↔
+    L F.J r.a = W {F.A} ∧ L F.J r.b = W {F.A, F.B} ∧ L F.J r.c = W {F.A, F.C} ∧ L F.J r.d = W {F.B, F.C}
+'MSS.Binary.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.predict_iff {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) {γ a b c p : ℝ} [Fintype ι] (ha : 0 < a)
+  (hb : a < b) (hc : b < c) (hp : 0 < p) (hg : 0 ≤ γ) (hu : γ ≤ 1) (s : Bool) :
+  MSS.Binary.Predict F a b c p γ s ↔ p < c + (b - a) ∨ γ * a < b - a
+'MSS.Binary.predict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.samOffer {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) {p : ℝ} [Fintype ι] (s : Bool) (hp : 0 < p) :
+  MSS.Binary.Predict F 2 3 4 p (1 / 2) s ↔ p < 5
+'MSS.Binary.samOffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.samTies {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) {W : Finset ι → ℝ} {L : ι → ℝ → ℝ}
+  (l : MSS.PL.Loss (L F.J))
+  (x : ∀ (j : ι) (S : Finset ι) (t : ℝ), (F.data MSS.PL.Four.outdoors).asks j S t → L j t = W S) :
+  W {F.A} = L F.J 2 ∧
+    W {F.A, F.B} = L F.J 3 ∧
+      W {F.A, F.C} = L F.J 4 ∧
+        L F.J 5 < W {F.B, F.C} ∧ ∀ (i j k : Bool), MSS.Binary.Quoted (MSS.Binary.posted F 2 3 4 5 i j k true) false W L
+'MSS.Binary.samTies' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.strictMiss {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) [Fintype ι] :
+  MSS.PL.Implemented (F.data MSS.Binary.missed) 1 False ∧
+    ¬MSS.PL.Implemented (F.data MSS.Binary.missed) 1 True ∧
+      (∀ (W : Finset ι → ℝ) (L : ι → ℝ → ℝ),
+          MSS.PL.Loss (L F.J) →
+            (∀ (j : ι) (S : Finset ι) (t : ℝ), (F.data MSS.Binary.missed).asks j S t → L j t = W S) →
+              MSS.Binary.Quoted (MSS.Binary.posted F 2 3 4 5 true true true true) true W L) ∧
+        (∃ W, MSS.Gain 1 W ∧ MSS.Binary.Quoted (MSS.Binary.posted F 2 3 4 5 true true true true) true W fun x => id) ∧
+          MSS.Binary.Direct (MSS.Binary.posted F 2 3 4 5 true true true true) 1 true MSS.Binary.either
+'MSS.Binary.strictMiss' depends on axioms: [propext, Classical.choice, Quot.sound]

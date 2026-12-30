@@ -1,0 +1,21 @@
+MSS.Variation.turns_length (v : List ℝ) : MSS.Variation.ν v ≤ v.length - 2
+'MSS.Variation.turns_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.zeroCap {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (γ : ℝ) :
+  MSS.Variation.CurveCap D γ 0 ↔ MSS.PL.Implemented D γ True
+'MSS.Variation.zeroCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.depthCap {ι : Type} {γ : ℝ} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι)
+  (fit : MSS.PL.Implemented D γ False) {k : ℕ} (depth : ∀ (j : ι), (D.nodes j).length ≤ k + 2) :
+  MSS.Variation.CurveCap D γ k
+'MSS.Variation.depthCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.shortCap {ι : Type} {γ : ℝ} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι)
+  (fit : MSS.PL.Implemented D γ False) (n : D.support.card ≤ 3) : MSS.Variation.CurveCap D γ 1
+'MSS.Variation.shortCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.threeCap {γ : ℝ} (D : MSS.PL.Report (Fin 3)) (fit : MSS.PL.Implemented D γ False) :
+  MSS.Variation.CurveCap D γ 1
+'MSS.Variation.threeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.fourCap {ι : Type} {γ : ℝ} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) (hg : 0 ≤ γ)
+  (hu : γ ≤ 1) : MSS.Variation.CurveCap (F.data r) γ 1
+'MSS.Variation.fourCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.goodSpecificTurns {ι : Type} {γ : ℝ} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι)
+  (h : ¬MSS.PL.Implemented D γ True) (c : MSS.Variation.CurveCap D γ 1) : IsLeast {k | MSS.Variation.CurveCap D γ k} 1
+'MSS.Variation.goodSpecificTurns' depends on axioms: [propext, Classical.choice, Quot.sound]

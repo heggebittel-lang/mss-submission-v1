@@ -46,7 +46,7 @@ theorem ordered_neutral_endpoint (N : CriticalNormalForm D τ K)
       (α N.first.rep-headFactor N.first.threshold N.first.rep N.head*α N.head) := by
     rcases N.head_choice with hfirst | hJ
     · rw [hfirst]
-      simp only [headFactor, if_pos rfl, one_mul, sub_self]
+      simp only [headFactor]
       cases τ <;> simp [directionNonnegative]
     · have hne : N.head ≠ N.first.rep := by rw [hJ]; exact Ne.symm (normal_first_ne_target N)
       simpa only [headFactor, hJ, if_neg (Ne.symm (normal_first_ne_target N))] using
@@ -134,7 +134,7 @@ theorem ordered_neutral_endpoint (N : CriticalNormalForm D τ K)
   have hvf : v ≠ N.focal := fun h => hne (congrArg StarSpec.toStar h)
   by_cases hnil : v.knots = []
   · simp only [StarSpec.toStar, hnil, List.map_nil, List.length_nil, Nat.zero_le, gainValues,
-      increasingFrom, and_true, curvature, secantsFrom, differences]
+      increasingFrom, curvature, secantsFrom, differences]
     exact ⟨trivial, trivial, Or.inl rfl⟩
   · let q : ActiveQuery D N.focal := ⟨v, (mem_activeOutside D N.focal v).mpr ⟨hv, hvf, hnil⟩⟩
     have hQ := hall v q.property

@@ -1,0 +1,18 @@
+MSS.PL.restrictClasses {ι : Type} {D R : MSS.PL.Report ι} [DecidableEq ι] (h : MSS.PL.RetainsAnswers D R) (γ σ : ℝ)
+  (P : Prop) : (MSS.PL.Implemented R γ P → MSS.PL.Implemented D γ P) ∧ (MSS.PL.Fixed R γ σ → MSS.PL.Fixed D γ σ)
+'MSS.PL.restrictClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.opposed {ι : Type} {D : MSS.PL.Report ι} {a b : ℝ} {j k : ι} [DecidableEq ι] {p q : ℝ} {S T : Finset ι}
+  (x : D.asks j S a) (y : D.asks j T b) (ab : a < b) (z : D.asks k T p) (w : D.asks k S q) (pq : p < q) :
+  ¬MSS.Space.Consistent D
+'MSS.PL.opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Loss.compose {L f : ℝ → ℝ} (u : MSS.PL.Loss L) (v : MSS.PL.Loss f) : MSS.PL.Loss (f ∘ L)
+'MSS.PL.Loss.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.singletonTransform {ι : Type} {D : MSS.PL.Report ι} [DecidableEq ι] [Fintype ι] {W : Finset ι → ℝ}
+  {L : ι → ℝ → ℝ} (s : MSS.Space.Single D) (z : W ∅ = 0) (i : MSS.Utility.Inc W) (m : ∀ (j : ι), MSS.PL.Loss (L j))
+  (o : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) {f : ℝ → ℝ} (l : MSS.PL.Loss f) :
+  ∃ V, MSS.Gain 1 V ∧ (MSS.PL.Realized D V fun x => 0) ∧ ∀ (k : ι), V {k} = f (W {k})
+'MSS.PL.singletonTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.singletonRatios {ι : Type} {D : MSS.PL.Report ι} {a b : ℝ} {i j k : ι} [DecidableEq ι] [Fintype ι]
+  (s : MSS.Space.Single D) (h : MSS.Space.Consistent D) (x : D.asks k {i} a) (y : D.asks k {j} b) (ab : a < b) :
+  MSS.PL.CardinalRatios D i j = Set.Ioi 1
+'MSS.PL.singletonRatios' depends on axioms: [propext, Classical.choice, Quot.sound]

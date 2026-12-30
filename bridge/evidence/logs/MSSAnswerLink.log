@@ -1,0 +1,15 @@
+MSS.Link.records {n : ℕ} (D : MSS.PL.Report (Fin n)) :
+  MSS.Link.Tracks D (MSS.Link.queries D) ∧
+    (MSS.Link.queries D).length = D.support.card ∧
+      (List.map (fun q => (q.target, q.sources)) (MSS.Link.queries D)).Nodup
+'MSS.Link.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.grid {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (j : Fin n) : D.nodes j = Kodd.thresholdKeys B j
+'MSS.Link.Tracks.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.points_eq {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} {α : Kodd.Row n ℝ}
+  {Y : Fin n → ℝ → ℝ} (h : MSS.Link.Tracks D B) (o : MSS.Link.Exact D α Y) (j : Fin n) :
+  (Kodd.groupStar B j).points α = MSS.Link.points D Y j
+'MSS.Link.Tracks.points_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.base_iff {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (α : Kodd.Row n ℝ) : Kodd.base (Kodd.normalizedBundleData B) α ↔ ∃ Y, MSS.Link.Chart D α Y
+'MSS.Link.Tracks.base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

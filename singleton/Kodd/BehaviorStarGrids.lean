@@ -33,8 +33,8 @@ theorem singleton_star_grid {E : Finset (CompensationArc n)} {a : CompensationAr
     st.points α = es.map (fun e => (a e,α (arcSource e))) := by
   classical
   let r (x y : ℝ × ℝ) := x.1 < y.1
-  letI : Std.Antisymm r := ⟨fun _ _ h₁ h₂ => (lt_asymm h₁ h₂).elim⟩
-  letI : Std.Irrefl r := ⟨fun _ => lt_irrefl _⟩
+  let : Std.Antisymm r := ⟨fun _ _ h₁ h₂ => (lt_asymm h₁ h₂).elim⟩
+  let : Std.Irrefl r := ⟨fun _ => lt_irrefl _⟩
   have hl : (st.points α).Pairwise r := by
     have h := ((increasingFrom_iff 0 _).mp
       (normalizedBundleData_ordered (singletonQueries E a ha) st hs)).2

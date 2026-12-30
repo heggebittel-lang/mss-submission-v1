@@ -1,0 +1,8 @@
+MSS.Projection.eliminate {I : Type} [Fintype I] (a b : I → ℝ) :
+  (∃ z, ∀ (i : I), 0 ≤ a i + b i * z) ↔
+    (∀ (i : { i // b i = 0 }), 0 ≤ a ↑i) ∧
+      ∀ (i : { i // 0 < b i }) (j : { i // b i < 0 }), (0 - a ↑i) / b ↑i ≤ (0 - a ↑j) / b ↑j
+'MSS.Projection.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Projection.System.closed {α : Type} {P : MSS.Projection.Pred α} [Fintype α] (h : MSS.Projection.System P) :
+  IsClosed {d | ∃ x, P d x}
+'MSS.Projection.System.closed' depends on axioms: [propext, Classical.choice, Quot.sound]

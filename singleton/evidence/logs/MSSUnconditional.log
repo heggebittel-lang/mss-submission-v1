@@ -1,0 +1,22 @@
+MSS.ThreeEdges.count.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F) :
+  (MSS.ThreeEdges.readings D).length = D.queryCount
+'MSS.ThreeEdges.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.observed.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F)
+  (e : MSS.ThreeEdges.Pair n) : e ∈ (MSS.ThreeEdges.readings D).toFinset ↔ ∃ v, MSS.ThreeEdges.atPrice D e v
+'MSS.ThreeEdges.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.unique.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F)
+  (e : MSS.ThreeEdges.Pair n) (v w : F) (hv : MSS.ThreeEdges.atPrice D e v) (hw : MSS.ThreeEdges.atPrice D e w) : v = w
+'MSS.ThreeEdges.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.linearSecants.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (st : Kodd.OrderedReport.StarSpec n F) (x : Fin n → F) (s : F) (m : ∀ k ∈ st.knots, x k.rep = k.threshold * s) :
+  Kodd.OrderedReport.positiveSecants x st = List.replicate st.knots.length s
+'MSS.ThreeEdges.linearSecants' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.fromLines.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (x l : Fin n → F) (p : ∀ (i : Fin n), 0 < x i)
+  (q : ∀ (j : Fin n), 0 < l j)
+  (t : ∀ (e : MSS.ThreeEdges.Pair n) (v : F), MSS.ThreeEdges.atPrice D e v → x e.1 = v * l e.2)
+  (u : ∀ (j : Fin n), Kodd.compatibleEntry (l j - x j) τ) : D.FixedFits τ 0
+'MSS.ThreeEdges.fromLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.unconditional.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (b : D.queryCount ≤ 3) : D.CommonFits 0
+'MSS.ThreeEdges.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

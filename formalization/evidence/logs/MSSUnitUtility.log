@@ -1,0 +1,18 @@
+MSS.Unit.values_iff {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (s : MSS.Space.Single D)
+  (v : Option ι → ℝ) : MSS.Unit.ComponentValues D j v ↔ MSS.Unit.Representation D j v
+'MSS.Unit.values_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Unit.proposition1 {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (j : ι) (s : MSS.Space.Single D)
+  (h : MSS.Space.Consistent D) :
+  ((∀ (v : Option ι → ℝ), MSS.Unit.ComponentValues D j v → v (some j) < v none) ↔
+      MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) (some j) none) ∧
+    ((∀ (v : Option ι → ℝ), MSS.Unit.ComponentValues D j v → v none < v (some j)) ↔
+        MSS.Unit.StrictPath (MSS.Unit.reportGraph D j) none (some j)) ∧
+      ((∀ (v : Option ι → ℝ), MSS.Unit.ComponentValues D j v → v (some j) = v none) ↔
+          MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none ∧
+            MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j)) ∧
+        (¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) (some j) none →
+          ¬MSS.Unit.Reach (MSS.Unit.reportGraph D j) none (some j) →
+            (∃ v, MSS.Unit.ComponentValues D j v ∧ v (some j) < v none) ∧
+              (∃ v, MSS.Unit.ComponentValues D j v ∧ v none < v (some j)) ∧
+                ∃ v, MSS.Unit.ComponentValues D j v ∧ v (some j) = v none)
+'MSS.Unit.proposition1' depends on axioms: [propext, Classical.choice, Quot.sound]

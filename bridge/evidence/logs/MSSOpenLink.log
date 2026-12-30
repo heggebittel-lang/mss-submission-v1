@@ -1,0 +1,24 @@
+MSS.Link.open_subset_exact (n K : ℕ) (b : Bool) : MSS.Link.openQuestions n K b ⊆ MSS.Link.costs n K b
+'MSS.Link.open_subset_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.universalBox {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E l u α,
+    E.card = MSS.Singleton.price b K ∧
+      IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+        (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+          (∀ (i : Fin n), 0 < α i) ∧
+            ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+              (∀ (i : ↥E), 0 < a i) ∧
+                (∃ D, MSS.Link.Arcs D E (MSS.Singleton.readThreshold E a)) ∧
+                  ∀ (D : MSS.PL.Report (Fin n)),
+                    MSS.Link.Arcs D E (MSS.Singleton.readThreshold E a) →
+                      D.support.card = E.card ∧
+                        MSS.Link.Pinned D true (K + 1) α ∧
+                          IsLeast (MSS.Link.Orders D b) (K + 1) ∧
+                            IsLeast (MSS.Link.Projected D b) 1 ∧
+                              ∀ (τ : Bool) (β : Kodd.Row n ℝ), b = true ∨ τ = true → ¬MSS.Link.Pinned D τ K β
+'MSS.Link.universalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openSharp {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Link.openQuestions n K b) (MSS.Singleton.price b K)
+'MSS.Link.openSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openEmpty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) : MSS.Link.openQuestions n K b = ∅
+'MSS.Link.openEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,24 +1,42 @@
 # Singleton reports
 
-Use Lean 4.33.1, a built mathlib 4.33.1 checkout, and Python 3.10 or later. Run these commands in this directory.
+The [theorem concordance](../THEOREM_MAP.md) lists the entry points for completion, observed-order budgets and independent starts. [The bridge](../bridge/README.md) states these results on the report type used for bundle questions.
 
-~~~sh
-python build.py --mathlib "/path/to/mathlib4"
-python verify.py
-~~~
+## Reports and orders
 
-The default target is MSSFreeOne, which imports MSSRawSix and MSSRoute. It imports the full singleton project. The five-question proof counts distinct directed trades before grouping equal thresholds. It constructs a shared gain vector and permits a separate initial sign for each payment row. Pass `--lean /path/to/lean` to select the compiler and `--force` to rebuild all local modules. The build uses its own output directory and reads mathlib without modifying it. Run `python verify.py --published` to compare sources with archived evidence without compiling.
+[OrderedReport](Kodd/OrderedReport.lean) gives a knot one strictly positive threshold and a nonempty set of sources. A source belongs to at most one knot in its payment row. The row's query count is the sum of source-set sizes. Equal thresholds force exactly equal gains. [OrderedSupport](Kodd/OrderedSupport.lean) normalizes a threshold vector on an injectively labelled set of trades.
+
+The signs in [Sign](Kodd/Sign.lean) allow equality in both directions. A prescribed start fixes the first assigned sign, including a zero first difference. In the budget and completion interfaces `false` selects a fixed positive start and `true` permits a common start of either sign. The latter can change when a lower-order fit is constructed. Independent starts are a separate policy. All rows use one positive gain vector within each fit.
+
+## Appendix E and Appendix H
+
+[Ordered costs](MSSOrderedCosts.lean) gives the pointwise reductions, the low-dimensional infinities and the exact prices over the reals and each subfield of the reals. The fixed negative start has a lower bound. The reductions apply to arbitrary data in a linearly ordered field. For the upper bounds over a real subfield, a rational point is chosen inside a real open box. [Physical supports](MSSPhysical.lean) use one coordinate for each actual ordered pair and one high-order gain vector throughout a box.
+
+| Proof step | Source |
+|---|---|
+| A common zero-order fit for any three trades | [Linear certificate](MSSFieldThree.lean) and [transfer to knot data](MSSUnconditional.lean) |
+| Lower bound and critical classification | [Fixed sign](Kodd/OrderedLower.lean), [normal form](Kodd/OrderedNormalForm.lean), [outside sources and targets](Kodd/OrderedCriticalRoles.lean) |
+| Endpoint construction | [Target order](MSSRanked.lean), [endpoints and feedback](MSSEndpoint.lean), [single and double rows](MSSIntegrated.lean) |
+| Stop at the first vanishing difference | [Affine path](MSSPath.lean), [preservation of feasibility](MSSStopped.lean) |
+| Entry from a legal report, followed by a proof-dependency check | [Common lower bound](MSSIntegrated.lean), [real and subfield minima](MSSRoute.lean) |
+| Completion and the sharp drop | [Completion](MSSCompletion.lean), [maximum discrepancy](MSSGap.lean), [failure without local finiteness](MSSStartConflict.lean) |
+| Numerical tables | [Six to twelve questions](MSSTableSix.lean), [nine to thirty questions](MSSTableNine.lean) |
+
+[MSSRoute](MSSRoute.lean) checks selected dependencies in the elaborated common-start proofs. These checks require the three-trade construction, normal form, endpoint and stopping argument and exclude dependence on earlier common lower and exact minimum results.
 
 ## Appendix F
 
-[MSSRawSix](MSSRawSix.lean) works with six directed trades on any three distinct goods. It normalizes the six thresholds and proves a least query count on the same report space as the five-question lower bound. [MSSFreeOne](MSSFreeOne.lean) preserves gain comparisons and ties, then shifts every gain by the same nonnegative constant to control the first two loss secants. Each row chooses its own initial sign.
+[The five-question argument](MSSBend.lean), [six-trade attainment](MSSRawSix.lean) and [one-switch saturation](MSSFreeOne.lean) use the same support convention. Gains and ties are shared across payment goods. [The cycle criterion](../bridge/MSSCycleLink.lean) works with the quotient of the observed gains by ties.
 
-## Appendix H
+The local libraries under `Kodd/` and `JetLegacy/` supply earlier results used by the proofs. The terminal module [MSSSingletonAudit](MSSSingletonAudit.lean) imports the full singleton project.
 
-[MSSRanked](MSSRanked.lean) assigns ranks to the single-row network and implements the direct feedback update. [MSSStopped](MSSStopped.lean) applies the first-zero construction to the actual focal curvature rows and proves feasibility and first-sign compatibility throughout the path. [MSSIntegrated](MSSIntegrated.lean) handles the critical configurations, including double rows, and returns a fit on the original dataset. [MSSRoute](MSSRoute.lean) derives the two exact common-start budgets and checks selected project dependencies in the elaborated proofs. The checks require the ranked, feedback, first-zero and double-row branches and reject the earlier common lower bound and exact minimum theorems. The fixed-sign bound, normal form, zero-order case and open attainment results are shared by both proofs.
+## Checking this project
 
-## Reading the results
+Use the [root build](../README.md#reproduction) for all three projects. From this directory, the following commands compile the project and check its local outputs.
 
-In MSSBudget and MSSGap, false selects a fixed positive start and true selects an unknown common start. Every question has a separate support index. Equal thresholds in a row impose equal gains. The first assigned sign counts even at a zero difference. The lower bounds apply directly to ordered-field reports. The upper bounds for a real subfield use rational coordinates inside the open boxes. The real completion proof identifies the minimum after projecting complete tables back to the observed support.
+```sh
+python build.py --mathlib "/path/to/mathlib4" --force
+python verify.py
+```
 
-The Kodd and JetLegacy directories contain the local dependencies reused from the author's earlier Lean proofs. The build manifest records source and object hashes, including reused objects. The [audit](evidence/types.txt) records the selected types and axiom reports. See the [concordance](../THEOREM_MAP.md) for the scope of each result.
+Run `python verify.py --published` to inspect the archive with Python. [Declaration index](evidence/declarations.tsv) · [Types and axioms](evidence/types.txt) · [Explicit types](evidence/explicit-types.txt) · [Definitions](evidence/definitions.txt) · [Kernel replay](evidence/replay.log) · [Verification](evidence/verification.txt)

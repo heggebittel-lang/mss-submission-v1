@@ -1,0 +1,13 @@
+MSS.Tables.Ordered.columns {n : ℕ} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → ℝ}
+  (h : MSS.Tables.Ordered C a) (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row n ℝ) :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support C) a ⋯) τ k x ↔
+    (∀ (i : Fin n), 0 < x i) ∧ ∀ (j : Fin n), MSS.Tables.ColumnTest C a τ k x j
+'MSS.Tables.Ordered.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.exactCompletion {n : ℕ} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → ℝ}
+  {G : MSS.Tables.Columns n} (h : MSS.Tables.Ordered C a) (g : MSS.Tables.Ordered G a)
+  (u : MSS.Tables.support G = Finset.univ) (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) {d : ℕ} (hd : 0 < d)
+  (m : IsLeast (MSS.Singleton.localOrders (MSS.Tables.support C) a ⋯ P) d) {x : Kodd.Row n ℝ}
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support G) a ⋯) Kodd.Ori.plus 1 x) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support G) a ⋯ P) 1 ∧
+    IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support C) a P) 1
+'MSS.Tables.exactCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]

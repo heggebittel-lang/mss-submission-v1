@@ -1,0 +1,10 @@
+Loaded 119 local modules. Direct external imports: 45.
+Rechecking an alternate proof of MSS.PL.strictPoints.eq_def.
+Repeated theorem name: MSS.Gain.congr_simp
+Repeated theorem name: MSS.PL.Fits.eq_1
+Repeated theorem name: MSS.PL.strictPoints.eq_def
+Repeated theorem name: MSS.PL.strictPoints.eq_1
+Repeated theorem name: MSS.PL.strictPoints.eq_2
+Repeated theorem name: MSS.Variation.ν.eq_1
+Lean kernel replay passed. Distinct theorem names: 1400. Occurrences: 1406. Repeats: 6. Alternate proofs checked: 1.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 25. No theorem excluded.

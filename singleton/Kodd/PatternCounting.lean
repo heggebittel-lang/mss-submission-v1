@@ -35,7 +35,8 @@ theorem mem_exactSignTails (τ : Ori) (m q : Nat) (σ : List Ori) :
     | cons a as =>
       rcases Ori.eq_or_flip a τ with rfl | rfl
       · cases q <;> simp [exactSignTails, switchCount.go, ih]
-      · cases q <;> simp [exactSignTails, switchCount.go, ih] <;> omega
+      · cases q <;> simp [exactSignTails, switchCount.go, ih]
+        omega
 
 theorem exactSignTails_length (τ : Ori) (m q : Nat) :
     (exactSignTails τ m q).length = m.choose q := by

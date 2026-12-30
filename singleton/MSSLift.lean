@@ -24,6 +24,7 @@ def mapFieldStar (f : F →+* G) (st : Star n F) : Star n G :=
 def mapFieldData (f : F →+* G) (D : Data n F) : Data n G :=
   ⟨D.stars.map (mapFieldStar f)⟩
 
+omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in
 private theorem mapped_eval (f : F →+* G) (r α : Row n F) :
     rowEval (mapFieldGain f r) (mapFieldGain f α) = f (rowEval r α) := by
   simp only [rowEval,mapFieldGain,map_sum,map_mul]
@@ -35,6 +36,7 @@ private theorem mapped_order (f : F →+* G) (hf : StrictMono f) (x : F) (xs : L
   | nil => rfl
   | cons y ys ih => simp only [List.map_cons,increasingFrom,hf.lt_iff_lt,ih]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in
 private theorem mapped_secants (f : F →+* G) (α : Row n F) (b x : F) (ks : List (Knot n F)) :
     secantsFrom (mapFieldGain f α) (f b) (f x) (ks.map (mapFieldKnot f)) =
       (secantsFrom α b x ks).map f := by
@@ -43,12 +45,14 @@ private theorem mapped_secants (f : F →+* G) (α : Row n F) (b x : F) (ks : Li
   | cons k ks ih =>
     simp only [List.map_cons,secantsFrom,mapFieldKnot,mapped_eval,map_div₀,map_sub,ih]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in
 private theorem mapped_differences (f : F →+* G) (x : F) (xs : List F) :
     differences (f x) (xs.map f) = (differences x xs).map f := by
   induction xs generalizing x with
   | nil => rfl
   | cons y ys ih => simp only [List.map_cons,differences,map_sub,ih]
 
+omit [IsStrictOrderedRing F] [IsStrictOrderedRing G] in
 private theorem mapped_completion (f : F →+* G) (hf : StrictMono f) (xs : List F) (ss : List Ori) :
     compatibleCompletion (xs.map f) ss ↔ compatibleCompletion xs ss := by
   have hcompat (s : Ori) (x : F) : compatibleEntry (f x) s ↔ compatibleEntry x s := by
@@ -62,6 +66,7 @@ private theorem mapped_completion (f : F →+* G) (hf : StrictMono f) (xs : List
     | cons s ss =>
       simp only [List.map_cons,List.forall₂_cons,hcompat,ih]
 
+omit [IsStrictOrderedRing F] [IsStrictOrderedRing G] in
 theorem mapFieldData_fixed (f : F →+* G) (hf : StrictMono f) (D : Data n F)
     (τ : Ori) (K : ℕ) (α : Row n F) :
     fixedAt (mapFieldData f D) τ K (mapFieldGain f α) ↔ fixedAt D τ K α := by
@@ -83,12 +88,14 @@ theorem mapFieldData_fixed (f : F →+* G) (hf : StrictMono f) (D : Data n F)
     simp only [hd,reversalAtMost,mapped_completion f hf]
   simp only [fixedAt,base,mapFieldData,List.forall_mem_map,hpos,ht,ho,hr]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in
 theorem mapFieldData_queryCount (f : F →+* G) (D : Data n F) :
     (mapFieldData f D).queryCount = D.queryCount := by
   simp only [Data.queryCount,mapFieldData,Star.queryCount,mapFieldStar,mapFieldKnot,
     List.map_map,Function.comp_def,List.length_map]
   rfl
 
+omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in
 private theorem mapFieldData_comp (f : F →+* G) (g : G →+* H) (D : Data n F) :
     mapFieldData g (mapFieldData f D) = mapFieldData (g.comp f) D := by
   simp only [mapFieldData,mapFieldStar,mapFieldKnot,List.map_map,Function.comp_def]

@@ -1,0 +1,6 @@
+MSS.Cycles.criterion {V : Type} {R : V → V → ℝ → Prop} (pos : ∀ (x y : V) (r : ℝ), R x y r → 0 < r) :
+  (∃ f, (∀ (v : V), 0 < f v) ∧ ∀ (x y : V) (r : ℝ), R x y r → f y = f x * r) ↔
+    ∀ (x : V) (p : ℝ), MSS.Cycles.Walk R x x p → p = 1
+'MSS.Cycles.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Cycles.sixAttainment : IsLeast {k | MSS.Cycles.six k} 1
+'MSS.Cycles.sixAttainment' depends on axioms: [propext, Classical.choice, Quot.sound]

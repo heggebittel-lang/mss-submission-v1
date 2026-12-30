@@ -1,0 +1,21 @@
+MSS.Link.Numbering.singlePay.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
+  {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {i j z : Fin n}
+  (h : MSS.Link.Numbering.Raw N i j) (g : MSS.Link.Numbering.Raw N i z) : j = z
+'MSS.Link.Numbering.singlePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.legal.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {i j : Fin n} (h : MSS.Link.Numbering.Raw N i j) :
+  j ≠ N.focal.target ∧ j ≠ i
+'MSS.Link.Numbering.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.range.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (j : Fin n) :
+  (∃ i, MSS.Link.Numbering.Raw N i j) ↔ j ∈ Kodd.OrderedReport.activeTargetSet D N.focal
+'MSS.Link.Numbering.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.recover.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {f : Fin n → ℕ} (p : Function.Injective f)
+  (i j : Fin n) : (f i, f j) ∈ MSS.Link.Numbering.outside N f ↔ MSS.Link.Numbering.Raw N i j
+'MSS.Link.Numbering.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.sources.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} [IsStrictOrderedRing F] (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (i : Fin n) :
+  (∃ j, MSS.Link.Numbering.Raw N i j) ↔
+    i = N.head ∨ i ∈ List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther N.tail)
+'MSS.Link.Numbering.sources' depends on axioms: [propext, Classical.choice, Quot.sound]

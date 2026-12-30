@@ -94,7 +94,7 @@ theorem joint_head_escape (D : Data n F) (st : Star n F) (α : Row n F)
   have hcurv : curvature st γ = (T-H) :: 0 ::
       differences ((rowEval s.rep α-U)/(s.threshold-f.threshold))
         (secantsFrom γ s.threshold (rowEval s.rep α) ks) := by
-    simp only [curvature, hknots, secantsFrom, rowEval_zero, sub_zero, differences,
+    simp only [curvature, hknots, secantsFrom, sub_zero, differences,
       hfγ, hsγ, hγJ]
     rw [hsec.1, hsec.2]
   have hrevγ : reversalAtMost τ K (curvature st γ) := by
@@ -116,6 +116,7 @@ theorem joint_head_escape (D : Data n F) (st : Star n F) (α : Row n F)
 def actualSourceUsedOutside (D : Data n F) (st : Star n F) (i : Fin n) : Prop :=
   ∃ s ∈ D.stars, s ≠ st ∧ ∃ q ∈ s.knots, ∃ source ∈ q.sources, source i ≠ 0
 
+omit [IsStrictOrderedRing F] in
 theorem unusedSourceOutside_iff (D : Data n F) (st : Star n F) (i : Fin n)
     (hrecorded : ∀ s ∈ D.stars, ∀ q ∈ s.knots, q.rep ∈ q.sources) :
     unusedSourceOutside D st i ↔ ¬actualSourceUsedOutside D st i := by

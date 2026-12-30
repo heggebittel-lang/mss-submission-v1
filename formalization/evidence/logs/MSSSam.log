@@ -1,0 +1,29 @@
+MSS.PL.Four.samFloors {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) : F.floors = Set.Ico 0 (1 / 2)
+'MSS.PL.Four.samFloors' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.samEndpoint {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) :
+  sSup F.floors = 1 / 2 ∧ sSup F.floors ∉ F.floors
+'MSS.PL.Four.samEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.samRatios {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) :
+  F.RatioSet MSS.PL.Four.outdoors 0 = Set.Ioo 0 (1 / 2) ∧ F.PairRatios MSS.PL.Four.outdoors 0 = Set.Ioo 0 (1 / 2)
+'MSS.PL.Four.samRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.figure1 {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) :
+  MSS.Gain 1 F.illustration ∧
+    (MSS.PL.Realized (F.data MSS.PL.Four.outdoors) F.illustration fun x => 0) ∧
+      F.illustration {F.A} = 2 ∧
+        F.illustration {F.B} = 4 ∧
+          F.illustration {F.C} = 6 ∧
+            F.illustration {F.A, F.B} = 6 ∧
+              F.illustration {F.A, F.C} = 8 ∧
+                F.illustration {F.B, F.C} = 10 ∧
+                  F.Secants MSS.PL.Four.outdoors F.illustration fun x y z w => x = 1 ∧ y = 4 ∧ z = 2 ∧ w = 1
+'MSS.PL.Four.figure1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.samThird {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) :
+  MSS.Gain (1 / 3) F.oneThird ∧
+    F.OnePair F.oneThird ∧
+      (MSS.PL.Realized (F.data MSS.PL.Four.outdoors) F.oneThird fun x => -1) ∧
+        F.oneThird {F.A} = 5 / 2 ∧
+          F.oneThird {F.B} = 1 ∧
+            F.oneThird {F.C} = 11 / 3 ∧
+              MSS.Marg F.oneThird F.A {F.B, F.C} = 1 / 3 * F.oneThird {F.A} ∧
+                F.Secants MSS.PL.Four.outdoors F.oneThird fun x y z w => x = 5 / 4 ∧ y = 1 ∧ z = 1 ∧ w = 1 / 12
+'MSS.PL.Four.samThird' depends on axioms: [propext, Classical.choice, Quot.sound]

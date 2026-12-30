@@ -45,6 +45,7 @@ def curvatureDiffs {n : Nat}
     (α : Fin n → F) (st : StarSpec n F) : List F :=
   differences (α st.target) (positiveSecants α st)
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_eq_base_of_outside
     {n : Nat}
     (α : Fin n → F)
@@ -67,6 +68,7 @@ private lemma paperAssignPairs_eq_base_of_outside
         exact hout q (by simp [hq])
       simp [paperAssignPairs, hp, ih htail]
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_at_source
     {n : Nat}
     (α : Fin n → F)
@@ -103,6 +105,7 @@ private lemma paperAssignPairs_at_source
         simp [paperAssignPairs, hiq]
         exact ih hdis.2 hp
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_at_rep
     {n : Nat}
     (α : Fin n → F)
@@ -122,6 +125,7 @@ private lemma paperAssignPairs_at_rep
       α target targetVal ps hdis
       p hp p.1.rep p.1.rep_mem
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_at_target
     {n : Nat}
     (α : Fin n → F)
@@ -145,6 +149,7 @@ private lemma paperAssignPairs_at_target
       α st.target targetVal ps st.target hout]
   simp
 
+omit [IsStrictOrderedRing F] in
 private lemma pairwise_sources_of_fst_eq
     {n : Nat}
     (st : StarSpec n F)
@@ -158,6 +163,7 @@ private lemma pairwise_sources_of_fst_eq
   rw [← hfst] at h
   simpa [List.pairwise_map] using h
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_positive
     {n : Nat}
     (α : Fin n → F)
@@ -186,6 +192,7 @@ private lemma paperAssignPairs_positive
           exact hvals q (by simp [hq])
         simpa [paperAssignPairs, hj] using ih htail
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_tie_focal
     {n : Nat}
     (α : Fin n → F)
@@ -215,6 +222,7 @@ private lemma paperAssignPairs_tie_focal
       p hp
   ]
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_strict_focal
     {n : Nat}
     (α : Fin n → F)
@@ -251,6 +259,7 @@ private lemma paperAssignPairs_strict_focal
   ]
   exact hpq
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_eq_of_externallyUsed
     {n : Nat}
     (D : Dataset n F)
@@ -298,9 +307,10 @@ private lemma paperAssignPairs_eq_of_externallyUsed
       α st.target targetVal ps j hout]
     by_cases hjt : j = st.target
     · subst j
-      simpa [htargetKeep hj]
+      simp [htargetKeep hj]
     · simp [hjt]
 
+omit [IsStrictOrderedRing F] in
 lemma paperAssignPairs_baseFeasible
     {n : Nat}
     (D : Dataset n F)
@@ -395,6 +405,7 @@ lemma paperAssignPairs_baseFeasible
       ]
       exact hab
 
+omit [IsStrictOrderedRing F] in
 private lemma secantTail_eq_secantsFromPairs
     {n : Nat}
     (γ : Fin n → F)
@@ -420,6 +431,7 @@ private lemma secantTail_eq_secantsFromPairs
             (p.1.threshold - b₀)) :: xs)
         (ih p.1.threshold p.2 htail)
 
+omit [IsStrictOrderedRing F] in
 private lemma paperAssignPairs_positiveSecants_eq
     {n : Nat}
     (α : Fin n → F)
@@ -480,6 +492,7 @@ private lemma paperAssignPairs_positiveSecants_eq
           (fun xs => p.2 / p.1.threshold :: xs)
           hs
 
+omit [IsStrictOrderedRing F] in
 lemma paperAssignPairs_curvatureDiffs_eq
     {n : Nat}
     (α : Fin n → F)
@@ -499,6 +512,7 @@ lemma paperAssignPairs_curvatureDiffs_eq
   rw [paperAssignPairs_positiveSecants_eq
       α st targetVal ps hfst]
 
+omit [IsStrictOrderedRing F] in
 private lemma secantTail_congr_on_reps
     {n : Nat}
     (γ δ : Fin n → F)
@@ -525,6 +539,7 @@ private lemma secantTail_congr_on_reps
             (c.threshold - b₀)) :: xs)
         (ih c.threshold (δ c.rep) htail)
 
+omit [IsStrictOrderedRing F] in
 lemma positiveSecants_congr_on_reps
     {n : Nat}
     (γ δ : Fin n → F)
@@ -553,6 +568,7 @@ lemma positiveSecants_congr_on_reps
           (fun xs => δ c.rep / c.threshold :: xs)
           hs
 
+omit [IsStrictOrderedRing F] in
 lemma paperAssignPairs_other_curvatureDiffs
     {n : Nat}
     (D : Dataset n F)
@@ -632,6 +648,7 @@ structure FocalCompression (D : Dataset n F) (st : StarSpec n F) (α β : Fin n 
   outside_curvature : ∀ u ∈ D.stars, u ≠ st → curvatureDiffs β u = curvatureDiffs α u
   reversal : reversalAtMost τ (protectionCapacity D st-1) (curvatureDiffs β st)
 
+omit [IsStrictOrderedRing F] in
 theorem compression_from_pairs (D : Dataset n F) (α : Fin n → F) (st : StarSpec n F)
     (τ : Ori) (targetVal : F) (ps : List (KnotClass n F × F))
     (hst : st ∈ D.stars) (hbase : BaseFeasible D α) (hfst : ps.map Prod.fst = st.knots)
@@ -733,7 +750,7 @@ theorem arbitrary_depth_focal_compression (D : Dataset n F) (st : StarSpec n F)
         unfold externallyProtectedCount protectedCountOn
         rw [hknots]
         simp only [List.filter_cons]
-        split_ifs <;> simp <;> omega
+        split_ifs <;> simp
       have hcap : protectionCapacity D st-1 = externallyProtectedCount D st := by
         have ht : targetExternalBit D st = 1 := by simp [targetExternalBit,htarget]
         unfold protectionCapacity

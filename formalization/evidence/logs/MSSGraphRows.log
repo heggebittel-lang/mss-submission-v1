@@ -1,0 +1,13 @@
+MSS.Incidence.single_iff_extra {t : ℕ} {X : Type} {ok : MSS.Incidence.Src t → X → Prop} {f : MSS.Incidence.Edges t X}
+  (l : MSS.Incidence.Legal ok f) : Function.Injective f ↔ MSS.Incidence.ExtraHit f
+'MSS.Incidence.single_iff_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.sixRows (t ell : ℕ) :
+  MSS.Incidence.row t ell false Function.Injective = (t + 1) * (t + ell) * t.factorial ∧
+    (MSS.Incidence.row t ell true fun f => Function.Injective f ∧ ¬MSS.Incidence.FirstHit f) =
+        (t * t + ell * (t + 1)) * t.factorial ∧
+      (MSS.Incidence.row t ell true fun f => Function.Injective f ∧ MSS.Incidence.FirstHit f) = (t + 1) * t.factorial ∧
+        (MSS.Incidence.row t ell false fun f => ¬Function.Injective f) = (t + 1).choose 2 * t.factorial ∧
+          (MSS.Incidence.row t ell true fun f => ¬Function.Injective f ∧ ¬MSS.Incidence.SharesHead f) =
+              t.choose 2 * t.factorial ∧
+            (MSS.Incidence.row t ell true fun f => ¬Function.Injective f ∧ MSS.Incidence.SharesHead f) = t * t.factorial
+'MSS.Incidence.sixRows' depends on axioms: [propext, Classical.choice, Quot.sound]

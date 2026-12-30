@@ -40,6 +40,7 @@ theorem terminalMean_above (a b h k : F) (hab : a < b) (hh : 0 < h) (hk : 0 < k)
   unfold terminalMean
   linarith
 
+omit [IsStrictOrderedRing F] in
 theorem terminalMean_difference (a b x h k : F) (hh : 0 < h) (hk : 0 < k) :
     terminalMean a b h k-x = -k*((x-b)/k-(b-a)/h) := by
   unfold terminalMean
@@ -58,8 +59,9 @@ theorem terminalMean_update (a b h k δ : F) :
   unfold terminalMean
   ring
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem minus_capacity_step (l x r w A : F)
-    (hlx : l < x) (hxr : x < r) (hlw : l < w) (hwr : w < r)
+    (hlx : l < x) (_hxr : x < r) (hlw : l < w) (hwr : w < r)
     (hxw : x ≤ w) (hxA : x ≤ A) :
     ∃ y : F, l < y ∧ y < r ∧ x ≤ y ∧ y ≤ A ∧
       ((y = w ∧ w ≤ A) ∨ (y = A ∧ A < w)) := by
@@ -68,8 +70,9 @@ theorem minus_capacity_step (l x r w A : F)
   · have hAw : A < w := lt_of_not_ge h
     exact ⟨A, hlx.trans_le hxA, hAw.trans hwr, hxA, le_rfl, Or.inr ⟨rfl, hAw⟩⟩
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem plus_capacity_step (l x r w A : F)
-    (hlx : l < x) (hxr : x < r) (hlw : l < w) (hwr : w < r)
+    (_hlx : l < x) (hxr : x < r) (hlw : l < w) (hwr : w < r)
     (hwx : w ≤ x) (hAx : A ≤ x) :
     ∃ y : F, l < y ∧ y < r ∧ y ≤ x ∧ A ≤ y ∧
       ((y = w ∧ A ≤ w) ∨ (y = A ∧ w < A)) := by

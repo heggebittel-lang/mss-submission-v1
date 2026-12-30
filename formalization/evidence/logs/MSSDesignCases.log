@@ -1,0 +1,31 @@
+MSS.Design.singletonEmpty {γ : ℝ} (hu : γ ≤ 1) (ι : Type) [DecidableEq ι] [Fintype ι] :
+  have N := fun D => MSS.Space.Single D → MSS.PL.Fixed D γ 1 ∧ MSS.PL.Fixed D γ (-1) ∧ MSS.PL.Implemented D γ True;
+  MSS.Design.exactCosts γ N = ∅ ∧ MSS.OpenCosts.costs γ N = ∅
+'MSS.Design.singletonEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.twoEmpty (γ σ : ℝ) :
+  have N := fun D => MSS.PL.Fixed D γ σ ∧ MSS.PL.Implemented D γ True;
+  MSS.Design.exactCosts γ N = ∅ ∧ MSS.OpenCosts.costs γ N = ∅
+'MSS.Design.twoEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.theorem3and5 {γ σ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) :
+  (∀ (n : ℕ), 3 ≤ n → MSS.Design.Optimal γ (fun D => MSS.PL.Fixed D γ σ) 3) ∧
+    MSS.Design.Optimal γ (fun D => MSS.PL.Implemented D γ True) 8 ∧
+      ∀ (n : ℕ), 4 ≤ n → MSS.Design.Optimal γ (fun D => MSS.PL.Implemented D γ True) 4
+'MSS.Design.theorem3and5' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.convexAtZero {ι : Type} [DecidableEq ι] [Fintype ι] (G : MSS.PL.Gifts ι) :
+  MSS.Design.Optimal 0 (fun D => MSS.PL.Fixed D 0 1) 3
+'MSS.Design.convexAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.noConcaveAtZero (ι : Type) [DecidableEq ι] [Fintype ι] :
+  have N := fun D => MSS.PL.Fixed D 0 (-1) ∧ MSS.PL.Implemented D 0 True;
+  MSS.Design.exactCosts 0 N = ∅ ∧ MSS.OpenCosts.costs 0 N = ∅
+'MSS.Design.noConcaveAtZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.five {ι : Type} [DecidableEq ι] [Fintype ι] (G : MSS.Variation.Repeated.Goods ι 2) (a b : ℝ) (ha : 0 < a)
+  (hb : 0 < b) :
+  ∃ D,
+    D.support.card = 5 ∧
+      D.asks G.J {G.A} 2 ∧
+        D.asks G.J {G.B 0} (2 + a) ∧
+          D.asks G.J {G.A, G.B 0} (2 + a + 1) ∧
+            D.asks G.J {G.B 1} (2 + a + 1 + b) ∧
+              D.asks G.J {G.A, G.B 1} (2 + a + 1 + b + 2) ∧
+                IsLeast {k | MSS.Variation.CurveCap D 1 k} 1 ∧ ¬MSS.PL.Implemented D 1 True
+'MSS.Design.five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1263 @@
+BEGIN DEFINITIONS
+structure MSS.PL.Report (ι : Type) : Type
+number of parameters: 1
+fields:
+  MSS.PL.Report.asks : ι → Finset ι → ℝ → Prop
+  MSS.PL.Report.legal : ∀ (j : ι) (S : Finset ι) (t : ℝ), self.asks j S t → S.Nonempty ∧ j ∉ S ∧ 0 < t
+  MSS.PL.Report.unique : ∀ (j : ι) (S : Finset ι) (t u : ℝ), self.asks j S t → self.asks j S u → t = u
+  MSS.PL.Report.nodes : ι → List ℝ
+  MSS.PL.Report.cover : ∀ (j : ι) (t : ℝ), t ∈ self.nodes j ↔ ∃ S, self.asks j S t
+  MSS.PL.Report.sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (self.nodes j))
+constructor:
+  MSS.PL.Report.mk {ι : Type} (asks : ι → Finset ι → ℝ → Prop)
+    (legal : ∀ (j : ι) (S : Finset ι) (t : ℝ), asks j S t → S.Nonempty ∧ j ∉ S ∧ 0 < t)
+    (unique : ∀ (j : ι) (S : Finset ι) (t u : ℝ), asks j S t → asks j S u → t = u) (nodes : ι → List ℝ)
+    (cover : ∀ (j : ι) (t : ℝ), t ∈ nodes j ↔ ∃ S, asks j S t)
+    (sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (nodes j))) : MSS.PL.Report ι
+def MSS.PL.Report.support : {ι : Type} → [Fintype ι] → MSS.PL.Report ι → Finset (ι × Finset ι) :=
+fun {ι} [Fintype ι] D => {u | ∃ t, D.asks u.1 u.2 t}
+structure MSS.Gain {ι : Type} [DecidableEq ι] (γ : ℝ) (W : Finset ι → ℝ) : Prop
+number of parameters: 4
+fields:
+  MSS.Gain.zero : W ∅ = 0
+  MSS.Gain.pos : ∀ (i : ι) (S : Finset ι), i ∉ S → 0 < MSS.Marg W i S
+  MSS.Gain.sub : ∀ (i : ι) (S T : Finset ι), S ⊆ T → i ∉ T → MSS.Marg W i T ≤ MSS.Marg W i S
+  MSS.Gain.floor : ∀ (i : ι) (T : Finset ι), i ∉ T → γ * W {i} ≤ MSS.Marg W i T
+constructor:
+  MSS.Gain.mk {ι : Type} [DecidableEq ι] {γ : ℝ} {W : Finset ι → ℝ} (zero : W ∅ = 0)
+    (pos : ∀ (i : ι) (S : Finset ι), i ∉ S → 0 < MSS.Marg W i S)
+    (sub : ∀ (i : ι) (S T : Finset ι), S ⊆ T → i ∉ T → MSS.Marg W i T ≤ MSS.Marg W i S)
+    (floor : ∀ (i : ι) (T : Finset ι), i ∉ T → γ * W {i} ≤ MSS.Marg W i T) : MSS.Gain γ W
+def MSS.PL.Loss : (ℝ → ℝ) → Prop :=
+fun L => ContinuousOn L (Set.Ici 0) ∧ StrictMonoOn L (Set.Ici 0) ∧ L 0 = 0 ∧ ∀ (M : ℝ), ∃ t > 0, M < L t
+def MSS.PL.Test : ℝ → List (ℝ × ℝ) → Prop :=
+fun σ ps => MSS.PL.strictPoints 0 0 ps ∧ MSS.PL.Run σ 0 0 (MSS.PL.start 0 0 ps) ps
+def MSS.PL.FiniteFit : {ι : Type} → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} D W σ =>
+  ∃ Y,
+    (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+      ∀ (j : ι), MSS.PL.Test (σ j) (List.map (fun t => (t, Y j t)) (D.nodes j))
+def MSS.PL.CurveFit : {ι : Type} → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → (ι → ℝ → ℝ) → Prop :=
+fun {ι} D W σ L =>
+  (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+    ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+def MSS.PL.Realized : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] D W σ =>
+  ∃ L u,
+    (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+      Continuous u ∧
+        StrictMono u ∧
+          u 0 = 0 ∧
+            (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+              ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → u (MSS.Utility.trade S j t) = 0
+def MSS.PL.Implemented : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → Prop → Prop :=
+fun {ι} [DecidableEq ι] D γ P =>
+  ∃ W L u,
+    MSS.Gain γ W ∧
+      (∀ (i : ι), MSS.Three.Good P (L i)) ∧
+        Continuous u ∧
+          StrictMono u ∧
+            u 0 = 0 ∧
+              (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+                ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → u (MSS.Utility.trade S j t) = 0
+def MSS.PL.Fixed : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] D γ σ => ∃ W, MSS.Gain γ W ∧ MSS.PL.Realized D W fun x => σ
+def MSS.PL.AdditiveFit : {ι : Type} → [DecidableEq ι] → [Fintype ι] → MSS.PL.Report ι → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] D x σ =>
+  ∃ u L,
+    (∀ (j : ι),
+        Continuous (u j) ∧
+          StrictMono (u j) ∧
+            u j 0 = 0 ∧
+              u j 1 = x j ∧
+                (∀ (t : ℝ), 0 ≤ t → u j (-t) = -L j t) ∧
+                  MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+      ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → ∑ i, u i (MSS.Utility.trade S j t i) = 0
+def MSS.Unit.Occurs : {ι : Type} → MSS.PL.Report ι → ι → ι → ℝ → Option ι → Prop :=
+fun {ι} D j p t a => (∃ i, a = some i ∧ D.asks p {i} t) ∨ a = none ∧ p = j ∧ t = 1
+def MSS.Unit.reportGraph : {ι : Type} → MSS.PL.Report ι → ι → MSS.Unit.Graph (Option ι) :=
+fun {ι} D j =>
+  { weak := fun a b => ∃ p s t, MSS.Unit.Occurs D j p s a ∧ MSS.Unit.Occurs D j p t b ∧ s ≤ t,
+    strict := fun a b => ∃ p s t, MSS.Unit.Occurs D j p s a ∧ MSS.Unit.Occurs D j p t b ∧ s < t, strict_weak := ⋯ }
+def MSS.Unit.ComponentValues : {ι : Type} →
+  [DecidableEq ι] → [Fintype ι] → MSS.PL.Report ι → ι → (Option ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] D j v =>
+  ∃ u L,
+    (∀ (i : ι),
+        Continuous (u i) ∧
+          StrictMono (u i) ∧
+            u i 0 = 0 ∧ u i 1 = v (some i) ∧ MSS.PL.Loss (L i) ∧ ∀ (t : ℝ), 0 ≤ t → u i (-t) = -L i t) ∧
+      -u j (-1) = v none ∧ ∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → ∑ i, u i (MSS.Utility.trade S p t i) = 0
+def MSS.Variation.Grid : ℝ → List ℝ → Prop :=
+fun a x => List.brecOn (motive := fun x => ℝ → Prop) x MSS.Variation.Grid._f a
+def MSS.Variation.slopes : (ℝ → ℝ) → ℝ → List ℝ → List ℝ :=
+fun L a x => List.brecOn (motive := fun x => ℝ → List ℝ) x (MSS.Variation.slopes._f L) a
+def MSS.Variation.ν : List ℝ → ℕ :=
+fun l => MSS.Variation.count none (MSS.Variation.signs l)
+def MSS.Variation.V : (ℝ → ℝ) → ℕ∞ :=
+fun L => ⨆ s, ↑(MSS.Variation.ν (MSS.Variation.slopes L 0 ↑s))
+def MSS.Variation.observationValues : {ι : Type} → [Fintype ι] → MSS.PL.Report ι → Set ℕ :=
+fun {ι} [Fintype ι] D =>
+  {d |
+    ∃ α Y,
+      (∀ (i : ι), 0 < α i) ∧
+        (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = ∑ i ∈ S, α i) ∧
+          (∀ (j : ι), Y j 0 = 0) ∧
+            (∀ (j : ι), MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j))) ∧
+              (Finset.univ.sup fun j => MSS.Variation.ν (MSS.Variation.slopes (Y j) 0 (D.nodes j))) = d}
+def MSS.Variation.utilityValues : {ι : Type} → [Fintype ι] → [DecidableEq ι] → MSS.PL.Report ι → Set ℕ∞ :=
+fun {ι} [Fintype ι] [DecidableEq ι] D =>
+  {d |
+    ∃ u L,
+      (∀ (i : ι),
+          Continuous (u i) ∧ StrictMono (u i) ∧ u i 0 = 0 ∧ MSS.PL.Loss (L i) ∧ ∀ (t : ℝ), 0 ≤ t → u i (-t) = -L i t) ∧
+        (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → ∑ i, u i (MSS.Utility.trade S j t i) = 0) ∧
+          ⨆ i, MSS.Variation.V (L i) = d}
+def MSS.Variation.axisValues : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ι → Set ℕ∞ :=
+fun {ι} [DecidableEq ι] D j =>
+  {d |
+    ∃ W L,
+      MSS.Gain 1 W ∧
+        (∀ (i : ι), MSS.PL.Loss (L i)) ∧
+          (∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → L p t = W S) ∧ MSS.Variation.V (L j) = d}
+def MSS.Variation.CurveCap : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℕ → Prop :=
+fun {ι} [DecidableEq ι] D γ k =>
+  ∃ W L,
+    MSS.Gain γ W ∧
+      (∀ (j : ι),
+          MSS.PL.Loss (L j) ∧
+            ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes (L j) 0 s) ≤ k) ∧
+        ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+def MSS.Variation.FiniteCap : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℕ → Prop :=
+fun {ι} [DecidableEq ι] D γ k =>
+  ∃ W Y,
+    MSS.Gain γ W ∧
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        (∀ (j : ι), Y j 0 = 0) ∧
+          ∀ (j : ι),
+            MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j)) ∧
+              MSS.Variation.ν (MSS.Variation.slopes (Y j) 0 (D.nodes j)) ≤ k
+def MSS.Variation.compatible : Bool → ℝ → ℝ → Prop :=
+fun b x y => if b = true then x ≤ y else y ≤ x
+def MSS.Variation.assigned : ℝ → List ℝ → List Bool → Prop :=
+fun x x_1 x_2 => List.brecOn (motive := fun x => ℝ → List Bool → Prop) x_1 MSS.Variation.assigned._f x x_2
+def MSS.Variation.starts : Bool → List Bool → Prop :=
+fun b x =>
+  match x with
+  | [] => True
+  | a :: tail => b = a
+def MSS.Variation.FixedSigns : Bool → ℝ → ℕ → List ℝ → Prop :=
+fun b A K s => ∃ l, MSS.Variation.assigned A s l ∧ MSS.Variation.starts b l ∧ MSS.Variation.count none l ≤ K
+def MSS.Variation.FreeSigns : ℝ → ℕ → List ℝ → Prop :=
+fun A K s => ∃ l, MSS.Variation.assigned A s l ∧ MSS.Variation.count none l ≤ K
+def MSS.Variation.FiniteAssigned : Bool → ℝ → ℕ → List (ℝ × ℝ) → Prop :=
+fun b A K l =>
+  MSS.PL.strictPoints 0 0 l ∧
+    (∀ z ∈ l, 0 ≤ MSS.Variation.orientation b * (z.2 - A * z.1)) ∧
+      (l = [] ∨
+        ∃ p d,
+          0 < d ∧
+            MSS.Variation.differences 0 0 l = p ++ [d] ∧
+              MSS.Variation.FixedSigns b A K (p ++ [d, MSS.Variation.terminal (MSS.Variation.orientation b) A d]))
+def MSS.BundleCone.Attainable : {ι : Type} → (ℕ → Finset ι) → ℕ → Prop :=
+fun {ι} S m => ∃ a, (∀ (i : ι), 0 < a i) ∧ ∀ i < m, 0 < MSS.BundleCone.delta S a i
+def MSS.BundleCone.Fresh : {ι : Type} → (ℕ → Finset ι) → ℕ → Prop :=
+fun {ι} S m => ∀ k < m, ∃ x ∈ S (k + 1), ∀ i ≤ k, x ∉ S i
+def MSS.BundleCone.Rays : {m : ℕ} → ((Fin m → ℝ) → Prop) → Prop :=
+fun {m} C => ∀ (i : Fin m), ∃ g, C g ∧ (∀ (j : Fin m), 0 ≤ g j) ∧ 0 < g i ∧ ∀ (j : Fin m), i < j → g j = 0
+def MSS.BundleCone.AlwaysFits : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ι → (ℕ → Finset ι) → ℕ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] J S m σ =>
+  ∀ (t : Fin m → ℝ),
+    (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) →
+      ∃ R, MSS.BundleCone.OrderData J S t R ∧ R.support.card = m ∧ MSS.PL.Fixed R 1 σ
+def MSS.BundleCone.Excludes : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ι → (ℕ → Finset ι) → ℕ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] J S m σ =>
+  ∃ U,
+    IsOpen U ∧
+      U.Nonempty ∧
+        ∀ t ∈ U,
+          (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) ∧
+            ∃ R,
+              MSS.BundleCone.OrderData J S t R ∧ R.support.card = m ∧ MSS.PL.Implemented R 1 False ∧ ¬MSS.PL.Fixed R 1 σ
+def MSS.OpenCosts.Presented : {ι : Type} →
+  [Fintype ι] → {q : ℕ} → (Fin q → ι × Finset ι) → (Fin q → ℝ) → MSS.PL.Report ι → Prop :=
+fun {ι} [Fintype ι] {q} f x D => D.support.card = q ∧ ∀ (i : Fin q), D.asks (f i).1 (f i).2 (x i)
+def MSS.OpenCosts.costs : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N =>
+  {m |
+    ∃ f c δ,
+      Function.Injective f ∧
+        0 < δ ∧ ∀ x ∈ MSS.OpenCosts.Box c δ, ∃ D, MSS.OpenCosts.Presented f x D ∧ MSS.Variation.CurveCap D γ 1 ∧ ¬N D}
+def MSS.Design.exactCosts : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N => {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D γ False ∧ ¬N D}
+def MSS.Design.Optimal : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → ℕ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N q => IsLeast (MSS.Design.exactCosts γ N) q ∧ IsLeast (MSS.OpenCosts.costs γ N) q
+def MSS.Design.openQuestions : {ι : Type} → [Fintype ι] → [DecidableEq ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [Fintype ι] [DecidableEq ι] γ N =>
+  {m |
+    ∃ f U,
+      Function.Injective f ∧
+        IsOpen U ∧
+          U.Nonempty ∧
+            ∀ x ∈ U,
+              (∀ (i : Fin m), 0 < x i) ∧
+                (∃! D, MSS.OpenCosts.Presented f x D) ∧
+                  ∀ (D : MSS.PL.Report ι), MSS.OpenCosts.Presented f x D → MSS.PL.Implemented D γ False ∧ ¬N D}
+def MSS.PL.Four.RatioSet : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] F r γ =>
+  {ρ | ∃ W, MSS.Gain γ W ∧ (MSS.PL.Realized (F.data r) W fun x => -1) ∧ MSS.Marg W F.A {F.B, F.C} = ρ * W {F.A}}
+def MSS.PL.Four.PairRatios : {ι : Type} → [DecidableEq ι] → [Fintype ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] [Fintype ι] F t γ =>
+  {ρ |
+    ∃ W,
+      MSS.Gain γ W ∧
+        W Finset.univ = 1 ∧
+          F.OnePair W ∧ (MSS.PL.Realized (F.data t) W fun x => -1) ∧ MSS.Marg W F.A {F.B, F.C} = ρ * W {F.A}}
+def MSS.PL.Four.Peak : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → (Finset ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] F r W => F.Secants r W fun x y x_1 z => x < y ∧ z < y
+structure MSS.Interval.Survey (ι E : Type) : Type
+number of parameters: 2
+fields:
+  MSS.Interval.Survey.pay : E → ι
+  MSS.Interval.Survey.gift : E → Finset ι
+  MSS.Interval.Survey.lo : E → ℝ
+  MSS.Interval.Survey.hi : E → ℝ
+  MSS.Interval.Survey.legal : ∀ (e : E),
+      (self.gift e).Nonempty ∧ self.pay e ∉ self.gift e ∧ 0 < self.lo e ∧ self.lo e ≤ self.hi e
+  MSS.Interval.Survey.grid : ι → List ℝ
+  MSS.Interval.Survey.nodes : ∀ (j : ι) (t : ℝ), t ∈ self.grid j ↔ ∃ e, self.pay e = j ∧ (t = self.lo e ∨ t = self.hi e)
+  MSS.Interval.Survey.sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (self.grid j))
+constructor:
+  MSS.Interval.Survey.mk {ι E : Type} (pay : E → ι) (gift : E → Finset ι) (lo hi : E → ℝ)
+    (legal : ∀ (e : E), (gift e).Nonempty ∧ pay e ∉ gift e ∧ 0 < lo e ∧ lo e ≤ hi e) (grid : ι → List ℝ)
+    (nodes : ∀ (j : ι) (t : ℝ), t ∈ grid j ↔ ∃ e, pay e = j ∧ (t = lo e ∨ t = hi e))
+    (sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (grid j))) : MSS.Interval.Survey ι E
+def MSS.Interval.Feasible : {ι E : Type} → [DecidableEq ι] → MSS.Interval.Survey ι E → ℝ → (ι → ℝ) → Prop :=
+fun {ι E} [DecidableEq ι] D γ σ =>
+  ∃ W L u a,
+    MSS.Gain γ W ∧
+      (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+        Continuous u ∧
+          StrictMono u ∧
+            u 0 = 0 ∧
+              (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+                (∀ (e : E), a e ∈ Set.Icc (D.lo e) (D.hi e) ∧ u (MSS.Utility.trade (D.gift e) (D.pay e) (a e)) = 0) ∧
+                  ∀ (e f : E), D.pay e = D.pay f → D.gift e = D.gift f → a e = a f
+def MSS.Interval.Program : {ι E : Type} →
+  [DecidableEq ι] → [Fintype ι] → MSS.Interval.Survey ι E → ℝ → (ι → ℝ) → Set ℝ :=
+fun {ι E} [DecidableEq ι] [Fintype ι] D γ σ => Set.Icc 0 1 ∩ {δ | ∃ W Y, MSS.Interval.Constraints D γ σ δ W Y}
+def MSS.Interval.Compatible : {ι E : Type} → [DecidableEq ι] → MSS.Interval.Survey ι E → ((ι → ℝ) → Prop) → ℝ → Prop :=
+fun {ι E} [DecidableEq ι] D P γ => ∃ σ, P σ ∧ MSS.Interval.Feasible D γ σ
+def MSS.Binary.vote : Bool → Bool → ℝ → ℝ → Prop :=
+fun s yes v c => if yes = true then if s = true then c < v else c ≤ v else if s = true then v < c else v ≤ c
+def MSS.Binary.Direct : {ι : Type} → [DecidableEq ι] → MSS.Binary.Menu ι → ℝ → Bool → MSS.Binary.Shape → Prop :=
+fun {ι} [DecidableEq ι] m γ s H =>
+  ∃ W L, MSS.Gain γ W ∧ (∀ (j : ι), MSS.PL.Loss (L j) ∧ H (L j)) ∧ MSS.Binary.Quoted m s W L
+def MSS.Binary.either : MSS.Binary.Shape :=
+fun L => ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+def MSS.Binary.signed : ℝ → MSS.Binary.Shape :=
+fun σ L => ConvexOn ℝ (Set.Ici 0) fun t => σ * L t
+def MSS.Binary.directCosts : (ι : Type) → [DecidableEq ι] → ℝ → Bool → MSS.Binary.Shape → Set ℕ :=
+fun ι [DecidableEq ι] γ s H =>
+  {n | ∃ m, List.length m = n ∧ MSS.Binary.Direct m γ s MSS.Binary.anyLoss ∧ ¬MSS.Binary.Direct m γ false H}
+def MSS.Binary.Reference : {ι : Type} → [DecidableEq ι] → (Finset ι → ℝ) → (ι → ℝ → ℝ) → ((ι → ℝ) → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] W L U =>
+  Continuous U ∧
+    StrictMono U ∧
+      U 0 = 0 ∧
+        ∀ (S : Finset ι),
+          S.Nonempty → ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → MSS.Binary.SameSign (U (MSS.Utility.trade S j t)) (W S - L j t)
+def MSS.Volume.closedBox : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] F γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ =>
+  ∀ a ∈ Set.Icc a₀ a₁, ∀ b ∈ Set.Icc b₀ b₁, ∀ c ∈ Set.Icc c₀ c₁, ∀ d ∈ Set.Icc d₀ d₁, MSS.Volume.Rejects F γ a b c d
+def MSS.Volume.centersRaw : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → Set MSS.Volume.Quad :=
+fun {ι} [DecidableEq ι] F γ e T =>
+  {p |
+    ∀ (a b c d : ℝ),
+      a ∈ Set.Icc (p.1 - e) (p.1 + e) →
+        b ∈ Set.Icc (p.2.1 - e) (p.2.1 + e) →
+          c ∈ Set.Icc (p.2.2.1 - e) (p.2.2.1 + e) →
+            d ∈ Set.Icc (p.2.2.2 - e) (p.2.2.2 + e) → d < T ∧ MSS.Volume.Rejects F γ a b c d}
+def MSS.Volume.revealed : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Set MSS.Volume.Quad :=
+fun {ι} [DecidableEq ι] F γ T u w h k =>
+  {p |
+    ∃ r,
+      (r.a, r.b, r.c, r.d) = p ∧
+        r.d < T ∧
+          MSS.PL.Implemented (F.data r) γ False ∧
+            ∃ i j l m,
+              (∀ q ∈ MSS.Binary.posted F u w h k i j l m, MSS.Binary.records (F.data r) false q) ∧
+                ¬MSS.Binary.Direct (MSS.Binary.posted F u w h k i j l m) γ false MSS.Binary.either}
+def MSS.Volume.rawShares : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] F γ T =>
+  {v |
+    ∃ u w h k,
+      0 < u ∧
+        u < w ∧
+          w < h ∧
+            h < k ∧
+              k < T ∧
+                (MeasureTheory.volume (MSS.Volume.revealed F γ T u w h k)).toReal /
+                    (MeasureTheory.volume (MSS.Volume.omegaSet T)).toReal =
+                  v}
+def MSS.Incidence.Critical : ℕ → ℕ → ℕ → MSS.Incidence.Trades → Prop :=
+fun t r n E =>
+  (∃ h, ∀ (x : ℕ), (∃ y, (x, y) ∈ E) ↔ MSS.Incidence.SourceLabel t h x) ∧
+    (∀ (x y z : ℕ), (x, y) ∈ E → (x, z) ∈ E → y = z) ∧
+      (∀ (x y : ℕ), (x, y) ∈ E → 0 < y ∧ y ≤ n ∧ y ≠ x) ∧ ∀ (y : ℕ), 0 < y → y ≤ r → ∃ x, (x, 2 * y) ∈ E
+BEGIN EXPLICIT TYPES
+Signature MSS.PL.additiveTest
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (D : MSS.PL.Report ι) (x σ : ι → Real),
+  Iff (@MSS.PL.AdditiveFit ι inst inst_1 D x σ)
+    (And
+      (∀ (i : ι),
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (x i))
+      (@MSS.PL.FiniteFit ι D (fun S => ∑ i ∈ S, x i) σ))
+Signature MSS.PL.theorem1
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (D : MSS.PL.Report ι),
+  @MSS.Space.Single ι D →
+    @MSS.Space.Consistent ι inst D →
+      And
+        (∃ x,
+          @MSS.PL.AdditiveFit ι inst inst_1 D x fun x =>
+            @OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+        (∃ x,
+          @MSS.PL.AdditiveFit ι inst inst_1 D x fun x =>
+            @Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+Signature MSS.Unit.proposition1
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (D : MSS.PL.Report ι) (j : ι),
+  @MSS.Space.Single ι D →
+    @MSS.Space.Consistent ι inst D →
+      And
+        (Iff
+          (∀ (v : Option.{0} ι → Real),
+            @MSS.Unit.ComponentValues ι inst inst_1 D j v →
+              @LT.lt.{0} Real Real.instLT (v (@Option.some.{0} ι j)) (v (@Option.none.{0} ι)))
+          (@MSS.Unit.StrictPath (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.some.{0} ι j)
+            (@Option.none.{0} ι)))
+        (And
+          (Iff
+            (∀ (v : Option.{0} ι → Real),
+              @MSS.Unit.ComponentValues ι inst inst_1 D j v →
+                @LT.lt.{0} Real Real.instLT (v (@Option.none.{0} ι)) (v (@Option.some.{0} ι j)))
+            (@MSS.Unit.StrictPath (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.none.{0} ι)
+              (@Option.some.{0} ι j)))
+          (And
+            (Iff
+              (∀ (v : Option.{0} ι → Real),
+                @MSS.Unit.ComponentValues ι inst inst_1 D j v →
+                  @Eq.{1} Real (v (@Option.some.{0} ι j)) (v (@Option.none.{0} ι)))
+              (And
+                (@MSS.Unit.Reach (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.some.{0} ι j)
+                  (@Option.none.{0} ι))
+                (@MSS.Unit.Reach (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.none.{0} ι)
+                  (@Option.some.{0} ι j))))
+            (Not
+                (@MSS.Unit.Reach (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.some.{0} ι j)
+                  (@Option.none.{0} ι)) →
+              Not
+                  (@MSS.Unit.Reach (Option.{0} ι) (@MSS.Unit.reportGraph ι D j) (@Option.none.{0} ι)
+                    (@Option.some.{0} ι j)) →
+                And
+                  (∃ v,
+                    And (@MSS.Unit.ComponentValues ι inst inst_1 D j v)
+                      (@LT.lt.{0} Real Real.instLT (v (@Option.some.{0} ι j)) (v (@Option.none.{0} ι))))
+                  (And
+                    (∃ v,
+                      And (@MSS.Unit.ComponentValues ι inst inst_1 D j v)
+                        (@LT.lt.{0} Real Real.instLT (v (@Option.none.{0} ι)) (v (@Option.some.{0} ι j))))
+                    (∃ v,
+                      And (@MSS.Unit.ComponentValues ι inst inst_1 D j v)
+                        (@Eq.{1} Real (v (@Option.some.{0} ι j)) (v (@Option.none.{0} ι))))))))
+Signature MSS.Variation.proposition2
+∀ {ι : Type} (D : MSS.PL.Report ι) (W : Finset.{0} ι → Real),
+  (∀ (j : ι),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j))) →
+    ∀ (b : Bool) (K : Nat),
+      Iff
+        (∃ Y,
+          And (∀ (j : ι) (S : Finset.{0} ι) (t : Real), @MSS.PL.Report.asks ι D j S t → @Eq.{1} Real (Y j t) (W S))
+            (∀ (j : ι),
+              MSS.Variation.FiniteAssigned b
+                (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j)) K
+                (@List.map.{0, 0} Real (Prod.{0, 0} Real Real) (fun t => @Prod.mk.{0, 0} Real Real t (Y j t))
+                  (@MSS.PL.Report.nodes ι D j))))
+        (∃ L,
+          And (∀ (j : ι) (S : Finset.{0} ι) (t : Real), @MSS.PL.Report.asks ι D j S t → @Eq.{1} Real (L j t) (W S))
+            (∀ (j : ι),
+              And (MSS.PL.Loss (L j))
+                (∀ (s : List.{0} Real),
+                  MSS.Variation.Grid (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+                    MSS.Variation.FixedSigns b
+                      (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j)) K
+                      (MSS.Variation.slopes (L j)
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s))))
+Signature MSS.Variation.proposition2Free
+∀ {ι : Type} (D : MSS.PL.Report ι) (W : Finset.{0} ι → Real),
+  (∀ (j : ι),
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j))) →
+    ∀ (K : Nat),
+      Iff
+        (∃ Y,
+          And (∀ (j : ι) (S : Finset.{0} ι) (t : Real), @MSS.PL.Report.asks ι D j S t → @Eq.{1} Real (Y j t) (W S))
+            (∀ (j : ι),
+              MSS.Variation.FiniteFree
+                (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j)) K
+                (@List.map.{0, 0} Real (Prod.{0, 0} Real Real) (fun t => @Prod.mk.{0, 0} Real Real t (Y j t))
+                  (@MSS.PL.Report.nodes ι D j))))
+        (∃ L,
+          And (∀ (j : ι) (S : Finset.{0} ι) (t : Real), @MSS.PL.Report.asks ι D j S t → @Eq.{1} Real (L j t) (W S))
+            (∀ (j : ι),
+              And (MSS.PL.Loss (L j))
+                (∀ (s : List.{0} Real),
+                  MSS.Variation.Grid (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s →
+                    MSS.Variation.FreeSigns
+                      (W (@Singleton.singleton.{0, 0} ι (Finset.{0} ι) (@Finset.instSingleton.{0} ι) j)) K
+                      (MSS.Variation.slopes (L j)
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) s))))
+Signature MSS.BundleCone.proposition3
+∀ {ι : Type} {m : Nat} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (J : ι) (S : Nat → Finset.{0} ι),
+  @Eq.{1} (Finset.{0} ι) (S (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+      (@EmptyCollection.emptyCollection.{0} (Finset.{0} ι) (@Finset.instEmptyCollection.{0} ι)) →
+    @MSS.BundleCone.Attainable ι S m →
+      (∀ (i : Fin m),
+          J ∉
+            S
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) (@Fin.val m i)
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) →
+        And
+          (Iff
+            (@MSS.BundleCone.AlwaysFits ι inst inst_1 J S m
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (@MSS.BundleCone.Fresh ι S m))
+          (And
+            (Iff
+              (@MSS.BundleCone.AlwaysFits ι inst inst_1 J S m
+                (@Neg.neg.{0} Real Real.instNeg
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              (@MSS.BundleCone.Rays m (@MSS.BundleCone.cone m ι S)))
+            (And
+              (Not (@MSS.BundleCone.Fresh ι S m) →
+                @MSS.BundleCone.Excludes ι inst inst_1 J S m
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+              (Not (@MSS.BundleCone.Rays m (@MSS.BundleCone.cone m ι S)) →
+                @MSS.BundleCone.Excludes ι inst inst_1 J S m
+                  (@Neg.neg.{0} Real Real.instNeg
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))
+Signature MSS.Design.singletonEmpty
+∀ {γ : Real},
+  @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    ∀ (ι : Type) [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι],
+      have N := fun D =>
+        @MSS.Space.Single ι D →
+          And (@MSS.PL.Fixed ι inst D γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (And
+              (@MSS.PL.Fixed ι inst D γ
+                (@Neg.neg.{0} Real Real.instNeg
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+              (@MSS.PL.Implemented ι inst D γ True));
+      And
+        (@Eq.{1} (Set.{0} Nat) (@MSS.Design.exactCosts ι inst inst_1 γ N)
+          (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+        (@Eq.{1} (Set.{0} Nat) (@MSS.OpenCosts.costs ι inst inst_1 γ N)
+          (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+Signature MSS.Design.twoEmpty
+∀ (γ σ : Real),
+  have N := fun D =>
+    And
+      (@MSS.PL.Fixed (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) D γ σ)
+      (@MSS.PL.Implemented (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) D γ True);
+  And
+    (@Eq.{1} (Set.{0} Nat)
+      (@MSS.Design.exactCosts (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) γ N)
+      (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+    (@Eq.{1} (Set.{0} Nat)
+      (@MSS.OpenCosts.costs (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) γ N)
+      (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+Signature MSS.Design.theorem3and5
+∀ {γ σ : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      Or (@Eq.{1} Real σ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@Eq.{1} Real σ
+            (@Neg.neg.{0} Real Real.instNeg
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+        And
+          (∀ (n : Nat),
+            @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) n →
+              @MSS.Design.Optimal (Fin n) (instDecidableEqFin n) (Fin.fintype n) γ
+                (fun D => @MSS.PL.Fixed (Fin n) (instDecidableEqFin n) D γ σ)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (@MSS.Design.Optimal (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) γ
+              (fun D =>
+                @MSS.PL.Implemented (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) D γ True)
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+            (∀ (n : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) n →
+                @MSS.Design.Optimal (Fin n) (instDecidableEqFin n) (Fin.fintype n) γ
+                  (fun D => @MSS.PL.Implemented (Fin n) (instDecidableEqFin n) D γ True)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+Signature MSS.Design.theorem3and5Open
+∀ {γ σ : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      Or (@Eq.{1} Real σ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@Eq.{1} Real σ
+            (@Neg.neg.{0} Real Real.instNeg
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+        And
+          (∀ (n : Nat),
+            @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) n →
+              @IsLeast.{0} Nat instLENat
+                (@MSS.Design.openQuestions (Fin n) (Fin.fintype n) (instDecidableEqFin n) γ fun D =>
+                  @MSS.PL.Fixed (Fin n) (instDecidableEqFin n) D γ σ)
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (And
+            (@IsLeast.{0} Nat instLENat
+              (@MSS.Design.openQuestions (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) γ fun D =>
+                @MSS.PL.Implemented (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) D γ True)
+              (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+            (∀ (n : Nat),
+              @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) n →
+                @IsLeast.{0} Nat instLENat
+                  (@MSS.Design.openQuestions (Fin n) (Fin.fintype n) (instDecidableEqFin n) γ fun D =>
+                    @MSS.PL.Implemented (Fin n) (instDecidableEqFin n) D γ True)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+Signature MSS.Design.universalBox
+∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {γ : Real} {q : Nat} {N : MSS.PL.Report ι → Prop},
+  @Membership.mem.{0, 0} Nat (Set.{0} Nat) (@Set.instMembership.{0} Nat) (@MSS.OpenCosts.costs ι inst_1 inst γ N) q →
+    ∃ f c δ,
+      And (@Function.Injective.{1, 1} (Fin q) (Prod.{0, 0} ι (Finset.{0} ι)) f)
+        (And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ)
+          (And
+            (@IsOpen.{0} (Fin q → Real)
+              (@Pi.topologicalSpace.{0, 0} (Fin q) (fun a => Real) fun i =>
+                @UniformSpace.toTopologicalSpace.{0} Real
+                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+              (@MSS.OpenCosts.Box q c δ))
+            (And (@Set.Nonempty.{0} (Fin q → Real) (@MSS.OpenCosts.Box q c δ))
+              (∀ (x : Fin q → Real),
+                @Membership.mem.{0, 0} (Fin q → Real) (Set.{0} (Fin q → Real)) (@Set.instMembership.{0} (Fin q → Real))
+                    (@MSS.OpenCosts.Box q c δ) x →
+                  And
+                    (∀ (i : Fin q),
+                      @LT.lt.{0} Real Real.instLT
+                        (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (x i))
+                    (And (@ExistsUnique.{1} (MSS.PL.Report ι) fun D => @MSS.OpenCosts.Presented ι inst q f x D)
+                      (∀ (D : MSS.PL.Report ι),
+                        @MSS.OpenCosts.Presented ι inst q f x D →
+                          And
+                            (@MSS.Variation.CurveCap ι inst_1 D γ
+                              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                            (And (@MSS.PL.Implemented ι inst_1 D γ False) (Not (N D)))))))))
+Signature MSS.PL.Four.proposition4
+∀ {ι : Type} [inst : DecidableEq.{1} ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) [Fintype.{0} ι],
+  And
+    (@MSS.PL.Implemented ι inst (@MSS.PL.Four.data ι inst F r)
+      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) False)
+    (And
+      (Iff
+        (@MSS.PL.Fixed ι inst (@MSS.PL.Four.data ι inst F r)
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (@LT.lt.{0} Real Real.instLT (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c)
+          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)))
+      (And
+        (Iff
+          (@MSS.PL.Fixed ι inst (@MSS.PL.Four.data ι inst F r)
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+          (@LT.lt.{0} Real Real.instLT r.a
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)))
+        (And
+          (Iff
+            (Not
+              (@MSS.PL.Implemented ι inst (@MSS.PL.Four.data ι inst F r)
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) True))
+            (@LE.le.{0} Real Real.instLE (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)
+              (@Min.min.{0} Real Real.instMin r.a
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c))))
+          (@LE.le.{0} Real Real.instLE (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)
+              (@Min.min.{0} Real Real.instMin r.a
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c)) →
+            @IsLeast.{0} Nat instLENat
+              (@Set.ofPred.{0} Nat fun k =>
+                @MSS.Variation.CurveCap ι inst (@MSS.PL.Four.data ι inst F r)
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) k)
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+Signature MSS.Variation.Repeated.Goods.proposition5
+∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] {s : List.{0} MSS.Variation.Repeated.GapWidth}
+  {b : Real} (G : MSS.Variation.Repeated.Goods ι (@List.length.{0} MSS.Variation.Repeated.GapWidth s))
+  (hb : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) b)
+  (hs : MSS.Variation.Repeated.Positive s),
+  have d :=
+    MSS.Variation.ν
+      (@List.cons.{0} Real
+        (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) b)
+        (@List.map.{0, 0} MSS.Variation.Repeated.GapWidth Real
+          (fun p =>
+            @HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (@Prod.snd.{0, 0} Real Real p))
+          s));
+  have R := @MSS.Variation.Repeated.Goods.report ι s b inst_1 G hb hs;
+  And
+    (@Eq.{1} Nat (@Finset.card.{0} (Prod.{0, 0} ι (Finset.{0} ι)) (@MSS.PL.Report.support ι inst R))
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+          (@List.length.{0} MSS.Variation.Repeated.GapWidth s))
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+    (And
+      (@IsLeast.{0} ENat instLEENat
+        (@MSS.Variation.axisValues ι inst_1 R
+          (@MSS.Variation.Repeated.Goods.J ι (@List.length.{0} MSS.Variation.Repeated.GapWidth s) G))
+        (@Nat.cast.{0} ENat ENat.instNatCast d))
+      (And
+        (@IsLeast.{0} ENat instLEENat (@MSS.Variation.utilityValues ι inst inst_1 R)
+          (@Nat.cast.{0} ENat ENat.instNatCast d))
+        (@IsLeast.{0} Nat instLENat (@MSS.Variation.observationValues ι inst R) d)))
+Signature MSS.Variation.Repeated.forceV
+∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] (K : Nat),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (@Fintype.card.{0} ι inst) →
+    ∃ R,
+      And
+        (@Eq.{1} Nat (@Finset.card.{0} (Prod.{0, 0} ι (Finset.{0} ι)) (@MSS.PL.Report.support ι inst R))
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) K)
+            (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))
+        (And
+          (@IsLeast.{0} ENat instLEENat (@MSS.Variation.utilityValues ι inst inst_1 R)
+            (@Nat.cast.{0} ENat ENat.instNatCast
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+          (@IsLeast.{0} Nat instLENat (@MSS.Variation.observationValues ι inst R)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+Signature MSS.PL.Four.theorem4
+∀ {ι : Type} [inst : DecidableEq.{1} ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : Real} [Fintype.{0} ι],
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      And
+        (Iff
+          (@MSS.PL.Fixed ι inst (@MSS.PL.Four.data ι inst F r) γ
+            (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@LT.lt.{0} Real Real.instLT (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c)
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)))
+        (And
+          (Iff
+            (@MSS.PL.Fixed ι inst (@MSS.PL.Four.data ι inst F r) γ
+              (@Neg.neg.{0} Real Real.instNeg
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+            (@LT.lt.{0} Real Real.instLT (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ r.a)
+              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)))
+          (And
+            (Iff (Not (@MSS.PL.Implemented ι inst (@MSS.PL.Four.data ι inst F r) γ True))
+              (@LE.le.{0} Real Real.instLE
+                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)
+                (@Min.min.{0} Real Real.instMin
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c)
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ r.a))))
+            (And
+              (@MSS.Variation.CurveCap ι inst (@MSS.PL.Four.data ι inst F r) γ
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@Eq.{1} (Set.{0} Real) (@MSS.PL.Four.RatioSet ι inst F r γ)
+                (@Set.ofPred.{0} Real fun ρ =>
+                  And
+                    (@LT.lt.{0} Real Real.instLT
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ)
+                    (And
+                      (@LE.le.{0} Real Real.instLE ρ
+                        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                      (And (@LE.le.{0} Real Real.instLE γ ρ)
+                        (@LT.lt.{0} Real Real.instLT ρ
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a) r.a)))))))))
+Signature MSS.PL.Four.peak_iff
+∀ {ι : Type} [inst : DecidableEq.{1} ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : Real} [Fintype.{0} ι],
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      Iff
+        (∀ (W : Finset.{0} ι → Real),
+          @MSS.Gain ι inst γ W →
+            (@MSS.PL.Realized ι inst (@MSS.PL.Four.data ι inst F r) W fun x =>
+                @OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+              @MSS.PL.Four.Peak ι inst F r W)
+        (@LE.le.{0} Real Real.instLE (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.b r.a)
+          (@Min.min.{0} Real Real.instMin
+            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) r.d r.c)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ r.a)))
+Signature MSS.PL.Four.normalizedRange
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (F : MSS.PL.Four ι) (t : MSS.PL.Times4) {γ : Real},
+  @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+    @Eq.{1} (Set.{0} Real) (@MSS.PL.Four.PairRatios ι inst inst_1 F t γ)
+      (@Set.ofPred.{0} Real fun ρ =>
+        And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ρ)
+          (And (@LE.le.{0} Real Real.instLE ρ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+            (And (@LE.le.{0} Real Real.instLE γ ρ)
+              (@LT.lt.{0} Real Real.instLT ρ
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) t.b t.a) t.a)))))
+Signature MSS.Space.zeroSaturation
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] (D : MSS.PL.Report ι),
+  @MSS.Space.Consistent ι inst D →
+    And
+      (@MSS.PL.Fixed ι inst D (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@MSS.PL.Implemented ι inst D (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) True)
+Signature MSS.Design.convexAtZero
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι] (G : MSS.PL.Gifts ι),
+  @MSS.Design.Optimal ι inst inst_1 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+    (fun D =>
+      @MSS.PL.Fixed ι inst D (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+Signature MSS.Design.noConcaveAtZero
+∀ (ι : Type) [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} ι],
+  have N := fun D =>
+    And
+      (@MSS.PL.Fixed ι inst D (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        (@Neg.neg.{0} Real Real.instNeg (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))
+      (@MSS.PL.Implemented ι inst D (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) True);
+  And
+    (@Eq.{1} (Set.{0} Nat)
+      (@MSS.Design.exactCosts ι inst inst_1 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+        N)
+      (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+    (@Eq.{1} (Set.{0} Nat)
+      (@MSS.OpenCosts.costs ι inst inst_1 (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) N)
+      (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+Signature MSS.Volume.corollary1
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] (F : MSS.PL.Four ι) {γ : Real},
+  @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      ∀ {a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ : Real},
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a₀ →
+          @LE.le.{0} Real Real.instLE a₀ a₁ →
+            @LT.lt.{0} Real Real.instLT a₁ b₀ →
+              @LE.le.{0} Real Real.instLE b₀ b₁ →
+                @LT.lt.{0} Real Real.instLT b₁ c₀ →
+                  @LE.le.{0} Real Real.instLE c₀ c₁ →
+                    @LT.lt.{0} Real Real.instLT c₁ d₀ →
+                      @LE.le.{0} Real Real.instLE d₀ d₁ →
+                        Iff (@MSS.Volume.closedBox ι inst F γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁)
+                          (@LE.le.{0} Real Real.instLE
+                            (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) b₁ a₀)
+                            (@Min.min.{0} Real Real.instMin
+                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ a₀)
+                              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) d₀ c₁)))
+Signature MSS.Volume.rawCorollary2
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] (F : MSS.PL.Four ι) {γ e T : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) e →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+          @Eq.{1} Real
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@DFunLike.coe.{1, 1, 1}
+                  (@MeasureTheory.Measure.{0} MSS.Volume.Quad
+                    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                        Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                          (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                            Real.measureSpace)))))
+                  (Set.{0} MSS.Volume.Quad) (fun x => ENNReal)
+                  (@MeasureTheory.Measure.instFunLike.{0} MSS.Volume.Quad
+                    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                        Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                          (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                            Real.measureSpace)))))
+                  (@MeasureTheory.MeasureSpace.volume.{0} MSS.Volume.Quad
+                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                      Real.measureSpace
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                          Real.measureSpace))))
+                  (@MSS.Volume.centersRaw ι inst F γ e T)).toReal
+              (@DFunLike.coe.{1, 1, 1}
+                  (@MeasureTheory.Measure.{0} MSS.Volume.Quad
+                    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                        Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                          (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                            Real.measureSpace)))))
+                  (Set.{0} MSS.Volume.Quad) (fun x => ENNReal)
+                  (@MeasureTheory.Measure.instFunLike.{0} MSS.Volume.Quad
+                    (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                        Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                          (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                            Real.measureSpace)))))
+                  (@MeasureTheory.MeasureSpace.volume.{0} MSS.Volume.Quad
+                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real (Prod.{0, 0} Real Real))
+                      Real.measureSpace
+                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real) Real.measureSpace
+                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                          Real.measureSpace))))
+                  (MSS.Volume.omegaSet T)).toReal)
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                      (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                        (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+                  (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                    (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) γ)))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (@Max.max.{0} Real Real.instMax
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)
+                          (@OfNat.ofNat.{0} Real (nat_lit 12)
+                            (@instOfNatAtLeastTwo.{0} Real (nat_lit 12) Real.instNatCast
+                              (@Nat.instAtLeastTwoHAddOfNat
+                                (@OfNat.ofNat.{0} Nat (nat_lit 11) (instOfNatNat (nat_lit 11)))
+                                (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 10) (instOfNatNat (nat_lit 10)))))))
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@OfNat.ofNat.{0} Real (nat_lit 4)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+                            γ))
+                        e)
+                      T))
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+Signature MSS.Binary.directTable
+∀ {γ σ : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      Or (@Eq.{1} Real σ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+          (@Eq.{1} Real σ
+            (@Neg.neg.{0} Real Real.instNeg
+              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))) →
+        ∀ (s : Bool),
+          And
+            (@Eq.{1} (Set.{0} Nat)
+              (@MSS.Binary.directCosts (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) γ s
+                (MSS.Binary.signed σ))
+              (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+            (And
+              (@Eq.{1} (Set.{0} Nat)
+                (@MSS.Binary.directCosts (Fin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                  (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) γ s
+                  MSS.Binary.either)
+                (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+              (And
+                (∀ (n : Nat),
+                  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) n →
+                    @IsLeast.{0} Nat instLENat
+                      (@MSS.Binary.directCosts (Fin n) (instDecidableEqFin n) γ s (MSS.Binary.signed σ))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                (And
+                  (@IsLeast.{0} Nat instLENat
+                    (@MSS.Binary.directCosts (Fin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                      (instDecidableEqFin (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))) γ s
+                      MSS.Binary.either)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8))))
+                  (∀ (n : Nat),
+                    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) n →
+                      @IsLeast.{0} Nat instLENat
+                        (@MSS.Binary.directCosts (Fin n) (instDecidableEqFin n) γ s MSS.Binary.either)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))))
+Signature MSS.Binary.directFour
+∀ {ι : Type} [inst : DecidableEq.{1} ι] {γ u w h k : Real} (F : MSS.PL.Four ι),
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u →
+    @LT.lt.{0} Real Real.instLT u w →
+      @LT.lt.{0} Real Real.instLT w h →
+        @LT.lt.{0} Real Real.instLT h k →
+          @LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+            @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+              ∀ (i j l m s : Bool),
+                And
+                  (@MSS.Binary.Direct ι inst (@MSS.Binary.posted ι inst F u w h k i j l m) γ Bool.true
+                    MSS.Binary.anyLoss)
+                  (Iff
+                    (Not
+                      (@MSS.Binary.Direct ι inst (@MSS.Binary.posted ι inst F u w h k i j l m) γ s MSS.Binary.either))
+                    (And
+                      (And (@Eq.{1} Bool i Bool.true)
+                        (And (@Eq.{1} Bool j Bool.false) (And (@Eq.{1} Bool l Bool.false) (@Eq.{1} Bool m Bool.true))))
+                      (@LE.le.{0} Real Real.instLE
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) w u)
+                        (@Min.min.{0} Real Real.instMin
+                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) k h)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ u)))))
+Signature MSS.Binary.treeFloor
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] (T : MSS.Binary.Tree ι),
+  ∃ ε,
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+      (And (@LE.le.{0} Real Real.instLE ε (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+        (∀ (m : MSS.Binary.Menu ι),
+          @Membership.mem.{0, 0} (MSS.Binary.Menu ι) (List.{0} (MSS.Binary.Menu ι))
+              (@List.instMembership.{0} (MSS.Binary.Menu ι)) (@MSS.Binary.Tree.paths ι T) m →
+            ∀ (s : Bool) (η : Real),
+              @MSS.Binary.Direct ι inst m η s MSS.Binary.anyLoss →
+                ∀ (γ : Real),
+                  @LT.lt.{0} Real Real.instLT
+                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+                    @LE.le.{0} Real Real.instLE γ ε →
+                      And
+                        (@MSS.Binary.Direct ι inst m γ s
+                          (MSS.Binary.signed
+                            (@Neg.neg.{0} Real Real.instNeg
+                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))
+                        (@MSS.Binary.Direct ι inst m γ Bool.false MSS.Binary.either)))
+Signature MSS.Volume.rawProposition6
+∀ {ι : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] (F : MSS.PL.Four ι) {γ T : Real},
+  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) γ →
+    @LE.le.{0} Real Real.instLE γ (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) →
+      @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) T →
+        have x :=
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            T
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                    (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+              (MSS.Posted.scale γ));
+        have u :=
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            x γ;
+        have w := @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) u x;
+        have k :=
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@OfNat.ofNat.{0} Real (nat_lit 3)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+              T)
+            (@OfNat.ofNat.{0} Real (nat_lit 4)
+              (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+                  (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))));
+        have h := @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) k x;
+        And
+          (@IsGreatest.{0} Real Real.instLE (@MSS.Volume.rawShares ι inst F γ T)
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@OfNat.ofNat.{0} Real (nat_lit 3)
+                (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                  (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                    (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@OfNat.ofNat.{0} Real (nat_lit 16)
+                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast
+                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15)))
+                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14)))))))
+                (@HPow.hPow.{0, 0, 0} Real Nat Real
+                  (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                  (MSS.Posted.scale γ) (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))))
+          (And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) u)
+            (And (@LT.lt.{0} Real Real.instLT u w)
+              (And (@LT.lt.{0} Real Real.instLT w h)
+                (And (@LT.lt.{0} Real Real.instLT h k)
+                  (And (@LT.lt.{0} Real Real.instLT k T)
+                    (And
+                      (@Eq.{1} Real (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) w u)
+                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) k h))
+                      (And
+                        (@Eq.{1} Real (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) w u)
+                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) γ u))
+                        (@Eq.{1} Real
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@DFunLike.coe.{1, 1, 1}
+                                (@MeasureTheory.Measure.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                      (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                        Real.measureSpace
+                                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                          Real.measureSpace)))))
+                                (Set.{0} MSS.Volume.Quad) (fun x => ENNReal)
+                                (@MeasureTheory.Measure.instFunLike.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                      (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                        Real.measureSpace
+                                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                          Real.measureSpace)))))
+                                (@MeasureTheory.MeasureSpace.volume.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                    (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                      Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                        Real.measureSpace))))
+                                (@MSS.Volume.revealed ι inst F γ T u w h k)).toReal
+                            (@DFunLike.coe.{1, 1, 1}
+                                (@MeasureTheory.Measure.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                      (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                        Real.measureSpace
+                                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                          Real.measureSpace)))))
+                                (Set.{0} MSS.Volume.Quad) (fun x => ENNReal)
+                                (@MeasureTheory.Measure.instFunLike.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} MSS.Volume.Quad
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                      (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                        Real.measureSpace
+                                        (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                          Real.measureSpace)))))
+                                (@MeasureTheory.MeasureSpace.volume.{0} MSS.Volume.Quad
+                                  (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real
+                                    (Prod.{0, 0} Real (Prod.{0, 0} Real Real)) Real.measureSpace
+                                    (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real (Prod.{0, 0} Real Real)
+                                      Real.measureSpace
+                                      (@MeasureTheory.Measure.prod.measureSpace.{0, 0} Real Real Real.measureSpace
+                                        Real.measureSpace))))
+                                (MSS.Volume.omegaSet T)).toReal)
+                          (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                            (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                            (@OfNat.ofNat.{0} Real (nat_lit 3)
+                              (@instOfNatAtLeastTwo.{0} Real (nat_lit 3) Real.instNatCast
+                                (@Nat.instAtLeastTwoHAddOfNat
+                                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+                                  (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                              (@OfNat.ofNat.{0} Real (nat_lit 16)
+                                (@instOfNatAtLeastTwo.{0} Real (nat_lit 16) Real.instNatCast
+                                  (@Nat.instAtLeastTwoHAddOfNat
+                                    (@OfNat.ofNat.{0} Nat (nat_lit 15) (instOfNatNat (nat_lit 15)))
+                                    (@Nat.instNeZeroSucc
+                                      (@OfNat.ofNat.{0} Nat (nat_lit 14) (instOfNatNat (nat_lit 14)))))))
+                              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                                (@instHPow.{0, 0} Real Nat
+                                  (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                                (MSS.Posted.scale γ)
+                                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))))))))
+Signature MSS.Variation.averages
+∀ {s b : List.{0} Real}, MSS.Variation.Blocks s b → @LE.le.{0} Nat instLENat (MSS.Variation.ν b) (MSS.Variation.ν s)
+Signature MSS.Variation.exactV
+∀ {ι : Type} [inst : Fintype.{0} ι] [inst_1 : DecidableEq.{1} ι] (D : MSS.PL.Report ι),
+  @MSS.PL.Implemented ι inst_1 D (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) False →
+    ∃ k,
+      And (@IsLeast.{0} Nat instLENat (@MSS.Variation.observationValues ι inst D) k)
+        (@IsLeast.{0} ENat instLEENat (@MSS.Variation.utilityValues ι inst inst_1 D)
+          (@Nat.cast.{0} ENat ENat.instNatCast k))
+Signature MSS.Interval.Survey.compressedOptimum
+∀ {ι E : Type} [inst : DecidableEq.{1} ι] [inst_1 : Fintype.{0} E] (D : MSS.Interval.Survey ι E) (γ : Real)
+  (σ : ι → Real) [inst_2 : Fintype.{0} ι] [Nonempty.{1} ι],
+  Iff (@MSS.Interval.Feasible ι E inst D γ σ)
+    (∃ (h : @MSS.Interval.Survey.Overlap ι E inst inst_1 D),
+      ∃ δ,
+        And
+          (@IsGreatest.{0} Real Real.instLE
+            (@MSS.Interval.Program ι (@MSS.Interval.Survey.Key ι E inst inst_1 D) inst inst_2
+              (@MSS.Interval.Survey.compressed ι E inst inst_1 D h) γ σ)
+            δ)
+          (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ))
+Signature MSS.Interval.retentionBisection
+∀ {ι E : Type} [inst : DecidableEq.{1} ι] [Fintype.{0} ι] [Nonempty.{1} ι] (D : MSS.Interval.Survey ι E)
+  (P : (ι → Real) → Prop),
+  @MSS.Interval.Compatible ι E inst D P (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) →
+    have f := @MSS.Interval.Compatible ι E inst D P;
+    have b := @SupSet.sSup.{0} Real Real.instSupSet (MSS.Interval.rangeOf f);
+    And
+      (∀ (n : Nat),
+        have z := MSS.Interval.bisect f n;
+        And (f (@Prod.fst.{0, 0} Real Real z))
+          (And (@LE.le.{0} Real Real.instLE (@Prod.fst.{0, 0} Real Real z) b)
+            (And (@LE.le.{0} Real Real.instLE b (@Prod.snd.{0, 0} Real Real z))
+              (And
+                (@LE.le.{0} Real Real.instLE (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) b
+                    (@Prod.fst.{0, 0} Real Real z)))
+                (@LE.le.{0} Real Real.instLE
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) b
+                    (@Prod.fst.{0, 0} Real Real z))
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                      (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                      (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                      (@OfNat.ofNat.{0} Real (nat_lit 2)
+                        (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+                          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                            (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))))
+                    n))))))
+      (And
+        (@Filter.Tendsto.{0, 0} Nat Real (fun n => @Prod.fst.{0, 0} Real Real (MSS.Interval.bisect f n))
+          (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (@nhds.{0} Real
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+            b))
+        (And
+          (∀ (x : Real),
+            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)
+                (@Set.Icc.{0} Real Real.instPreorder
+                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))
+                x →
+              Iff (f x) (Or (@LT.lt.{0} Real Real.instLT x b) (And (@Eq.{1} Real x b) (f b))))
+          (Iff (@IsGreatest.{0} Real Real.instLE (MSS.Interval.rangeOf f) b) (f b))))
+END EXPLICIT TYPES
+Module MSS checked 7 theorem constants
+Module MSSGain checked 14 theorem constants
+Module MSSMix checked 15 theorem constants
+Module MSSUtility checked 9 theorem constants
+Module MSSInterp checked 15 theorem constants
+Module MSSShape checked 3 theorem constants
+Module MSSLoss checked 6 theorem constants
+Module MSSIndexed checked 30 theorem constants
+Module MSSFour checked 4 theorem constants
+Module MSSBox checked 4 theorem constants
+Module MSSCone checked 8 theorem constants
+Module MSSGenerators checked 9 theorem constants
+Module MSSCriterion checked 1 theorem constants
+Module MSSAdjust checked 10 theorem constants
+Module MSSConvex checked 9 theorem constants
+Module MSSConvexCriterion checked 21 theorem constants
+Module MSSBundleRays checked 7 theorem constants
+Module MSSBundleOrder checked 19 theorem constants
+Module MSSBundleCurve checked 16 theorem constants
+Module MSSEight checked 3 theorem constants
+Module MSSRow checked 15 theorem constants
+Module MSSSeven checked 8 theorem constants
+Module MSSModel checked 11 theorem constants
+Module MSSAudit checked 1 theorem constants
+Module MSSRobust checked 4 theorem constants
+Module MSSExact checked 5 theorem constants
+Module MSSReport checked 10 theorem constants
+Module MSSRowCurve checked 18 theorem constants
+Module MSSBehavior checked 10 theorem constants
+Module MSSSmall checked 13 theorem constants
+Module MSSMenu checked 32 theorem constants
+Module MSSFourMin checked 17 theorem constants
+Module MSSFixed checked 8 theorem constants
+Module MSSTriad checked 26 theorem constants
+Module MSSResults checked 9 theorem constants
+Module MSSFinal checked 0 theorem constants
+Module MSSScale checked 8 theorem constants
+Module MSSSaturation checked 15 theorem constants
+Module MSSFiniteMenu checked 3 theorem constants
+Module MSSRetention checked 3 theorem constants
+Module MSSPosted checked 9 theorem constants
+Module MSSBinary checked 10 theorem constants
+Module MSSBinaryFour checked 15 theorem constants
+Module MSSBinaryEight checked 16 theorem constants
+Module MSSGraph checked 13 theorem constants
+Module MSSOrder checked 2 theorem constants
+Module MSSUnit checked 10 theorem constants
+Module MSSVariation checked 31 theorem constants
+Module MSSBlocks checked 9 theorem constants
+Module MSSGrid checked 13 theorem constants
+Module MSSUnitReport checked 9 theorem constants
+Module MSSRawThree checked 24 theorem constants
+Module MSSBundleReport checked 11 theorem constants
+Module MSSGridExact checked 8 theorem constants
+Module MSSProfile checked 2 theorem constants
+Module MSSTurns checked 11 theorem constants
+Module MSSGlobal checked 26 theorem constants
+Module MSSZeroVariation checked 12 theorem constants
+Module MSSReportTurns checked 3 theorem constants
+Module MSSReportGrid checked 4 theorem constants
+Module MSSUnitCount checked 6 theorem constants
+Module MSSKink checked 4 theorem constants
+Module MSSUnitExact checked 5 theorem constants
+Module MSSRepeated checked 4 theorem constants
+Module MSSRepeatedWitness checked 13 theorem constants
+Module MSSInterval checked 15 theorem constants
+Module MSSNextAudit checked 1 theorem constants
+Module MSSRepeatedMenu checked 2 theorem constants
+Module MSSTurnDesign checked 20 theorem constants
+Module MSSFourCurve checked 3 theorem constants
+Module MSSShortRows checked 21 theorem constants
+Module MSSRawFour checked 21 theorem constants
+Module MSSDirectVotes checked 19 theorem constants
+Module MSSTree checked 24 theorem constants
+Module MSSStrict checked 6 theorem constants
+Module MSSDirectFour checked 9 theorem constants
+Module MSSPrice checked 8 theorem constants
+Module MSSVolume checked 12 theorem constants
+Module MSSSections checked 20 theorem constants
+Module MSSRobustVolume checked 11 theorem constants
+Module MSSBinaryVolume checked 8 theorem constants
+Module MSSCoverage checked 4 theorem constants
+Module MSSRawVolume checked 23 theorem constants
+Module MSSFigures checked 11 theorem constants
+Module MSSNormalization checked 4 theorem constants
+Module MSSOrdinal checked 5 theorem constants
+Module MSSPreferences checked 6 theorem constants
+Module MSSGeometric checked 12 theorem constants
+Module MSSGeometricFloor checked 7 theorem constants
+Module MSSIncidence checked 3 theorem constants
+Module MSSLabeled checked 19 theorem constants
+Module MSSGraphRows checked 13 theorem constants
+Module MSSGraphLabels checked 69 theorem constants
+Module MSSProjection checked 21 theorem constants
+Module MSSMargin checked 5 theorem constants
+Module MSSEndpointLP checked 11 theorem constants
+Module MSSBisection checked 16 theorem constants
+Module MSSIntervalRows checked 20 theorem constants
+Module MSSMultilinear checked 12 theorem constants
+Module MSSPairRatios checked 6 theorem constants
+Module MSSEightWitness checked 12 theorem constants
+Module MSSSam checked 20 theorem constants
+Module MSSPrediction checked 16 theorem constants
+Module MSSBinaryTriad checked 11 theorem constants
+Module MSSTiedTriad checked 22 theorem constants
+Module MSSRowRatios checked 14 theorem constants
+Module MSSSignUtility checked 8 theorem constants
+Module MSSAssigned checked 17 theorem constants
+Module MSSSignGrid checked 12 theorem constants
+Module MSSTailExample checked 10 theorem constants
+Module MSSQuotientPath checked 3 theorem constants
+Module MSSUnitUtility checked 3 theorem constants
+Module MSSOpenCosts checked 16 theorem constants
+Module MSSRawMenu checked 46 theorem constants
+Module MSSDesignCases checked 14 theorem constants
+Module MSSUniversalOpen checked 7 theorem constants
+Module MSSVariationValues checked 7 theorem constants
+Module MSSVariationMinimum checked 5 theorem constants
+Axiom scan passed for 1406 theorem constants in 118 modules

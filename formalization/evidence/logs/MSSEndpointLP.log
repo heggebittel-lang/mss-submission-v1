@@ -1,0 +1,19 @@
+MSS.Interval.finiteConstraints {α ι E : Type} [DecidableEq ι] [Fintype ι] [Fintype E] (D : MSS.Interval.Survey ι E)
+  (γ : ℝ) (σ : ι → ℝ) (W : Finset ι → MSS.Projection.Expr α) (Y : ι → ℝ → MSS.Projection.Expr α)
+  (w : ∀ (S : Finset ι), MSS.Projection.LinearIn (W S)) (y : ∀ (j : ι) (t : ℝ), MSS.Projection.LinearIn (Y j t)) :
+  MSS.Projection.System fun d x => MSS.Interval.Constraints D γ σ d (fun S => W S d x) fun j t => Y j t d x
+'MSS.Interval.finiteConstraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.finiteVariables {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  (d : ℝ) :
+  (∃ W Y, MSS.Interval.Constraints D γ σ d W Y) ↔
+    ∃ x, MSS.Interval.Constraints D γ σ d (fun S => MSS.Interval.Wval D S d x) fun j t => MSS.Interval.Yval D j t d x
+'MSS.Interval.finiteVariables' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.compactProgram {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  [Fintype E] : IsCompact (MSS.Interval.Program D γ σ)
+'MSS.Interval.compactProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.optimum {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  [Fintype E] (h : (MSS.Interval.Program D γ σ).Nonempty) : ∃ δ, IsGreatest (MSS.Interval.Program D γ σ) δ
+'MSS.Interval.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.positiveOptimum {ι E : Type} [DecidableEq ι] [Fintype ι] (D : MSS.Interval.Survey ι E) (γ : ℝ) (σ : ι → ℝ)
+  [Nonempty ι] [Fintype E] : MSS.Interval.Feasible D γ σ ↔ ∃ δ, IsGreatest (MSS.Interval.Program D γ σ) δ ∧ 0 < δ
+'MSS.Interval.positiveOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -111,7 +111,7 @@ theorem open_scale (h : ℕ) (hh : 1 ≤ h) :
     fun_prop
   have ho : IsOpen {x | f x < 0} := isOpen_lt hc continuous_const
   have h₁ : (1 : ℝ) ∈ {x | f x < 0} := by
-    simpa only [Set.mem_setOf_eq,f,scaledHeight,one_pow,one_mul,sub_neg] using endpoint_margin h hh
+    simpa only [Set.mem_ofPred_eq,f,scaledHeight,one_pow,one_mul,sub_neg] using endpoint_margin h hh
   obtain ⟨ε,hε,hεb⟩ := Metric.isOpen_iff.mp ho 1 h₁
   let scale := 1+ε/2
   have hl : (1 : ℝ) < scale := by dsimp [scale]; linarith

@@ -1,7 +1,6 @@
 Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-103 local modules in dependency closure
-ALL REQUESTED MODULES PASSED (103 valid cached modules)
-Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-103 modules, 50 audits, 184 compiler warnings
-Source and dependency hashes checked. Audited axioms: propext, Classical.choice, Quot.sound.
-Local object hashes and compiler logs checked.
+singleton: 112 local modules, 0 imported parent modules, 89 distinct type and axiom reports, 0 warnings.
+31 printed definitions, 27 fully explicit types.
+Lean checked 2177 theorem constants in 111 local modules (private and generated theorems included). The last module runs the audit.
+Kernel replay checked 2168 theorem names across this import closure (2177 occurrences, including 0 parent occurrences).
+Union of reported axioms: Classical.choice, Quot.sound, propext.

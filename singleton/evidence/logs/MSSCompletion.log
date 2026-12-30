@@ -1,0 +1,8 @@
+MSS.Singleton.completion {n : ℕ} {E : Finset (Kodd.CompensationArc n)} {a : Kodd.CompensationArc n → ℝ}
+  {ha : ∀ e ∈ E, 0 < a e} {P : Kodd.Ori → Prop} {d : ℕ} (h : IsLeast (MSS.Singleton.localOrders E a ha P) d) :
+  IsLeast (MSS.Singleton.fullOrders E a P) (min d 1)
+'MSS.Singleton.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.fixedCompletion {n : ℕ} {E : Finset (Kodd.CompensationArc n)} {a : Kodd.CompensationArc n → ℝ}
+  {ha : ∀ e ∈ E, 0 < a e} {d : ℕ} (τ : Kodd.Ori) (h : IsLeast {k | Kodd.singletonFeasible E a ha τ k} d) :
+  IsLeast {k | Kodd.projectsComplete E a τ k} (min d 1)
+'MSS.Singleton.fixedCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,6 +9,7 @@ namespace Kodd
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 variable {n : Nat}
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem increasingFrom_replace_internal (start l x r y : F) (pre post : List F)
     (hold : increasingFrom start (pre ++ l::x::r::post)) (hly : l < y) (hyr : y < r) :
     increasingFrom start (pre ++ l::y::r::post) := by
@@ -16,6 +17,7 @@ theorem increasingFrom_replace_internal (start l x r y : F) (pre post : List F)
   | nil => exact ⟨hold.1, hly, hyr, hold.2.2.2⟩
   | cons a as ih => exact ⟨hold.1, ih a hold.2⟩
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem increasingFrom_after (start l : F) (pre xs : List F)
     (h : increasingFrom start (pre ++ l::xs)) : increasingFrom l xs := by
   induction pre generalizing start with
@@ -40,6 +42,7 @@ theorem internal_zero_of_chord (α : Row n F) (start b x : F)
     simp only [List.cons_append, secantsFrom, differences, List.tail_cons]
     exact List.mem_of_mem_tail hz
 
+omit [IsStrictOrderedRing F] in
 theorem reversal_headCompatible (τ : Ori) (K : Nat) (ds : List F)
     (h : reversalAtMost τ K ds) : headCompatible τ ds := by
   cases ds with
@@ -52,6 +55,7 @@ theorem reversal_headCompatible (τ : Ori) (K : Nat) (ds : List F)
       have ha : a = τ := hs
       exact ha ▸ (List.forall₂_cons.mp hc).1
 
+omit [IsStrictOrderedRing F] in
 theorem headCompatible_same_first (τ : Ori) (st : Star n F) (α β : Row n F)
     (htarget : β st.target = α st.target)
     (hfirst : ∀ f fs, st.knots = f::fs → rowEval f.rep β = rowEval f.rep α) :
@@ -62,6 +66,7 @@ theorem headCompatible_same_first (τ : Ori) (st : Star n F) (α β : Row n F)
     simp only [curvature, hk, secantsFrom, differences, headCompatible,
       hfirst f fs hk, htarget]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem ties_update_columns (st : Star n F) (α : Row n F) (i : Fin n) (v : F)
     (hties : ties st α)
     (hcol : ∀ k ∈ st.knots, ∀ c ∈ k.sources, c i = k.rep i) :
@@ -69,6 +74,7 @@ theorem ties_update_columns (st : Star n F) (α : Row n F) (i : Fin n) (v : F)
   intro k hk c hc
   rw [rowEval_update, rowEval_update, hties k hk c hc, hcol k hk c hc]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem map_gains_update_of_unused (α : Row n F) (i : Fin n) (v : F)
     (ks : List (Knot n F)) (h : ∀ k ∈ ks, k.rep i = 0) :
     ks.map (fun k => rowEval k.rep (Function.update α i v)) =
@@ -145,7 +151,7 @@ theorem internal_chord_escape (D : Data n F) (st : Star n F) (α : Row n F)
     rw [hak, hck, hkv]
   have hfrev : reversalAtMost τ K (curvature st β) := by
     cases hcurv : curvature st β with
-    | nil => simpa [hcurv] using hz
+    | nil => simp [hcurv] at hz
     | cons d ds =>
       have hlen := curvature_length st β
       rw [hcurv] at hlen hfhead hz

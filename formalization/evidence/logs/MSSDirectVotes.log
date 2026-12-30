@@ -1,0 +1,27 @@
+MSS.Binary.threshold_exists {L : ℝ → ℝ} (l : MSS.PL.Loss L) {v : ℝ} (p : 0 < v) : ∃! t, 0 < t ∧ L t = v
+'MSS.Binary.threshold_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.threshold_vote {L : ℝ → ℝ} (l : MSS.PL.Loss L) {p t v : ℝ} (hp : 0 < p) (ht : 0 < t) (eq : L t = v)
+  (s y : Bool) : MSS.Binary.reply s y t p ↔ MSS.Binary.vote s y v (L p)
+'MSS.Binary.threshold_vote' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.complete_votes {ι : Type} {γ : ℝ} {s : Bool} [DecidableEq ι] {m : MSS.Binary.Menu ι} [Fintype ι]
+  {W : Finset ι → ℝ} {L : ι → ℝ → ℝ} (g : MSS.Gain γ W) (l : ∀ (j : ι), MSS.PL.Loss (L j))
+  (a : MSS.Binary.Quoted m s W L) :
+  ∃ R,
+    MSS.Binary.covered R m ∧
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), R.asks j S t → L j t = W S) ∧ ∀ q ∈ m, MSS.Binary.records R s q
+'MSS.Binary.complete_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.direct_iff {ι : Type} {γ : ℝ} {s : Bool} [DecidableEq ι] {m : MSS.Binary.Menu ι} {H : MSS.Binary.Shape}
+  [Fintype ι] :
+  MSS.Binary.Direct m γ s H ↔ ∃ D, MSS.Binary.covered D m ∧ MSS.Binary.Model D γ H ∧ ∀ q ∈ m, MSS.Binary.records D s q
+'MSS.Binary.direct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.cost_eq {ι : Type} {γ : ℝ} [DecidableEq ι] {H : MSS.Binary.Shape} [Fintype ι] (s : Bool)
+  {N : MSS.PL.Report ι → Prop} (eq : ∀ (D : MSS.PL.Report ι), MSS.Binary.Model D γ H ↔ N D) :
+  MSS.Binary.directCosts ι γ s H = MSS.Binary.sizes ι γ s N
+'MSS.Binary.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.directTable {γ σ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (dir : σ = 1 ∨ σ = -1) (s : Bool) :
+  MSS.Binary.directCosts (Fin 2) γ s (MSS.Binary.signed σ) = ∅ ∧
+    MSS.Binary.directCosts (Fin 2) γ s MSS.Binary.either = ∅ ∧
+      (∀ (n : ℕ), 3 ≤ n → IsLeast (MSS.Binary.directCosts (Fin n) γ s (MSS.Binary.signed σ)) 3) ∧
+        IsLeast (MSS.Binary.directCosts (Fin 3) γ s MSS.Binary.either) 8 ∧
+          ∀ (n : ℕ), 4 ≤ n → IsLeast (MSS.Binary.directCosts (Fin n) γ s MSS.Binary.either) 4
+'MSS.Binary.directTable' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,213 @@
+structure Kodd.OrderedReport.KnotClass.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.KnotClass.threshold : F
+  Kodd.OrderedReport.KnotClass.sources : Finset (Fin n)
+  Kodd.OrderedReport.KnotClass.rep : Fin n
+  Kodd.OrderedReport.KnotClass.rep_mem : self.rep ∈ self.sources
+  Kodd.OrderedReport.KnotClass.threshold_pos : 0 < self.threshold
+constructor:
+  Kodd.OrderedReport.KnotClass.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F] (threshold : F)
+    (sources : Finset (Fin n)) (rep : Fin n) (rep_mem : rep ∈ sources) (threshold_pos : 0 < threshold) :
+    Kodd.OrderedReport.KnotClass n F
+structure Kodd.OrderedReport.StarSpec.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.StarSpec.target : Fin n
+  Kodd.OrderedReport.StarSpec.knots : List (Kodd.OrderedReport.KnotClass n F)
+  Kodd.OrderedReport.StarSpec.threshold_strict : List.Pairwise (fun a b => a.threshold < b.threshold) self.knots
+  Kodd.OrderedReport.StarSpec.source_disjoint : List.Pairwise (fun a b => Disjoint a.sources b.sources) self.knots
+  Kodd.OrderedReport.StarSpec.nonself : ∀ k ∈ self.knots, ∀ i ∈ k.sources, i ≠ self.target
+constructor:
+  Kodd.OrderedReport.StarSpec.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F] (target : Fin n)
+    (knots : List (Kodd.OrderedReport.KnotClass n F))
+    (threshold_strict : List.Pairwise (fun a b => a.threshold < b.threshold) knots)
+    (source_disjoint : List.Pairwise (fun a b => Disjoint a.sources b.sources) knots)
+    (nonself : ∀ k ∈ knots, ∀ i ∈ k.sources, i ≠ target) : Kodd.OrderedReport.StarSpec n F
+structure Kodd.OrderedReport.Dataset.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.Dataset.stars : List (Kodd.OrderedReport.StarSpec n F)
+  Kodd.OrderedReport.Dataset.targets_nodup : (List.map Kodd.OrderedReport.StarSpec.target self.stars).Nodup
+constructor:
+  Kodd.OrderedReport.Dataset.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F]
+    (stars : List (Kodd.OrderedReport.StarSpec n F))
+    (targets_nodup : (List.map Kodd.OrderedReport.StarSpec.target stars).Nodup) : Kodd.OrderedReport.Dataset n F
+def Kodd.OrderedReport.StarSpec.queryCount.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.StarSpec n F → ℕ :=
+fun {n} {F} [Field F] [LinearOrder F] st => (List.map (fun k => k.sources.card) st.knots).sum
+def Kodd.OrderedReport.Dataset.queryCount.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → ℕ :=
+fun {n} {F} [Field F] [LinearOrder F] D => (List.map Kodd.OrderedReport.StarSpec.queryCount D.stars).sum
+structure Kodd.OrderedReport.Support.{u_1} (n : ℕ) (ι : Type u_1) : Type u_1
+number of parameters: 2
+fields:
+  Kodd.OrderedReport.Support.arc : ι ↪ Kodd.CompensationArc n
+constructor:
+  Kodd.OrderedReport.Support.mk.{u_1} {n : ℕ} {ι : Type u_1} (arc : ι ↪ Kodd.CompensationArc n) :
+    Kodd.OrderedReport.Support n ι
+def Kodd.OrderedReport.Support.bucket.{u_1, u_2} : {n : ℕ} →
+  {ι : Type u_1} →
+    [Fintype ι] →
+      {F : Type u_2} → [LinearOrder F] → Kodd.OrderedReport.Support n ι → (ι → F) → Fin n → F → Finset (Fin n) :=
+fun {n} {ι} [Fintype ι] {F} [LinearOrder F] S a j b => Finset.image S.source ({e ∈ S.incoming j | a e = b})
+def Kodd.OrderedReport.Support.normalize.{u_1, u_2} : {n : ℕ} →
+  {ι : Type u_1} →
+    [Fintype ι] →
+      {F : Type u_2} →
+        [inst : Field F] →
+          [inst_1 : LinearOrder F] →
+            Kodd.OrderedReport.Support n ι → (a : ι → F) → (∀ (e : ι), 0 < a e) → Kodd.OrderedReport.Dataset n F :=
+fun {n} {ι} [Fintype ι] {F} [Field F] [LinearOrder F] S a ha =>
+  { stars := List.map (S.star a ha) (List.finRange n), targets_nodup := ⋯ }
+def Kodd.compatibleEntry.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → F → Kodd.Ori → Prop :=
+fun {F} [Field F] [LinearOrder F] x x_1 =>
+  match x_1 with
+  | Kodd.Ori.plus => 0 ≤ x
+  | Kodd.Ori.minus => x ≤ 0
+def Kodd.compatibleCompletion.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → List F → List Kodd.Ori → Prop :=
+fun {F} [Field F] [LinearOrder F] d σ => List.Forall₂ Kodd.compatibleEntry d σ
+def Kodd.startsWith : Kodd.Ori → List Kodd.Ori → Prop :=
+fun τ x =>
+  match x with
+  | [] => True
+  | σ :: tail => σ = τ
+def Kodd.switchCount : List Kodd.Ori → ℕ :=
+fun x =>
+  match x with
+  | [] => 0
+  | a :: xs => Kodd.switchCount.go a xs
+def Kodd.reversalAtMost.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → Kodd.Ori → ℕ → List F → Prop :=
+fun {F} [Field F] [LinearOrder F] τ K d =>
+  ∃ σ, Kodd.compatibleCompletion d σ ∧ Kodd.startsWith τ σ ∧ Kodd.switchCount σ ≤ K
+def Kodd.base.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D α =>
+  (∀ (i : Fin n), 0 < α i) ∧ ∀ st ∈ D.stars, Kodd.ties st α ∧ Kodd.increasingFrom 0 (Kodd.gainValues st α)
+def Kodd.fixedAt.{u_1} : {F : Type u_1} →
+  [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → Kodd.Ori → ℕ → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D τ K α =>
+  Kodd.base D α ∧ ∀ st ∈ D.stars, Kodd.reversalAtMost τ K (Kodd.curvature st α)
+def Kodd.commonAt.{u_1} : {F : Type u_1} →
+  [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → ℕ → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D K α => Kodd.fixedAt D Kodd.Ori.plus K α ∨ Kodd.fixedAt D Kodd.Ori.minus K α
+def Kodd.OrderedReport.Dataset.FixedFits.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → Kodd.Ori → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] D τ K => ∃ α, Kodd.fixedAt D.toData τ K α
+def Kodd.OrderedReport.Dataset.CommonFits.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] D K => ∃ α, Kodd.commonAt D.toData K α
+def Kodd.OrderedReport.fixedBudget : ℕ → ℕ :=
+fun K => K + 2 + (K + 3) / 2
+def MSS.ThreeEdges.Certificate.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [Field F] → [LinearOrder F] → Finset (MSS.ThreeEdges.Pair n) → (MSS.ThreeEdges.Pair n → F) → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] E a =>
+  ∃ τ x l,
+    (∀ (i : Fin n), 0 < x i) ∧
+      (∀ (j : Fin n), 0 < l j) ∧ (∀ e ∈ E, x e.1 = a e * l e.2) ∧ ∀ (j : Fin n), Kodd.compatibleEntry (l j - x j) τ
+structure Kodd.OrderedReport.CriticalNormalForm.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {n : ℕ}
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (K : ℕ) : Type u_1
+number of parameters: 7
+fields:
+  Kodd.OrderedReport.CriticalNormalForm.focal : Kodd.OrderedReport.StarSpec n F
+  Kodd.OrderedReport.CriticalNormalForm.first : Kodd.OrderedReport.KnotClass n F
+  Kodd.OrderedReport.CriticalNormalForm.second : Kodd.OrderedReport.KnotClass n F
+  Kodd.OrderedReport.CriticalNormalForm.tail : List (Kodd.OrderedReport.KnotClass n F)
+  Kodd.OrderedReport.CriticalNormalForm.initialGain : Fin n → F
+  Kodd.OrderedReport.CriticalNormalForm.initial_base : Kodd.OrderedReport.BaseFeasible D self.initialGain
+  Kodd.OrderedReport.CriticalNormalForm.initial_shape : ∀ u ∈ D.stars,
+      Kodd.reversalAtMost τ (K + 1) (Kodd.OrderedReport.curvatureDiffs self.initialGain u)
+  Kodd.OrderedReport.CriticalNormalForm.focal_bad : ¬Kodd.reversalAtMost τ K
+        (Kodd.OrderedReport.curvatureDiffs self.initialGain self.focal)
+  Kodd.OrderedReport.CriticalNormalForm.mem_focal : self.focal ∈ D.stars
+  Kodd.OrderedReport.CriticalNormalForm.knots_eq : self.focal.knots = self.first :: self.second :: self.tail
+  Kodd.OrderedReport.CriticalNormalForm.depth_eq : self.focal.knots.length = K + 2
+  Kodd.OrderedReport.CriticalNormalForm.queries_eq : self.focal.queryCount = self.focal.knots.length
+  Kodd.OrderedReport.CriticalNormalForm.outside_count : D.queryCount - self.focal.queryCount = (K + 3) / 2
+  Kodd.OrderedReport.CriticalNormalForm.head : Fin n
+  Kodd.OrderedReport.CriticalNormalForm.head_choice : self.head = self.first.rep ∨ self.head = self.focal.target
+  Kodd.OrderedReport.CriticalNormalForm.sources_eq : Kodd.outsideSources D.toData self.focal.toStar =
+      insert self.head (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther self.tail)).toFinset
+  Kodd.OrderedReport.CriticalNormalForm.source_rows_nodup : (Kodd.outsideSourceRows D.toData self.focal.toStar).Nodup
+  Kodd.OrderedReport.CriticalNormalForm.even_targets : Kodd.OrderedReport.evenSourceSet self.second self.tail ⊆
+      Kodd.OrderedReport.activeTargetSet D self.focal
+  Kodd.OrderedReport.CriticalNormalForm.even_case : K % 2 = 0 →
+      Kodd.OrderedReport.activeTargetSet D self.focal = Kodd.OrderedReport.evenSourceSet self.second self.tail ∧
+        ∀ u ∈ Kodd.OrderedReport.activeOutside D self.focal, u.queryCount = 1
+  Kodd.OrderedReport.CriticalNormalForm.odd_case : K % 2 = 1 →
+      ((∃ e ∉ Kodd.OrderedReport.evenSourceSet self.second self.tail,
+            e ≠ self.focal.target ∧
+              Kodd.OrderedReport.activeTargetSet D self.focal =
+                insert e (Kodd.OrderedReport.evenSourceSet self.second self.tail)) ∧
+          ∀ u ∈ Kodd.OrderedReport.activeOutside D self.focal, u.queryCount = 1) ∨
+        Kodd.OrderedReport.activeTargetSet D self.focal = Kodd.OrderedReport.evenSourceSet self.second self.tail ∧
+          ∃ u ∈ Kodd.OrderedReport.activeOutside D self.focal,
+            u.queryCount = 2 ∧ ∀ v ∈ Kodd.OrderedReport.activeOutside D self.focal, v ≠ u → v.queryCount = 1
+  Kodd.OrderedReport.CriticalNormalForm.outside_depth_two : ∀ u ∈ D.stars, u ≠ self.focal → u.knots.length ≤ 2
+constructor:
+  Kodd.OrderedReport.CriticalNormalForm.mk.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {n : ℕ}
+    {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} {K : ℕ} (focal : Kodd.OrderedReport.StarSpec n F)
+    (first second : Kodd.OrderedReport.KnotClass n F) (tail : List (Kodd.OrderedReport.KnotClass n F))
+    (initialGain : Fin n → F) (initial_base : Kodd.OrderedReport.BaseFeasible D initialGain)
+    (initial_shape : ∀ u ∈ D.stars, Kodd.reversalAtMost τ (K + 1) (Kodd.OrderedReport.curvatureDiffs initialGain u))
+    (focal_bad : ¬Kodd.reversalAtMost τ K (Kodd.OrderedReport.curvatureDiffs initialGain focal))
+    (mem_focal : focal ∈ D.stars) (knots_eq : focal.knots = first :: second :: tail)
+    (depth_eq : focal.knots.length = K + 2) (queries_eq : focal.queryCount = focal.knots.length)
+    (outside_count : D.queryCount - focal.queryCount = (K + 3) / 2) (head : Fin n)
+    (head_choice : head = first.rep ∨ head = focal.target)
+    (sources_eq :
+      Kodd.outsideSources D.toData focal.toStar =
+        insert head (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther tail)).toFinset)
+    (source_rows_nodup : (Kodd.outsideSourceRows D.toData focal.toStar).Nodup)
+    (even_targets : Kodd.OrderedReport.evenSourceSet second tail ⊆ Kodd.OrderedReport.activeTargetSet D focal)
+    (even_case :
+      K % 2 = 0 →
+        Kodd.OrderedReport.activeTargetSet D focal = Kodd.OrderedReport.evenSourceSet second tail ∧
+          ∀ u ∈ Kodd.OrderedReport.activeOutside D focal, u.queryCount = 1)
+    (odd_case :
+      K % 2 = 1 →
+        ((∃ e ∉ Kodd.OrderedReport.evenSourceSet second tail,
+              e ≠ focal.target ∧
+                Kodd.OrderedReport.activeTargetSet D focal = insert e (Kodd.OrderedReport.evenSourceSet second tail)) ∧
+            ∀ u ∈ Kodd.OrderedReport.activeOutside D focal, u.queryCount = 1) ∨
+          Kodd.OrderedReport.activeTargetSet D focal = Kodd.OrderedReport.evenSourceSet second tail ∧
+            ∃ u ∈ Kodd.OrderedReport.activeOutside D focal,
+              u.queryCount = 2 ∧ ∀ v ∈ Kodd.OrderedReport.activeOutside D focal, v ≠ u → v.queryCount = 1)
+    (outside_depth_two : ∀ u ∈ D.stars, u ≠ focal → u.knots.length ≤ 2) : Kodd.OrderedReport.CriticalNormalForm D τ K
+def MSS.Singleton.policy : Bool → Kodd.Ori → Prop :=
+fun b τ => b = true ∨ τ = Kodd.Ori.plus
+def MSS.Singleton.admissible.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Bool → Kodd.OrderedReport.Dataset n F → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] common D k =>
+  if common = true then D.CommonFits k else D.FixedFits Kodd.Ori.plus k
+def MSS.Singleton.price : Bool → ℕ → ℕ :=
+fun common k => k + 2 + (k + 3) / 2 + if common = true then 1 else 0
+def MSS.Singleton.costs.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → Bool → ℕ → Set ℕ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] b K =>
+  {q | ∃ D, D.queryCount = q ∧ MSS.Singleton.separates b D K}
+def MSS.Singleton.leastQuestions : Set ℕ → ℕ∞ :=
+fun s => sInf ((fun q => ↑q) '' s)
+def MSS.Singleton.M.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → ℕ → Kodd.Ori → ℕ∞ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] K τ =>
+  MSS.Singleton.leastQuestions {q | ∃ D, D.queryCount = q ∧ D.FixedFits τ (K + 1) ∧ ¬D.FixedFits τ K}
+def MSS.Singleton.E.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → ℕ → ℕ∞ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] K =>
+  MSS.Singleton.leastQuestions (MSS.Singleton.costs n F true K)
+def MSS.Singleton.BoxOn : {n : ℕ} → Bool → ℕ → Finset (Kodd.CompensationArc n) → Prop :=
+fun {n} b K E =>
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        (∀ (i : Fin n), 0 < α i) ∧
+          ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+            ∃ (ha : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+              Kodd.fixedAt (Kodd.singletonData E (MSS.Singleton.readThreshold E a) ha) Kodd.Ori.plus (K + 1) α ∧
+                IsLeast (MSS.Singleton.localOrders E (MSS.Singleton.readThreshold E a) ha (MSS.Singleton.policy b))
+                    (K + 1) ∧
+                  IsLeast (MSS.Singleton.fullOrders E (MSS.Singleton.readThreshold E a) (MSS.Singleton.policy b)) 1
+def MSS.Singleton.openCosts : ℕ → ℕ → Bool → Set ℕ :=
+fun n K b => {q | ∃ E, E.card = q ∧ MSS.Singleton.BoxOn b K E}
+def MSS.Singleton.bound : ℕ → ℕ → Bool → ℕ :=
+fun n q b => min (n - 3) (if b = true then (2 * q + 1) / 3 - 3 else 2 * q / 3 - 2)

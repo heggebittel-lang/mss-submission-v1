@@ -1,0 +1,4 @@
+MSS.ThreeEdges.atMostThree.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {E : Finset (MSS.ThreeEdges.Pair n)} {a : MSS.ThreeEdges.Pair n → F} (p : ∀ e ∈ E, 0 < a e)
+  (legal : ∀ e ∈ E, e.1 ≠ e.2) (c : E.card ≤ 3) : MSS.ThreeEdges.Certificate E a
+'MSS.ThreeEdges.atMostThree' depends on axioms: [propext, Classical.choice, Quot.sound]

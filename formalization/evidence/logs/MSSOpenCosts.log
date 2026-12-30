@@ -1,0 +1,25 @@
+MSS.OpenCosts.box_open {q : ℕ} (c : Fin q → ℝ) {δ : ℝ} (p : 0 < δ) :
+  IsOpen (MSS.OpenCosts.Box c δ) ∧ (MSS.OpenCosts.Box c δ).Nonempty
+'MSS.OpenCosts.box_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.presented_iff {ι : Type} [DecidableEq ι] [Fintype ι] {q : ℕ} {f : Fin q → ι × Finset ι}
+  (inj : Function.Injective f) (x : Fin q → ℝ) (D : MSS.PL.Report ι) :
+  MSS.OpenCosts.Presented f x D ↔ ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t ↔ ∃ i, f i = (j, S) ∧ x i = t
+'MSS.OpenCosts.presented_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.fixedBox {ι : Type} [DecidableEq ι] [Fintype ι] {γ σ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (hu : γ ≤ 1)
+  (s : σ = 1 ∨ σ = -1) : IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Fixed D γ σ) 3
+'MSS.OpenCosts.fixedBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.fourBox {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (F : MSS.PL.Four ι) (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Implemented D γ True) 4
+'MSS.OpenCosts.fourBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.eightBox {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Implemented D γ True) 8
+'MSS.OpenCosts.eightBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.twoEmpty (γ σ : ℝ) :
+  (MSS.OpenCosts.costs γ fun D => MSS.PL.Fixed D γ σ) = ∅ ∧
+    (MSS.OpenCosts.costs γ fun D => MSS.PL.Implemented D γ True) = ∅
+'MSS.OpenCosts.twoEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.OpenCosts.tableOpen {γ σ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) :
+  (∀ (n : ℕ), 3 ≤ n → IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Fixed D γ σ) 3) ∧
+    IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Implemented D γ True) 8 ∧
+      ∀ (n : ℕ), 4 ≤ n → IsLeast (MSS.OpenCosts.costs γ fun D => MSS.PL.Implemented D γ True) 4
+'MSS.OpenCosts.tableOpen' depends on axioms: [propext, Classical.choice, Quot.sound]

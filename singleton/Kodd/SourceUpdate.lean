@@ -11,6 +11,7 @@ def unusedSourceOutside (D : Data n F) (focal : Star n F) (i : Fin n) : Prop :=
   ∀ st ∈ D.stars, st ≠ focal → ∀ k ∈ st.knots, k.rep i = 0 ∧
     ∀ c ∈ k.sources, c i = 0
 
+omit [IsStrictOrderedRing F] in
 theorem star_base_same_gains (st : Star n F) (α β : Row n F)
     (hb : ties st α ∧ increasingFrom 0 (gainValues st α))
     (hrep : ∀ k ∈ st.knots, rowEval k.rep β = rowEval k.rep α)
@@ -27,6 +28,7 @@ theorem star_base_same_gains (st : Star n F) (α β : Row n F)
     rw [heq]
     exact hb.2
 
+omit [IsStrictOrderedRing F] in
 theorem base_update_outside (D : Data n F) (focal : Star n F) (α : Row n F)
     (i : Fin n) (v : F) (hbase : base D α) (hv : 0 < v)
     (hunused : unusedSourceOutside D focal i)
@@ -85,6 +87,7 @@ theorem unused_source_smoothing_escape (D : Data n F) (focal : Star n F)
   · apply outside_reversal_update D focal st α i v τ K hst heq hunused hmove
     exact tighten_of_length_le τ K _ (hhigh.2 st hst) (by simpa using hdepth st hst heq)
 
+omit [IsStrictOrderedRing F] in
 /-- Source-role protection, as opposed to mere source-or-target incidence.
     Recorded representatives guarantee the resulting role is a physical query. -/
 theorem external_source_forcing (D : Data n F) (focal : Star n F) (i : Fin n)

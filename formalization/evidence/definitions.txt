@@ -1,0 +1,306 @@
+structure MSS.PL.Report (ι : Type) : Type
+number of parameters: 1
+fields:
+  MSS.PL.Report.asks : ι → Finset ι → ℝ → Prop
+  MSS.PL.Report.legal : ∀ (j : ι) (S : Finset ι) (t : ℝ), self.asks j S t → S.Nonempty ∧ j ∉ S ∧ 0 < t
+  MSS.PL.Report.unique : ∀ (j : ι) (S : Finset ι) (t u : ℝ), self.asks j S t → self.asks j S u → t = u
+  MSS.PL.Report.nodes : ι → List ℝ
+  MSS.PL.Report.cover : ∀ (j : ι) (t : ℝ), t ∈ self.nodes j ↔ ∃ S, self.asks j S t
+  MSS.PL.Report.sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (self.nodes j))
+constructor:
+  MSS.PL.Report.mk {ι : Type} (asks : ι → Finset ι → ℝ → Prop)
+    (legal : ∀ (j : ι) (S : Finset ι) (t : ℝ), asks j S t → S.Nonempty ∧ j ∉ S ∧ 0 < t)
+    (unique : ∀ (j : ι) (S : Finset ι) (t u : ℝ), asks j S t → asks j S u → t = u) (nodes : ι → List ℝ)
+    (cover : ∀ (j : ι) (t : ℝ), t ∈ nodes j ↔ ∃ S, asks j S t)
+    (sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (nodes j))) : MSS.PL.Report ι
+def MSS.PL.Report.support : {ι : Type} → [Fintype ι] → MSS.PL.Report ι → Finset (ι × Finset ι) :=
+fun {ι} [Fintype ι] D => {u | ∃ t, D.asks u.1 u.2 t}
+structure MSS.Gain {ι : Type} [DecidableEq ι] (γ : ℝ) (W : Finset ι → ℝ) : Prop
+number of parameters: 4
+fields:
+  MSS.Gain.zero : W ∅ = 0
+  MSS.Gain.pos : ∀ (i : ι) (S : Finset ι), i ∉ S → 0 < MSS.Marg W i S
+  MSS.Gain.sub : ∀ (i : ι) (S T : Finset ι), S ⊆ T → i ∉ T → MSS.Marg W i T ≤ MSS.Marg W i S
+  MSS.Gain.floor : ∀ (i : ι) (T : Finset ι), i ∉ T → γ * W {i} ≤ MSS.Marg W i T
+constructor:
+  MSS.Gain.mk {ι : Type} [DecidableEq ι] {γ : ℝ} {W : Finset ι → ℝ} (zero : W ∅ = 0)
+    (pos : ∀ (i : ι) (S : Finset ι), i ∉ S → 0 < MSS.Marg W i S)
+    (sub : ∀ (i : ι) (S T : Finset ι), S ⊆ T → i ∉ T → MSS.Marg W i T ≤ MSS.Marg W i S)
+    (floor : ∀ (i : ι) (T : Finset ι), i ∉ T → γ * W {i} ≤ MSS.Marg W i T) : MSS.Gain γ W
+def MSS.PL.Loss : (ℝ → ℝ) → Prop :=
+fun L => ContinuousOn L (Set.Ici 0) ∧ StrictMonoOn L (Set.Ici 0) ∧ L 0 = 0 ∧ ∀ (M : ℝ), ∃ t > 0, M < L t
+def MSS.PL.Test : ℝ → List (ℝ × ℝ) → Prop :=
+fun σ ps => MSS.PL.strictPoints 0 0 ps ∧ MSS.PL.Run σ 0 0 (MSS.PL.start 0 0 ps) ps
+def MSS.PL.FiniteFit : {ι : Type} → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} D W σ =>
+  ∃ Y,
+    (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+      ∀ (j : ι), MSS.PL.Test (σ j) (List.map (fun t => (t, Y j t)) (D.nodes j))
+def MSS.PL.CurveFit : {ι : Type} → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → (ι → ℝ → ℝ) → Prop :=
+fun {ι} D W σ L =>
+  (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+    ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+def MSS.PL.Realized : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → (Finset ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] D W σ =>
+  ∃ L u,
+    (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+      Continuous u ∧
+        StrictMono u ∧
+          u 0 = 0 ∧
+            (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+              ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → u (MSS.Utility.trade S j t) = 0
+def MSS.PL.Implemented : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → Prop → Prop :=
+fun {ι} [DecidableEq ι] D γ P =>
+  ∃ W L u,
+    MSS.Gain γ W ∧
+      (∀ (i : ι), MSS.Three.Good P (L i)) ∧
+        Continuous u ∧
+          StrictMono u ∧
+            u 0 = 0 ∧
+              (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+                ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → u (MSS.Utility.trade S j t) = 0
+def MSS.PL.Fixed : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] D γ σ => ∃ W, MSS.Gain γ W ∧ MSS.PL.Realized D W fun x => σ
+def MSS.PL.AdditiveFit : {ι : Type} → [DecidableEq ι] → [Fintype ι] → MSS.PL.Report ι → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] D x σ =>
+  ∃ u L,
+    (∀ (j : ι),
+        Continuous (u j) ∧
+          StrictMono (u j) ∧
+            u j 0 = 0 ∧
+              u j 1 = x j ∧
+                (∀ (t : ℝ), 0 ≤ t → u j (-t) = -L j t) ∧
+                  MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+      ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → ∑ i, u i (MSS.Utility.trade S j t i) = 0
+def MSS.Unit.Occurs : {ι : Type} → MSS.PL.Report ι → ι → ι → ℝ → Option ι → Prop :=
+fun {ι} D j p t a => (∃ i, a = some i ∧ D.asks p {i} t) ∨ a = none ∧ p = j ∧ t = 1
+def MSS.Unit.reportGraph : {ι : Type} → MSS.PL.Report ι → ι → MSS.Unit.Graph (Option ι) :=
+fun {ι} D j =>
+  { weak := fun a b => ∃ p s t, MSS.Unit.Occurs D j p s a ∧ MSS.Unit.Occurs D j p t b ∧ s ≤ t,
+    strict := fun a b => ∃ p s t, MSS.Unit.Occurs D j p s a ∧ MSS.Unit.Occurs D j p t b ∧ s < t, strict_weak := ⋯ }
+def MSS.Unit.ComponentValues : {ι : Type} →
+  [DecidableEq ι] → [Fintype ι] → MSS.PL.Report ι → ι → (Option ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] D j v =>
+  ∃ u L,
+    (∀ (i : ι),
+        Continuous (u i) ∧
+          StrictMono (u i) ∧
+            u i 0 = 0 ∧ u i 1 = v (some i) ∧ MSS.PL.Loss (L i) ∧ ∀ (t : ℝ), 0 ≤ t → u i (-t) = -L i t) ∧
+      -u j (-1) = v none ∧ ∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → ∑ i, u i (MSS.Utility.trade S p t i) = 0
+def MSS.Variation.Grid : ℝ → List ℝ → Prop :=
+fun a x => List.brecOn (motive := fun x => ℝ → Prop) x MSS.Variation.Grid._f a
+def MSS.Variation.slopes : (ℝ → ℝ) → ℝ → List ℝ → List ℝ :=
+fun L a x => List.brecOn (motive := fun x => ℝ → List ℝ) x (MSS.Variation.slopes._f L) a
+def MSS.Variation.ν : List ℝ → ℕ :=
+fun l => MSS.Variation.count none (MSS.Variation.signs l)
+def MSS.Variation.V : (ℝ → ℝ) → ℕ∞ :=
+fun L => ⨆ s, ↑(MSS.Variation.ν (MSS.Variation.slopes L 0 ↑s))
+def MSS.Variation.observationValues : {ι : Type} → [Fintype ι] → MSS.PL.Report ι → Set ℕ :=
+fun {ι} [Fintype ι] D =>
+  {d |
+    ∃ α Y,
+      (∀ (i : ι), 0 < α i) ∧
+        (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = ∑ i ∈ S, α i) ∧
+          (∀ (j : ι), Y j 0 = 0) ∧
+            (∀ (j : ι), MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j))) ∧
+              (Finset.univ.sup fun j => MSS.Variation.ν (MSS.Variation.slopes (Y j) 0 (D.nodes j))) = d}
+def MSS.Variation.utilityValues : {ι : Type} → [Fintype ι] → [DecidableEq ι] → MSS.PL.Report ι → Set ℕ∞ :=
+fun {ι} [Fintype ι] [DecidableEq ι] D =>
+  {d |
+    ∃ u L,
+      (∀ (i : ι),
+          Continuous (u i) ∧ StrictMono (u i) ∧ u i 0 = 0 ∧ MSS.PL.Loss (L i) ∧ ∀ (t : ℝ), 0 ≤ t → u i (-t) = -L i t) ∧
+        (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → ∑ i, u i (MSS.Utility.trade S j t i) = 0) ∧
+          ⨆ i, MSS.Variation.V (L i) = d}
+def MSS.Variation.axisValues : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ι → Set ℕ∞ :=
+fun {ι} [DecidableEq ι] D j =>
+  {d |
+    ∃ W L,
+      MSS.Gain 1 W ∧
+        (∀ (i : ι), MSS.PL.Loss (L i)) ∧
+          (∀ (p : ι) (S : Finset ι) (t : ℝ), D.asks p S t → L p t = W S) ∧ MSS.Variation.V (L j) = d}
+def MSS.Variation.CurveCap : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℕ → Prop :=
+fun {ι} [DecidableEq ι] D γ k =>
+  ∃ W L,
+    MSS.Gain γ W ∧
+      (∀ (j : ι),
+          MSS.PL.Loss (L j) ∧
+            ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes (L j) 0 s) ≤ k) ∧
+        ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S
+def MSS.Variation.FiniteCap : {ι : Type} → [DecidableEq ι] → MSS.PL.Report ι → ℝ → ℕ → Prop :=
+fun {ι} [DecidableEq ι] D γ k =>
+  ∃ W Y,
+    MSS.Gain γ W ∧
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        (∀ (j : ι), Y j 0 = 0) ∧
+          ∀ (j : ι),
+            MSS.PL.strictPoints 0 0 (List.map (fun t => (t, Y j t)) (D.nodes j)) ∧
+              MSS.Variation.ν (MSS.Variation.slopes (Y j) 0 (D.nodes j)) ≤ k
+def MSS.Variation.compatible : Bool → ℝ → ℝ → Prop :=
+fun b x y => if b = true then x ≤ y else y ≤ x
+def MSS.Variation.assigned : ℝ → List ℝ → List Bool → Prop :=
+fun x x_1 x_2 => List.brecOn (motive := fun x => ℝ → List Bool → Prop) x_1 MSS.Variation.assigned._f x x_2
+def MSS.Variation.starts : Bool → List Bool → Prop :=
+fun b x =>
+  match x with
+  | [] => True
+  | a :: tail => b = a
+def MSS.Variation.FixedSigns : Bool → ℝ → ℕ → List ℝ → Prop :=
+fun b A K s => ∃ l, MSS.Variation.assigned A s l ∧ MSS.Variation.starts b l ∧ MSS.Variation.count none l ≤ K
+def MSS.Variation.FreeSigns : ℝ → ℕ → List ℝ → Prop :=
+fun A K s => ∃ l, MSS.Variation.assigned A s l ∧ MSS.Variation.count none l ≤ K
+def MSS.Variation.FiniteAssigned : Bool → ℝ → ℕ → List (ℝ × ℝ) → Prop :=
+fun b A K l =>
+  MSS.PL.strictPoints 0 0 l ∧
+    (∀ z ∈ l, 0 ≤ MSS.Variation.orientation b * (z.2 - A * z.1)) ∧
+      (l = [] ∨
+        ∃ p d,
+          0 < d ∧
+            MSS.Variation.differences 0 0 l = p ++ [d] ∧
+              MSS.Variation.FixedSigns b A K (p ++ [d, MSS.Variation.terminal (MSS.Variation.orientation b) A d]))
+def MSS.BundleCone.Attainable : {ι : Type} → (ℕ → Finset ι) → ℕ → Prop :=
+fun {ι} S m => ∃ a, (∀ (i : ι), 0 < a i) ∧ ∀ i < m, 0 < MSS.BundleCone.delta S a i
+def MSS.BundleCone.Fresh : {ι : Type} → (ℕ → Finset ι) → ℕ → Prop :=
+fun {ι} S m => ∀ k < m, ∃ x ∈ S (k + 1), ∀ i ≤ k, x ∉ S i
+def MSS.BundleCone.Rays : {m : ℕ} → ((Fin m → ℝ) → Prop) → Prop :=
+fun {m} C => ∀ (i : Fin m), ∃ g, C g ∧ (∀ (j : Fin m), 0 ≤ g j) ∧ 0 < g i ∧ ∀ (j : Fin m), i < j → g j = 0
+def MSS.BundleCone.AlwaysFits : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ι → (ℕ → Finset ι) → ℕ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] J S m σ =>
+  ∀ (t : Fin m → ℝ),
+    (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) →
+      ∃ R, MSS.BundleCone.OrderData J S t R ∧ R.support.card = m ∧ MSS.PL.Fixed R 1 σ
+def MSS.BundleCone.Excludes : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ι → (ℕ → Finset ι) → ℕ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] J S m σ =>
+  ∃ U,
+    IsOpen U ∧
+      U.Nonempty ∧
+        ∀ t ∈ U,
+          (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) ∧
+            ∃ R,
+              MSS.BundleCone.OrderData J S t R ∧ R.support.card = m ∧ MSS.PL.Implemented R 1 False ∧ ¬MSS.PL.Fixed R 1 σ
+def MSS.OpenCosts.Presented : {ι : Type} →
+  [Fintype ι] → {q : ℕ} → (Fin q → ι × Finset ι) → (Fin q → ℝ) → MSS.PL.Report ι → Prop :=
+fun {ι} [Fintype ι] {q} f x D => D.support.card = q ∧ ∀ (i : Fin q), D.asks (f i).1 (f i).2 (x i)
+def MSS.OpenCosts.costs : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N =>
+  {m |
+    ∃ f c δ,
+      Function.Injective f ∧
+        0 < δ ∧ ∀ x ∈ MSS.OpenCosts.Box c δ, ∃ D, MSS.OpenCosts.Presented f x D ∧ MSS.Variation.CurveCap D γ 1 ∧ ¬N D}
+def MSS.Design.exactCosts : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N => {q | ∃ D, D.support.card = q ∧ MSS.PL.Implemented D γ False ∧ ¬N D}
+def MSS.Design.Optimal : {ι : Type} → [DecidableEq ι] → [Fintype ι] → ℝ → (MSS.PL.Report ι → Prop) → ℕ → Prop :=
+fun {ι} [DecidableEq ι] [Fintype ι] γ N q => IsLeast (MSS.Design.exactCosts γ N) q ∧ IsLeast (MSS.OpenCosts.costs γ N) q
+def MSS.Design.openQuestions : {ι : Type} → [Fintype ι] → [DecidableEq ι] → ℝ → (MSS.PL.Report ι → Prop) → Set ℕ :=
+fun {ι} [Fintype ι] [DecidableEq ι] γ N =>
+  {m |
+    ∃ f U,
+      Function.Injective f ∧
+        IsOpen U ∧
+          U.Nonempty ∧
+            ∀ x ∈ U,
+              (∀ (i : Fin m), 0 < x i) ∧
+                (∃! D, MSS.OpenCosts.Presented f x D) ∧
+                  ∀ (D : MSS.PL.Report ι), MSS.OpenCosts.Presented f x D → MSS.PL.Implemented D γ False ∧ ¬N D}
+def MSS.PL.Four.RatioSet : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] F r γ =>
+  {ρ | ∃ W, MSS.Gain γ W ∧ (MSS.PL.Realized (F.data r) W fun x => -1) ∧ MSS.Marg W F.A {F.B, F.C} = ρ * W {F.A}}
+def MSS.PL.Four.PairRatios : {ι : Type} → [DecidableEq ι] → [Fintype ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] [Fintype ι] F t γ =>
+  {ρ |
+    ∃ W,
+      MSS.Gain γ W ∧
+        W Finset.univ = 1 ∧
+          F.OnePair W ∧ (MSS.PL.Realized (F.data t) W fun x => -1) ∧ MSS.Marg W F.A {F.B, F.C} = ρ * W {F.A}}
+def MSS.PL.Four.Peak : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → (Finset ι → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] F r W => F.Secants r W fun x y x_1 z => x < y ∧ z < y
+structure MSS.Interval.Survey (ι E : Type) : Type
+number of parameters: 2
+fields:
+  MSS.Interval.Survey.pay : E → ι
+  MSS.Interval.Survey.gift : E → Finset ι
+  MSS.Interval.Survey.lo : E → ℝ
+  MSS.Interval.Survey.hi : E → ℝ
+  MSS.Interval.Survey.legal : ∀ (e : E),
+      (self.gift e).Nonempty ∧ self.pay e ∉ self.gift e ∧ 0 < self.lo e ∧ self.lo e ≤ self.hi e
+  MSS.Interval.Survey.grid : ι → List ℝ
+  MSS.Interval.Survey.nodes : ∀ (j : ι) (t : ℝ), t ∈ self.grid j ↔ ∃ e, self.pay e = j ∧ (t = self.lo e ∨ t = self.hi e)
+  MSS.Interval.Survey.sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (self.grid j))
+constructor:
+  MSS.Interval.Survey.mk {ι E : Type} (pay : E → ι) (gift : E → Finset ι) (lo hi : E → ℝ)
+    (legal : ∀ (e : E), (gift e).Nonempty ∧ pay e ∉ gift e ∧ 0 < lo e ∧ lo e ≤ hi e) (grid : ι → List ℝ)
+    (nodes : ∀ (j : ι) (t : ℝ), t ∈ grid j ↔ ∃ e, pay e = j ∧ (t = lo e ∨ t = hi e))
+    (sorted : ∀ (j : ι) (y : ℝ → ℝ), MSS.PL.Times 0 (List.map (fun t => (t, y t)) (grid j))) : MSS.Interval.Survey ι E
+def MSS.Interval.Feasible : {ι E : Type} → [DecidableEq ι] → MSS.Interval.Survey ι E → ℝ → (ι → ℝ) → Prop :=
+fun {ι E} [DecidableEq ι] D γ σ =>
+  ∃ W L u a,
+    MSS.Gain γ W ∧
+      (∀ (j : ι), MSS.PL.Loss (L j) ∧ ConvexOn ℝ (Set.Ici 0) fun t => σ j * L j t) ∧
+        Continuous u ∧
+          StrictMono u ∧
+            u 0 = 0 ∧
+              (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → u (MSS.Utility.trade S j t) = W S - L j t) ∧
+                (∀ (e : E), a e ∈ Set.Icc (D.lo e) (D.hi e) ∧ u (MSS.Utility.trade (D.gift e) (D.pay e) (a e)) = 0) ∧
+                  ∀ (e f : E), D.pay e = D.pay f → D.gift e = D.gift f → a e = a f
+def MSS.Interval.Program : {ι E : Type} →
+  [DecidableEq ι] → [Fintype ι] → MSS.Interval.Survey ι E → ℝ → (ι → ℝ) → Set ℝ :=
+fun {ι E} [DecidableEq ι] [Fintype ι] D γ σ => Set.Icc 0 1 ∩ {δ | ∃ W Y, MSS.Interval.Constraints D γ σ δ W Y}
+def MSS.Interval.Compatible : {ι E : Type} → [DecidableEq ι] → MSS.Interval.Survey ι E → ((ι → ℝ) → Prop) → ℝ → Prop :=
+fun {ι E} [DecidableEq ι] D P γ => ∃ σ, P σ ∧ MSS.Interval.Feasible D γ σ
+def MSS.Binary.vote : Bool → Bool → ℝ → ℝ → Prop :=
+fun s yes v c => if yes = true then if s = true then c < v else c ≤ v else if s = true then v < c else v ≤ c
+def MSS.Binary.Direct : {ι : Type} → [DecidableEq ι] → MSS.Binary.Menu ι → ℝ → Bool → MSS.Binary.Shape → Prop :=
+fun {ι} [DecidableEq ι] m γ s H =>
+  ∃ W L, MSS.Gain γ W ∧ (∀ (j : ι), MSS.PL.Loss (L j) ∧ H (L j)) ∧ MSS.Binary.Quoted m s W L
+def MSS.Binary.either : MSS.Binary.Shape :=
+fun L => ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+def MSS.Binary.signed : ℝ → MSS.Binary.Shape :=
+fun σ L => ConvexOn ℝ (Set.Ici 0) fun t => σ * L t
+def MSS.Binary.directCosts : (ι : Type) → [DecidableEq ι] → ℝ → Bool → MSS.Binary.Shape → Set ℕ :=
+fun ι [DecidableEq ι] γ s H =>
+  {n | ∃ m, List.length m = n ∧ MSS.Binary.Direct m γ s MSS.Binary.anyLoss ∧ ¬MSS.Binary.Direct m γ false H}
+def MSS.Binary.Reference : {ι : Type} → [DecidableEq ι] → (Finset ι → ℝ) → (ι → ℝ → ℝ) → ((ι → ℝ) → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] W L U =>
+  Continuous U ∧
+    StrictMono U ∧
+      U 0 = 0 ∧
+        ∀ (S : Finset ι),
+          S.Nonempty → ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → MSS.Binary.SameSign (U (MSS.Utility.trade S j t)) (W S - L j t)
+def MSS.Volume.closedBox : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] F γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ =>
+  ∀ a ∈ Set.Icc a₀ a₁, ∀ b ∈ Set.Icc b₀ b₁, ∀ c ∈ Set.Icc c₀ c₁, ∀ d ∈ Set.Icc d₀ d₁, MSS.Volume.Rejects F γ a b c d
+def MSS.Volume.centersRaw : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → Set MSS.Volume.Quad :=
+fun {ι} [DecidableEq ι] F γ e T =>
+  {p |
+    ∀ (a b c d : ℝ),
+      a ∈ Set.Icc (p.1 - e) (p.1 + e) →
+        b ∈ Set.Icc (p.2.1 - e) (p.2.1 + e) →
+          c ∈ Set.Icc (p.2.2.1 - e) (p.2.2.1 + e) →
+            d ∈ Set.Icc (p.2.2.2 - e) (p.2.2.2 + e) → d < T ∧ MSS.Volume.Rejects F γ a b c d}
+def MSS.Volume.revealed : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Set MSS.Volume.Quad :=
+fun {ι} [DecidableEq ι] F γ T u w h k =>
+  {p |
+    ∃ r,
+      (r.a, r.b, r.c, r.d) = p ∧
+        r.d < T ∧
+          MSS.PL.Implemented (F.data r) γ False ∧
+            ∃ i j l m,
+              (∀ q ∈ MSS.Binary.posted F u w h k i j l m, MSS.Binary.records (F.data r) false q) ∧
+                ¬MSS.Binary.Direct (MSS.Binary.posted F u w h k i j l m) γ false MSS.Binary.either}
+def MSS.Volume.rawShares : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → ℝ → ℝ → Set ℝ :=
+fun {ι} [DecidableEq ι] F γ T =>
+  {v |
+    ∃ u w h k,
+      0 < u ∧
+        u < w ∧
+          w < h ∧
+            h < k ∧
+              k < T ∧
+                (MeasureTheory.volume (MSS.Volume.revealed F γ T u w h k)).toReal /
+                    (MeasureTheory.volume (MSS.Volume.omegaSet T)).toReal =
+                  v}
+def MSS.Incidence.Critical : ℕ → ℕ → ℕ → MSS.Incidence.Trades → Prop :=
+fun t r n E =>
+  (∃ h, ∀ (x : ℕ), (∃ y, (x, y) ∈ E) ↔ MSS.Incidence.SourceLabel t h x) ∧
+    (∀ (x y z : ℕ), (x, y) ∈ E → (x, z) ∈ E → y = z) ∧
+      (∀ (x y : ℕ), (x, y) ∈ E → 0 < y ∧ y ≤ n ∧ y ≠ x) ∧ ∀ (y : ℕ), 0 < y → y ≤ r → ∃ x, (x, 2 * y) ∈ E

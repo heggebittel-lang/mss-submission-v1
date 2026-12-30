@@ -16,7 +16,7 @@ theorem rowEval_gainBundle {F : Type*} [Field F] [LinearOrder F] [IsStrictOrdere
     (S : Finset (Fin n)) (α : Row n F) :
     rowEval (gainBundleRow S) α = ∑ i ∈ S, α i := by
   classical
-  simp [rowEval, gainBundleRow, Finset.sum_ite]
+  simp [rowEval, gainBundleRow]
 
 structure BundleQuery (n : Nat) where
   sources : Finset (Fin n)
@@ -52,7 +52,7 @@ theorem additiveUtility_query (u : Fin n → ℝ → ℝ) (α : Row n ℝ)
   unfold additiveUtility
   simp_rw [hi]
   rw [Finset.sum_add_distrib, rowEval_gainBundle]
-  simp [Finset.sum_ite]
+  simp
 
 theorem exact_bundle_indifference (u : Fin n → ℝ → ℝ) (α : Row n ℝ)
     (hu : normalizedUtilities u α) (q : BundleQuery n)
@@ -82,8 +82,7 @@ structure BundleNormalization (queries : List (BundleQuery n)) (D : Data n ℝ) 
 
 theorem observations_length {F : Type*} (D : Data n F) :
     (observations D).length = D.queryCount := by
-  simp [observations, Data.queryCount, Star.queryCount, List.length_flatMap, List.map_map,
-    Function.comp_def]
+  simp [observations, Data.queryCount, List.length_flatMap]
   rfl
 
 theorem normalization_query_count (queries : List (BundleQuery n)) (D : Data n ℝ)

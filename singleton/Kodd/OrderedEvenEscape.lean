@@ -120,6 +120,7 @@ theorem source_mem_of_occurrence (N : CriticalNormalForm D τ K)
   (actualSourceUsedOutside_iff _ _ _ (ordered_outside_singleton_rows D N.focal)).mp
     ((ordered_source_used_outside_iff D N.focal N.mem_focal i).mpr ⟨u, hu, hne, k, hk, hi⟩)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_outside_queries_le_two (N : CriticalNormalForm D τ K)
     (u : StarSpec n F) (hu : u ∈ D.stars) (hne : u ≠ N.focal) : u.queryCount ≤ 2 := by
   by_cases hnil : u.knots = []
@@ -148,6 +149,7 @@ noncomputable def canonicalLift (N : CriticalNormalForm D τ K) (ν : SourceNode
   headLift (outsideSources (Dataset.toData D) (StarSpec.toStar N.focal)) N.first.rep N.focal.target
     N.head N.first.threshold N.initialGain ν (normal_head_mem_sources N)
 
+omit [IsStrictOrderedRing F] in
 theorem canonicalLift_source (N : CriticalNormalForm D τ K) (ν : SourceNode N → F) (i : SourceNode N) :
     canonicalLift N ν i = ν i := headLift_source _ _ _ _ _ _ _ _ N.first.threshold_pos
       (normal_first_ne_target N) (normal_first_source_iff_head N) (normal_J_source_iff_head N) i
@@ -163,10 +165,11 @@ theorem normal_head_proxy (N : CriticalNormalForm D τ K) :
     N.knots_eq N.first.rep N.first.rep_mem
   rcases N.head_choice with hfirst | hJ
   · rw [hfirst]
-    simp only [headFactor, if_pos rfl, one_mul, sub_self]
+    simp only [headFactor]
     cases τ <;> simp [directionNonnegative]
   · simpa only [headFactor, hJ, if_neg (Ne.symm (normal_first_ne_target N))] using hc
 
+omit [IsStrictOrderedRing F] in
 theorem canonicalLift_even (N : CriticalNormalForm D τ K) (ν : SourceNode N → F)
     (i : Fin n) (hi : i ∈ evenSourceSet N.second N.tail) : canonicalLift N ν i = N.initialGain i := by
   have hnfirst : i ≠ N.first.rep := by intro heq; exact normal_first_not_even N (heq ▸ hi)
@@ -221,6 +224,7 @@ section
 
 variable {n K : Nat} {τ : Ori} {D : Dataset n F}
 
+omit [IsStrictOrderedRing F] in
 theorem first_knot_assigned (N : CriticalNormalForm D τ K) (β : Row n F)
     (u : StarSpec n F) (f : KnotClass n F)
     (ks : List (KnotClass n F)) (hk : u.knots = f::ks)
@@ -228,6 +232,7 @@ theorem first_knot_assigned (N : CriticalNormalForm D τ K) (β : Row n F)
     (i : Fin n) (hi : i ∈ f.sources) : β i = f.threshold*N.initialGain u.target := by
   simpa [physicalSourceValue, hk] using hval f (by simp [hk]) i hi
 
+omit [IsStrictOrderedRing F] in
 theorem assigned_single_knot (N : CriticalNormalForm D τ K) (β : Row n F)
     (u : StarSpec n F) (f : KnotClass n F)
     (hk : u.knots = [f]) (hp : ∀ i, 0 < β i) (htarget : β u.target = N.initialGain u.target)

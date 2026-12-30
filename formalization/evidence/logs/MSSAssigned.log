@@ -1,0 +1,14 @@
+MSS.Variation.freeSigns_iff (A : ℝ) (K : ℕ) (s : List ℝ) : MSS.Variation.FreeSigns A K s ↔ MSS.Variation.ν (A :: s) ≤ K
+'MSS.Variation.freeSigns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.fixedSigns_iff (b : Bool) (A : ℝ) (K : ℕ) (s : List ℝ) :
+  MSS.Variation.FixedSigns b A K s ↔
+    MSS.Variation.firstOK b A s ∧ MSS.Variation.anchored (MSS.Variation.orientation b) A s ≤ K
+'MSS.Variation.fixedSigns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.assignedAll (b : Bool) (A : ℝ) (K : ℕ) (L : ℝ → ℝ) :
+  MSS.Variation.onAll (MSS.Variation.orientation b) A K L ↔
+    MSS.PL.Loss L ∧ ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b A K (MSS.Variation.slopes L 0 s)
+'MSS.Variation.assignedAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.terminal_eq (A d : ℝ) :
+  MSS.Variation.terminal (MSS.Variation.orientation true) A d = max d A ∧
+    MSS.Variation.terminal (MSS.Variation.orientation false) A d = min d A
+'MSS.Variation.terminal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

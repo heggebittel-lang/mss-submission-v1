@@ -51,24 +51,29 @@ def Dataset.FixedFits (D : Dataset n F) (τ : Ori) (K : ℕ) : Prop :=
 def Dataset.CommonFits (D : Dataset n F) (K : ℕ) : Prop :=
   ∃ α : Row n F, commonAt D.toData K α
 
+omit [IsStrictOrderedRing F] in
 theorem commonFits_iff (D : Dataset n F) (K : ℕ) :
     D.CommonFits K ↔ D.FixedFits .plus K ∨ D.FixedFits .minus K := by
   simp only [Dataset.CommonFits,Dataset.FixedFits,commonAt,exists_or]
 
+omit [IsStrictOrderedRing F] in
 @[simp] theorem data_queryCount (D : Dataset n F) :
     D.toData.queryCount = D.queryCount := by
   simp [Dataset.toData,Dataset.queryCount,StarSpec.toStar,
     KnotClass.toKnot,Data.queryCount,Star.queryCount,List.map_map,Function.comp_def]
   rfl
 
+omit [IsStrictOrderedRing F] in
 @[simp] theorem ordered_gains (st : StarSpec n F) (α : Row n F) :
     gainValues st.toStar α = st.knots.map (fun k => α k.rep) := by
   simp [gainValues,StarSpec.toStar,KnotClass.toKnot,List.map_map,Function.comp_def]
 
+omit [IsStrictOrderedRing F] in
 theorem exact_ties (st : StarSpec n F) (α : Row n F) :
     ties st.toStar α ↔ ∀ k ∈ st.knots, ∀ i ∈ k.sources, α i = α k.rep := by
   simp only [ties,StarSpec.toStar,List.forall_mem_map,KnotClass.toKnot,rowEval_basis,Finset.mem_toList]
 
+omit [IsStrictOrderedRing F] in
 theorem singleton_dictionary (D : Dataset n F) :
     ∀ st ∈ D.toData.stars, ∀ k ∈ st.knots, k.rep ∈ singletonDictionary st.target := by
   classical

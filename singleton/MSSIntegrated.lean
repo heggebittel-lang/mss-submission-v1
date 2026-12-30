@@ -1,4 +1,5 @@
 import MSSStopped
+import MSSUnconditional
 
 set_option autoImplicit false
 
@@ -427,7 +428,7 @@ theorem path_common_lower (D : Dataset n F) (K : ℕ)
     D.CommonFits K := by
   by_cases hK : K = 0
   · subst K
-    exact common_zero_lower D hQ hh
+    exact MSS.ThreeEdges.unconditional D hQ
   rcases (commonFits_iff D (K+1)).mp hh with hp | hm
   · exact path_critical_common_escape D .plus K (by omega) hQ hp
   · exact path_critical_common_escape D .minus K (by omega) hQ hm

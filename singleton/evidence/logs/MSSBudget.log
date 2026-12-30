@@ -1,0 +1,41 @@
+Kodd.OrderedReport.fixed_lower.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (K : ℕ) (hh : D.FixedFits τ (K + 1)) (hl : ¬D.FixedFits τ K) :
+  Kodd.OrderedReport.fixedBudget K ≤ D.queryCount
+'Kodd.OrderedReport.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OrderedReport.common_lower.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (K : ℕ) (hQ : D.queryCount ≤ Kodd.OrderedReport.fixedBudget K)
+  (hh : D.CommonFits (K + 1)) : D.CommonFits K
+'Kodd.OrderedReport.common_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OpenDesign.fixed_open_attainment {n K : ℕ} (hn : K + 3 ≤ n) :
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        Kodd.OpenDesign.UniformFixed (Kodd.OpenDesign.optSupport hn ⋯) K (Kodd.OpenDesign.thresholdBox l u) α
+'Kodd.OpenDesign.fixed_open_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OpenDesign.common_open_attainment {n K : ℕ} (hn : K + 3 ≤ n) :
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        Kodd.OpenDesign.UniformCommon (Kodd.OpenDesign.optSupport hn ⋯) K (Kodd.OpenDesign.thresholdBox l u) α
+'Kodd.OpenDesign.common_open_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.lower.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (b : Bool)
+  (D : Kodd.OrderedReport.Dataset n F) (h : MSS.Singleton.separates b D K) :
+  K + 3 ≤ n ∧ MSS.Singleton.price b K ≤ D.queryCount
+'MSS.Singleton.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.openReports {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ ι x S U,
+    IsOpen U ∧
+      U.Nonempty ∧
+        ∀ a ∈ U,
+          ∃ (ha : ∀ (i : ι), 0 < a i),
+            (S.normalize a ha).queryCount = MSS.Singleton.price b K ∧ MSS.Singleton.separates b (S.normalize a ha) K
+'MSS.Singleton.openReports' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.realMinimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n ℝ b K) (MSS.Singleton.price b K)
+'MSS.Singleton.realMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.subfieldMinimum {n K : ℕ} (B : Subfield ℝ) (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n (↥B) b K) (MSS.Singleton.price b K)
+'MSS.Singleton.subfieldMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.emptyCosts.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (b : Bool)
+  (hn : n ≤ K + 2) : MSS.Singleton.costs n F b K = ∅
+'MSS.Singleton.emptyCosts' depends on axioms: [propext, Classical.choice, Quot.sound]

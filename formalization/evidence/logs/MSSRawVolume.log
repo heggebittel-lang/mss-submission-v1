@@ -1,0 +1,45 @@
+MSS.Volume.corollary1 {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ : ℝ} (hg : 0 ≤ γ) (ho : γ ≤ 1)
+  {a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ : ℝ} (p : 0 < a₀) (aa : a₀ ≤ a₁) (ab : a₁ < b₀) (bb : b₀ ≤ b₁) (bc : b₁ < c₀) (cc : c₀ ≤ c₁)
+  (cd : c₁ < d₀) (dd : d₀ ≤ d₁) : MSS.Volume.closedBox F γ a₀ a₁ b₀ b₁ c₀ c₁ d₀ d₁ ↔ b₁ - a₀ ≤ min (γ * a₀) (d₀ - c₁)
+'MSS.Volume.corollary1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.samTolerance {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ e : ℝ} (hg : 0 ≤ γ) (ho : γ ≤ 1)
+  (he : 0 ≤ e) (hp : e < 1 / 2) :
+  MSS.Volume.closedBox F γ (2 - e) (2 + e) (3 - e) (3 + e) (4 - e) (4 + e) (6 - e) (6 + e) ↔
+    1 / 2 ≤ γ ∧ e ≤ min ((2 * γ - 1) / (2 + γ)) (1 / 4)
+'MSS.Volume.samTolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.rawCorollary2 {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ e T : ℝ} (hg : 0 < γ)
+  (ho : γ ≤ 1) (he : 0 ≤ e) (ht : 0 < T) :
+  (MeasureTheory.volume (MSS.Volume.centersRaw F γ e T)).toReal /
+      (MeasureTheory.volume (MSS.Volume.omegaSet T)).toReal =
+    1 / (2 + 1 / γ) * max (1 - (12 + 4 / γ) * e / T) 0 ^ 4
+'MSS.Volume.rawCorollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.positiveShare {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ e T : ℝ} (hg : 0 < γ)
+  (ho : γ ≤ 1) (he : 0 ≤ e) (ht : 0 < T) :
+  0 <
+      (MeasureTheory.volume (MSS.Volume.centersRaw F γ e T)).toReal /
+        (MeasureTheory.volume (MSS.Volume.omegaSet T)).toReal ↔
+    e / T < γ / (12 * γ + 4)
+'MSS.Volume.positiveShare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.revealed_eq {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ T u w h k : ℝ} (hg : 0 ≤ γ)
+  (ho : γ ≤ 1) (pu : 0 < u) (pw : u < w) (ph : w < h) (pk : h < k) :
+  MSS.Volume.revealed F γ T u w h k = MSS.Volume.binary F.A F.B F.C γ T u w h k
+'MSS.Volume.revealed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.rawProposition6 {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ T : ℝ} (hg : 0 < γ)
+  (ho : γ ≤ 1) (ht : 0 < T) :
+  have x := T / (2 * MSS.Posted.scale γ);
+  have u := x / γ;
+  have w := u + x;
+  have k := 3 * T / 4;
+  have h := k - x;
+  IsGreatest (MSS.Volume.rawShares F γ T) (3 / (16 * MSS.Posted.scale γ ^ 2)) ∧
+    0 < u ∧
+      u < w ∧
+        w < h ∧
+          h < k ∧
+            k < T ∧
+              w - u = k - h ∧
+                w - u = γ * u ∧
+                  (MeasureTheory.volume (MSS.Volume.revealed F γ T u w h k)).toReal /
+                      (MeasureTheory.volume (MSS.Volume.omegaSet T)).toReal =
+                    3 / (16 * MSS.Posted.scale γ ^ 2)
+'MSS.Volume.rawProposition6' depends on axioms: [propext, Classical.choice, Quot.sound]

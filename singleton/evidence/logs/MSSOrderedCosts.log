@@ -1,0 +1,28 @@
+MSS.Singleton.rawPointwise.{u_1, u_2} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {ι : Type u_2} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → F) (h : ∀ (i : ι), 0 < a i) (K : ℕ) :
+  have D := S.normalize a h;
+  (∀ (τ : Kodd.Ori), D.FixedFits τ (K + 1) → ¬D.FixedFits τ K → K + 3 ≤ n ∧ K + 2 + (K + 3) / 2 ≤ Fintype.card ι) ∧
+    (Fintype.card ι ≤ K + 2 + (K + 3) / 2 → D.CommonFits (K + 1) → D.CommonFits K) ∧
+      (Fintype.card ι ≤ 3 → D.CommonFits 0)
+'MSS.Singleton.rawPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.lowDimension.{u_2} {n K : ℕ} (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (hn : n ≤ K + 2) :
+  (∀ (τ : Kodd.Ori), MSS.Singleton.M n F K τ = ⊤) ∧
+    MSS.Singleton.E n F K = ⊤ ∧ ∀ (c : Bool), MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K c) = ⊤
+'MSS.Singleton.lowDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.fixedNegative.{u_2} (n K : ℕ) (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :
+  ↑(K + 2 + (K + 3) / 2) ≤ MSS.Singleton.M n F K Kodd.Ori.minus
+'MSS.Singleton.fixedNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.realBudgets {n K : ℕ} (hn : K + 3 ≤ n) :
+  have b := K + 2 + (K + 3) / 2;
+  MSS.Singleton.M n ℝ K Kodd.Ori.plus = ↑b ∧
+    ↑b ≤ MSS.Singleton.M n ℝ K Kodd.Ori.minus ∧
+      MSS.Singleton.E n ℝ K = ↑(b + 1) ∧
+        MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K false) = ↑b ∧
+          MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K true) = ↑(b + 1)
+'MSS.Singleton.realBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.subfieldBudgets {n K : ℕ} (B : Subfield ℝ) (hn : K + 3 ≤ n) :
+  have b := K + 2 + (K + 3) / 2;
+  MSS.Singleton.M n (↥B) K Kodd.Ori.plus = ↑b ∧
+    ↑b ≤ MSS.Singleton.M n (↥B) K Kodd.Ori.minus ∧ MSS.Singleton.E n (↥B) K = ↑(b + 1)
+'MSS.Singleton.subfieldBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]

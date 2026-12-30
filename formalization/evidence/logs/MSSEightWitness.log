@@ -1,0 +1,32 @@
+MSS.Three.commonPrizes {γ : ℝ} (hp : 0 < γ) (hu : γ ≤ 1) :
+  MSS.Gain γ MSS.Three.prizes ∧
+    ∀ (a b c d e f g h : ℝ),
+      MSS.Near a 1 →
+        MSS.Near b (1 + 1 / γ) →
+          MSS.Near c (2 + 1 / γ) →
+            MSS.Near d 1 →
+              MSS.Near e (3 / 2) →
+                MSS.Near f (5 / 2) →
+                  MSS.Near g 1 →
+                    MSS.Near h 2 →
+                      have R := (MSS.Three.design a b c d e f g h).raw;
+                      R.support.card = 8 ∧
+                        (∃ L,
+                            (∀ (j : Fin 3), MSS.PL.Loss (L j)) ∧
+                              ∀ (j : Fin 3) (S : Finset (Fin 3)) (t : ℝ), R.asks j S t → L j t = MSS.Three.prizes S) ∧
+                          ¬MSS.PL.Implemented R γ True
+'MSS.Three.commonPrizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.shiftedVotes {γ δ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (a : 0 < δ) (b : δ < 1 / 4) :
+  MSS.Gain γ MSS.Three.prizes ∧
+    (∃ L,
+        (∀ (j : Fin 3), MSS.PL.Loss (L j)) ∧
+          ∀ (j : Fin 3) (S : Finset (Fin 3)) (t : ℝ),
+            (MSS.Binary.shifted8 γ δ).raw.asks j S t → L j t = MSS.Three.prizes S) ∧
+      ∀ q ∈ List.map MSS.Binary.toTrade (MSS.Binary.prices γ), MSS.Binary.records (MSS.Binary.shifted8 γ δ).raw true q
+'MSS.Binary.shiftedVotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.appendixG8 {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  (∀ q ∈ List.map MSS.Binary.toTrade (MSS.Binary.prices γ),
+      MSS.Binary.records (MSS.Binary.shifted8 γ (1 / 8)).raw true q) ∧
+    MSS.Binary.Direct (List.map MSS.Binary.toTrade (MSS.Binary.prices γ)) γ true MSS.Binary.anyLoss ∧
+      ¬MSS.Binary.Direct (List.map MSS.Binary.toTrade (MSS.Binary.prices γ)) γ false MSS.Binary.either
+'MSS.Binary.appendixG8' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+MSS.Utility.expectation {ι : Type} [DecidableEq ι] {l : List ι} (W : Finset ι → ℝ) (x : ι → ℝ) (nd : l.Nodup)
+  (S : Finset ι) : MSS.Utility.mix W x l S = ∑ T ∈ l.toFinset.powerset, MSS.Utility.weight x l.toFinset T * W (S ∪ T)
+'MSS.Utility.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.weight_nonneg {ι : Type} [DecidableEq ι] {x : ι → ℝ} (h : MSS.Utility.Cube x) (B T : Finset ι) :
+  0 ≤ MSS.Utility.weight x B T
+'MSS.Utility.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.totalMass {ι : Type} [DecidableEq ι] {l : List ι} (x : ι → ℝ) (nd : l.Nodup) :
+  ∑ T ∈ l.toFinset.powerset, MSS.Utility.weight x l.toFinset T = 1
+'MSS.Utility.totalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.expectedMarginal {ι : Type} [DecidableEq ι] {l : List ι} {i : ι} (W : Finset ι → ℝ) (x : ι → ℝ) (n : i ∉ l)
+  (S : Finset ι) : MSS.Utility.mix (MSS.Marg W i) x l S = MSS.Utility.mix W x l (insert i S) - MSS.Utility.mix W x l S
+'MSS.Utility.expectedMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.affineIn {ι : Type} [DecidableEq ι] {l : List ι} {i : ι} (W : Finset ι → ℝ) (x : ι → ℝ) (nd : l.Nodup)
+  (m : i ∈ l) (S : Finset ι) (t : ℝ) :
+  MSS.Utility.mix W (Function.update x i t) l S =
+    MSS.Utility.mix W x (l.erase i) S + t * MSS.Utility.mix (MSS.Marg W i) x (l.erase i) S
+'MSS.Utility.affineIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Utility.positivePartial {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} {x : ι → ℝ} [Fintype ι]
+  (h : MSS.Utility.Inc W) (c : MSS.Utility.Cube x) (i : ι) :
+  have B := Finset.univ.toList.erase i;
+  have d := MSS.Utility.mix (MSS.Marg W i) x B ∅;
+  0 < d ∧ HasDerivAt (fun t => MSS.Utility.mix W (Function.update x i t) Finset.univ.toList ∅) d (x i)
+'MSS.Utility.positivePartial' depends on axioms: [propext, Classical.choice, Quot.sound]

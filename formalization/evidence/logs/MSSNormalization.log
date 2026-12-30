@@ -1,0 +1,12 @@
+MSS.PL.Realized.scale {ι : Type} [DecidableEq ι] {D : MSS.PL.Report ι} {W : Finset ι → ℝ} {σ : ι → ℝ}
+  (h : MSS.PL.Realized D W σ) {r : ℝ} (hr : 0 < r) : MSS.PL.Realized D (fun S => r * W S) σ
+'MSS.PL.Realized.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.scaleTest {ι : Type} [Fintype ι] [DecidableEq ι] {D : MSS.PL.Report ι} {W : Finset ι → ℝ} {σ : ι → ℝ} {γ : ℝ}
+  (h : MSS.PL.FiniteFit D W σ) (g : MSS.Gain γ W) :
+  ∃ r > 0,
+    have V := fun S => r * W S;
+    MSS.Gain γ V ∧ MSS.PL.FiniteFit D V σ ∧ MSS.PL.Realized D V σ ∧ MSS.PL.UnitRows D V
+'MSS.PL.scaleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.unitRows_iff {ι : Type} [Fintype ι] [DecidableEq ι] {D : MSS.PL.Report ι} {σ : ι → ℝ} {γ : ℝ} :
+  (∃ V, MSS.Gain γ V ∧ MSS.PL.FiniteFit D V σ ∧ MSS.PL.UnitRows D V) ↔ ∃ W, MSS.Gain γ W ∧ MSS.PL.Realized D W σ
+'MSS.PL.unitRows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

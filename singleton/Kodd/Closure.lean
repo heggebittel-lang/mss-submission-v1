@@ -14,7 +14,7 @@ theorem continuous_rowEval (r : Row n ℝ) : Continuous (fun α : Row n ℝ => r
   fun_prop
 
 theorem weakCone_isClosed (hs ms gs : List (Row n ℝ)) : IsClosed (weakCone hs ms gs) := by
-  simp only [weakCone, Set.setOf_and, Set.setOf_forall]
+  simp only [weakCone, Set.ofPred_and, Set.ofPred_forall]
   exact (isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)).inter
     ((isClosed_iInter fun r => isClosed_iInter fun _ =>
       isClosed_eq (continuous_rowEval r) continuous_const).inter

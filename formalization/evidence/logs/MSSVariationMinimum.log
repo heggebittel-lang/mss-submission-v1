@@ -1,0 +1,23 @@
+MSS.Variation.V_zero (L : ℝ → ℝ) : MSS.Variation.V L = 0 ↔ ConvexOn ℝ (Set.Ici 0) L ∨ ConcaveOn ℝ (Set.Ici 0) L
+'MSS.Variation.V_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.capAtOne {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (k : ℕ) :
+  MSS.Variation.CurveCap D 1 k ↔ ∃ d ∈ MSS.Variation.observationValues D, d ≤ k
+'MSS.Variation.capAtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.leastV_of_cap {ι : Type} [Fintype ι] [DecidableEq ι] {D : MSS.PL.Report ι} {k : ℕ}
+  (h : IsLeast {d | MSS.Variation.CurveCap D 1 d} k) :
+  IsLeast (MSS.Variation.observationValues D) k ∧ IsLeast (MSS.Variation.utilityValues D) ↑k
+'MSS.Variation.leastV_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.Repeated.Goods.proposition5 {ι : Type} [Fintype ι] [DecidableEq ι]
+  {s : List MSS.Variation.Repeated.GapWidth} {b : ℝ} (G : MSS.Variation.Repeated.Goods ι s.length) (hb : 0 < b)
+  (hs : MSS.Variation.Repeated.Positive s) :
+  have d := MSS.Variation.ν (1 / b :: List.map (fun p => 1 / p.2) s);
+  have R := G.report hb hs;
+  R.support.card = 2 * s.length + 1 ∧
+    IsLeast (MSS.Variation.axisValues R G.J) ↑d ∧
+      IsLeast (MSS.Variation.utilityValues R) ↑d ∧ IsLeast (MSS.Variation.observationValues R) d
+'MSS.Variation.Repeated.Goods.proposition5' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.Repeated.forceV {ι : Type} [Fintype ι] [DecidableEq ι] (K : ℕ) (hn : K + 4 ≤ Fintype.card ι) :
+  ∃ R,
+    R.support.card = 2 * K + 5 ∧
+      IsLeast (MSS.Variation.utilityValues R) ↑(K + 1) ∧ IsLeast (MSS.Variation.observationValues R) (K + 1)
+'MSS.Variation.Repeated.forceV' depends on axioms: [propext, Classical.choice, Quot.sound]

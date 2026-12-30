@@ -39,7 +39,7 @@ theorem partition_by_keys_perm {A B : Type*} [DecidableEq B]
       intro x _
       by_cases hfx : f x = key
       · have hne : f x ≠ a := by simpa only [hfx] using hka
-        simp [hfx, hne, hka]
+        simp [hfx, hka]
       · simp [hfx]
     rw [heq] at hp
     have hsplit : xs.Perm ((xs.filter (fun x => decide (f x = a))) ++ rest) := by

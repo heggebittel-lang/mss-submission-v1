@@ -24,6 +24,7 @@ theorem switchCount_go_zero_entries (a : Ori) (σ : List Ori)
     · exact hc
     · exact ih a ht c hc
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem switchCount_constant (a : Ori) (xs : List F) :
     switchCount (xs.map (fun _ => a)) = 0 := by
   have hgo : ∀ ys : List F, switchCount.go a (ys.map (fun _ => a)) = 0 := by
@@ -35,6 +36,7 @@ theorem switchCount_constant (a : Ori) (xs : List F) :
   | nil => rfl
   | cons x xs => exact hgo xs
 
+omit [IsStrictOrderedRing F] in
 theorem compatibleCompletion_constant (τ : Ori) (ds : List F) (σ : List Ori)
     (hc : compatibleCompletion ds σ) (hall : ∀ b ∈ σ, b = τ) :
     ∀ d ∈ ds, compatibleEntry d τ := by
@@ -49,6 +51,7 @@ theorem compatibleCompletion_constant (τ : Ori) (ds : List F) (σ : List Ori)
       rw [List.forall_mem_cons]
       exact ⟨hb ▸ hd, ih bs ht (fun a ha => hall a (by simp [ha]))⟩
 
+omit [IsStrictOrderedRing F] in
 theorem reversal_zero_iff (τ : Ori) (ds : List F) :
     reversalAtMost τ 0 ds ↔ ∀ d ∈ ds, compatibleEntry d τ := by
   constructor
@@ -80,6 +83,7 @@ def nondecreasingFrom (a : F) : List F → Prop
   | [] => True
   | x::xs => a ≤ x ∧ nondecreasingFrom x xs
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem nondecreasingFrom_lower (a : F) (xs : List F) (h : nondecreasingFrom a xs) :
     ∀ x ∈ xs, a ≤ x := by
   induction xs generalizing a with

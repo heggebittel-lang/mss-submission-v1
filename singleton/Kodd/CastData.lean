@@ -36,7 +36,7 @@ theorem incrementRows_castReal (ks : List (Knot n ℚ)) (c : Row n ℚ) :
   | cons k ks ih => simp [incrementRowsFrom, Knot.castReal, ih]
 
 theorem M_castReal (D : Data n ℚ) : M D.castReal = (M D).map castVec := by
-  simp only [M, Data.castReal, Star.castReal, List.flatMap_map, Function.comp_def,
+  simp only [M, Data.castReal, Star.castReal, List.flatMap_map, 
     ← castVec_zero, incrementRows_castReal, List.map_flatMap]
 
 theorem secantRows_castReal (ks : List (Knot n ℚ)) (b : ℚ) (c : Row n ℚ) :

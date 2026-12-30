@@ -1,0 +1,31 @@
+MSS.PL.Four.realized {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} {W : Finset ι → ℝ}
+  [Fintype ι] (g : MSS.Gain γ W) (σ : ℝ) :
+  (MSS.PL.Realized (F.data r) W fun x => σ) ↔ F.Ordered W ∧ F.Secants r W (MSS.PL.Four.MonotoneAt σ)
+'MSS.PL.Four.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.theorem4 {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} [Fintype ι] (hg : 0 ≤ γ)
+  (hu : γ ≤ 1) :
+  (MSS.PL.Fixed (F.data r) γ 1 ↔ r.d - r.c < r.b - r.a) ∧
+    (MSS.PL.Fixed (F.data r) γ (-1) ↔ γ * r.a < r.b - r.a) ∧
+      (¬MSS.PL.Implemented (F.data r) γ True ↔ r.b - r.a ≤ min (r.d - r.c) (γ * r.a)) ∧
+        MSS.Variation.CurveCap (F.data r) γ 1 ∧ F.RatioSet r γ = {ρ | 0 < ρ ∧ ρ ≤ 1 ∧ γ ≤ ρ ∧ ρ < (r.b - r.a) / r.a}
+'MSS.PL.Four.theorem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.peak_iff {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} [Fintype ι] (hg : 0 ≤ γ)
+  (hu : γ ≤ 1) :
+  (∀ (W : Finset ι → ℝ), MSS.Gain γ W → (MSS.PL.Realized (F.data r) W fun x => 0) → F.Peak r W) ↔
+    r.b - r.a ≤ min (r.d - r.c) (γ * r.a)
+'MSS.PL.Four.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.proposition4 {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) [Fintype ι] :
+  MSS.PL.Implemented (F.data r) 1 False ∧
+    (MSS.PL.Fixed (F.data r) 1 1 ↔ r.d - r.c < r.b - r.a) ∧
+      (MSS.PL.Fixed (F.data r) 1 (-1) ↔ r.a < r.b - r.a) ∧
+        (¬MSS.PL.Implemented (F.data r) 1 True ↔ r.b - r.a ≤ min r.a (r.d - r.c)) ∧
+          (r.b - r.a ≤ min r.a (r.d - r.c) → IsLeast {k | MSS.Variation.CurveCap (F.data r) 1 k} 1)
+'MSS.PL.Four.proposition4' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.reject_model {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {γ : ℝ} [Fintype ι]
+  (hg : 0 ≤ γ) (hu : γ ≤ 1) :
+  MSS.Reject F.A F.B F.C γ r.a r.b r.c r.d ↔
+    MSS.PL.Implemented (F.data r) γ False ∧ ¬MSS.PL.Implemented (F.data r) γ True
+'MSS.PL.Four.reject_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.ratio_endpoints {ι : Type} [DecidableEq ι] (F : MSS.PL.Four ι) {γ : ℝ} (hu : γ ≤ 1) (ρ : ℝ) :
+  MSS.Retains F.A F.B F.C γ 2 1 1 2 ρ ↔ 0 < ρ ∧ γ ≤ ρ ∧ ρ < 1 / 2
+'MSS.PL.Four.ratio_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]

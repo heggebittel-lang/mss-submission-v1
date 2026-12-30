@@ -36,6 +36,7 @@ noncomputable def Support.keys (S : Support n ι) (a : ι → F) (j : Fin n) : L
   classical
   exact ((S.incoming j).image a).sort
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem Support.mem_keys (S : Support n ι) (a : ι → F) (j : Fin n) (b : F) :
     b ∈ S.keys a j ↔ ∃ e, S.target e = j ∧ a e = b := by
   classical
@@ -46,11 +47,13 @@ noncomputable def Support.bucket (S : Support n ι) (a : ι → F) (j : Fin n) (
   classical
   exact ((S.incoming j).filter fun e => a e = b).image S.source
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem Support.mem_bucket (S : Support n ι) (a : ι → F) (j : Fin n) (b : F) (i : Fin n) :
     i ∈ S.bucket a j b ↔ ∃ e, S.target e = j ∧ a e = b ∧ S.source e = i := by
   classical
   simp only [Support.bucket,Finset.mem_image,Finset.mem_filter,Support.mem_incoming,and_assoc]
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem Support.bucket_nonempty (S : Support n ι) (a : ι → F) (j : Fin n) (b : F)
     (hb : b ∈ S.keys a j) : (S.bucket a j b).Nonempty := by
   obtain ⟨e,he,hr⟩ := (S.mem_keys a j b).mp hb
@@ -70,16 +73,19 @@ noncomputable def Support.knots (S : Support n ι) (a : ι → F) (ha : ∀ e, 0
     (j : Fin n) : List (KnotClass n F) :=
   (S.keys a j).attach.map fun b => S.knot a ha j b.val b.property
 
+omit [IsStrictOrderedRing F] in
 theorem Support.thresholds (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e) (j : Fin n) :
     (S.knots a ha j).map KnotClass.threshold = S.keys a j := by
-  simp [Support.knots,Support.knot,List.attach_map_val]
+  simp [Support.knots,Support.knot]
 
+omit [IsStrictOrderedRing F] in
 theorem Support.sources (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e)
     (j : Fin n) (k : KnotClass n F) (hk : k ∈ S.knots a ha j) (i : Fin n) :
     i ∈ k.sources ↔ ∃ e, S.target e = j ∧ a e = k.threshold ∧ S.source e = i := by
   obtain ⟨b,hb,rfl⟩ := List.mem_map.mp hk
   exact S.mem_bucket a j _ i
 
+omit [IsStrictOrderedRing F] in
 theorem Support.observes (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e) (e : ι) :
     ∃ k ∈ S.knots a ha (S.target e), S.source e ∈ k.sources ∧ k.threshold = a e := by
   have hb := (S.mem_keys a (S.target e) (a e)).mpr ⟨e,rfl,rfl⟩
@@ -118,6 +124,7 @@ noncomputable def Support.normalize (S : Support n ι) (a : ι → F) (ha : ∀ 
   targets_nodup := by
     simpa [List.map_map,Function.comp_def,Support.star] using List.nodup_finRange n
 
+omit [IsStrictOrderedRing F] in
 theorem Support.star_mem (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e) (j : Fin n) :
     S.star a ha j ∈ (S.normalize a ha).stars :=
   List.mem_map.mpr ⟨j,List.mem_finRange j,rfl⟩
@@ -128,6 +135,7 @@ private theorem sum_sort_map {A : Type*} [LinearOrder A] (s : Finset A) (f : A �
   rw [← Multiset.map_coe,Finset.sort_eq]
   rfl
 
+omit [IsStrictOrderedRing F] in
 theorem Support.star_count (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e) (j : Fin n) :
     (S.star a ha j).queryCount = (S.incoming j).card := by
   classical
@@ -145,6 +153,7 @@ theorem Support.star_count (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a 
     Support.keys,sum_sort_map]
   exact (Finset.card_eq_sum_card_image a (S.incoming j)).symm
 
+omit [IsStrictOrderedRing F] in
 theorem Support.queryCount (S : Support n ι) (a : ι → F) (ha : ∀ e, 0 < a e) :
     (S.normalize a ha).queryCount = Fintype.card ι := by
   classical

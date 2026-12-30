@@ -1,0 +1,14 @@
+MSS.Variation.V_le {L : ℝ → ℝ} {k : ℕ} :
+  MSS.Variation.V L ≤ ↑k ↔ ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.ν (MSS.Variation.slopes L 0 s) ≤ k
+'MSS.Variation.V_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.V_eq {L : ℝ → ℝ} {k : ℕ} (h : MSS.Variation.MaxTurns L k) : MSS.Variation.V L = ↑k
+'MSS.Variation.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.liftObservation {ι : Type} [Fintype ι] [DecidableEq ι] {D : MSS.PL.Report ι} {d : ℕ}
+  (m : d ∈ MSS.Variation.observationValues D) : ↑d ∈ MSS.Variation.utilityValues D
+'MSS.Variation.liftObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.sampleUtility {ι : Type} [Fintype ι] [DecidableEq ι] {D : MSS.PL.Report ι} {d : ℕ∞}
+  (m : d ∈ MSS.Variation.utilityValues D) : ∃ k ∈ MSS.Variation.observationValues D, ↑k ≤ d
+'MSS.Variation.sampleUtility' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.exactV {ι : Type} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι) (h : MSS.PL.Implemented D 1 False) :
+  ∃ k, IsLeast (MSS.Variation.observationValues D) k ∧ IsLeast (MSS.Variation.utilityValues D) ↑k
+'MSS.Variation.exactV' depends on axioms: [propext, Classical.choice, Quot.sound]

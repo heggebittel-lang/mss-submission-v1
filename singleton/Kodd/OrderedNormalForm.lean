@@ -84,18 +84,21 @@ noncomputable def activeOutside (D : Dataset n F)
     (st : StarSpec n F) : List (StarSpec n F) :=
   activeStars (exteriorStars D st)
 
+omit [IsStrictOrderedRing F] in
 theorem mem_activeOutside (D : Dataset n F)
     (st u : StarSpec n F) :
     u ∈ activeOutside D st ↔ u ∈ D.stars ∧ u ≠ st ∧ u.knots ≠ [] := by
   classical
-  simp [activeOutside, exteriorStars, activeStars, and_assoc, and_comm, and_left_comm]
+  simp [activeOutside, exteriorStars, activeStars, and_assoc, and_comm]
 
+omit [IsStrictOrderedRing F] in
 theorem active_positive (u : StarSpec n F) (h : u.knots ≠ []) :
     1 ≤ u.queryCount := by
   have hd : 0 < u.knots.length := List.length_pos_iff.mpr h
   have hq := star_depth_le_count u
   omega
 
+omit [IsStrictOrderedRing F] in
 theorem active_sum (xs : List (StarSpec n F)) :
     ((activeStars xs).map StarSpec.queryCount).sum =
       (xs.map StarSpec.queryCount).sum := by
@@ -108,6 +111,7 @@ theorem active_sum (xs : List (StarSpec n F)) :
       simpa [activeStars, hu, hzero] using ih
     · simpa [activeStars, hu] using congrArg (fun k => u.queryCount+k) ih
 
+omit [IsStrictOrderedRing F] in
 theorem activeOutside_sum (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars) :
     ((activeOutside D st).map StarSpec.queryCount).sum =
@@ -117,6 +121,7 @@ theorem activeOutside_sum (D : Dataset n F)
   exact sum_filter_outside D.stars st StarSpec.queryCount
     (List.Nodup.of_map _ D.targets_nodup) hst
 
+omit [IsStrictOrderedRing F] in
 theorem activeOutside_targets_nodup (D : Dataset n F)
     (st : StarSpec n F) :
     ((activeOutside D st).map StarSpec.target).Nodup := by
@@ -125,6 +130,7 @@ theorem activeOutside_targets_nodup (D : Dataset n F)
     List.filter_sublist.trans List.filter_sublist
   exact D.targets_nodup.sublist (hsub.map _)
 
+omit [IsStrictOrderedRing F] in
 theorem activeOutside_length_le (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars) :
     (activeOutside D st).length ≤ D.queryCount-st.queryCount := by
@@ -145,11 +151,13 @@ noncomputable def activeTargetSet (D : Dataset n F)
   classical
   exact ((activeOutside D st).map StarSpec.target).toFinset
 
+omit [IsStrictOrderedRing F] in
 theorem activeTargetSet_card (D : Dataset n F) (st : StarSpec n F) :
     (activeTargetSet D st).card = (activeOutside D st).length := by
   classical
   rw [activeTargetSet, List.toFinset_card_of_nodup (activeOutside_targets_nodup D st), List.length_map]
 
+omit [IsStrictOrderedRing F] in
 theorem evenSourceSet_card (st : StarSpec n F) (K : Nat)
     (f s : KnotClass n F) (tail : List (KnotClass n F))
     (hknots : st.knots = f::s::tail) (hdepth : st.knots.length = K+2) :
@@ -184,6 +192,7 @@ theorem critical_target_set_inclusion (D : Dataset n F)
   exact List.mem_toFinset.mpr (List.mem_map.mpr
     ⟨u, (mem_activeOutside D st u).mpr ⟨hu, hne, hactive⟩, heq⟩)
 
+omit [IsStrictOrderedRing F] in
 theorem critical_active_star_bounds (D : Dataset n F)
     (st : StarSpec n F) (K : Nat) (hst : st ∈ D.stars)
     (s : KnotClass n F) (tail : List (KnotClass n F))
@@ -199,6 +208,7 @@ theorem critical_active_star_bounds (D : Dataset n F)
 
 
 
+omit [IsStrictOrderedRing F] in
 theorem focal_target_not_active (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars) :
     st.target ∉ activeTargetSet D st := by
@@ -227,6 +237,7 @@ theorem one_more_target (E A : Finset (Fin n)) (hsub : E ⊆ A) (hcard : A.card 
     · exact heA
     · exact hsub hx
 
+omit [IsStrictOrderedRing F] in
 theorem active_all_singletons_of_count (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars)
     (hcount : D.queryCount-st.queryCount = (activeOutside D st).length) :
@@ -240,6 +251,7 @@ theorem active_all_singletons_of_count (D : Dataset n F)
   intro u hu
   exact hall _ (List.mem_map.mpr ⟨u, hu, rfl⟩)
 
+omit [IsStrictOrderedRing F] in
 theorem even_critical_stars (D : Dataset n F)
     (st : StarSpec n F) (K : Nat) (hst : st ∈ D.stars)
     (hK : K % 2 = 0) (E : Finset (Fin n))
@@ -255,6 +267,7 @@ theorem even_critical_stars (D : Dataset n F)
     omega)).symm
   exact ⟨heq, active_all_singletons_of_count D st hst (houtside.trans hlen.symm)⟩
 
+omit [IsStrictOrderedRing F] in
 theorem odd_critical_stars (D : Dataset n F)
     (st : StarSpec n F) (K : Nat) (hst : st ∈ D.stars)
     (hK : K % 2 = 1) (E : Finset (Fin n))
@@ -288,6 +301,7 @@ theorem odd_critical_stars (D : Dataset n F)
     · rw [activeOutside_sum D st hst, houtside, hlen', hE]
       omega
 
+omit [IsStrictOrderedRing F] in
 theorem two_query_shape (u : StarSpec n F) (hcount : u.queryCount = 2) :
     (∃ a b : KnotClass n F, u.knots = [a,b] ∧
       a.sources = {a.rep} ∧ b.sources = {b.rep}) ∨
@@ -419,6 +433,7 @@ theorem ordered_normal_form_exists {n K : Nat} (D : Dataset n F) (τ : Ori)
         outside_depth_two := houtdepth
       }⟩
 
+omit [IsStrictOrderedRing F] in
 theorem normal_focal_unique_high {n K : Nat} {D : Dataset n F} {τ : Ori}
     (N : CriticalNormalForm D τ K) (hK : 1 ≤ K) (u : StarSpec n F)
     (hu : u ∈ D.stars) (hdepth : K+2 ≤ u.knots.length) : u = N.focal := by

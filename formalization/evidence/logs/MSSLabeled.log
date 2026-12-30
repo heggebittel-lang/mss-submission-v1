@@ -1,0 +1,9 @@
+MSS.Incidence.coding {t : ℕ} {X : Type} (ok : MSS.Incidence.Src t → X → Prop) :
+  MSS.Incidence.Code ok ≃ { f // MSS.Incidence.Legal ok f }
+'MSS.Incidence.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.uniqueEdge {t : ℕ} {X : Type} {ok : MSS.Incidence.Src t → X → Prop} {f : MSS.Incidence.Edges t X}
+  (l : MSS.Incidence.Legal ok f) : ∃! i, MSS.Incidence.Redundant f i
+'MSS.Incidence.uniqueEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.labeledOdd (t ell : ℕ) :
+  Fintype.card (MSS.Incidence.Graphs t ell) = (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Incidence.labeledOdd' depends on axioms: [propext, Classical.choice, Quot.sound]

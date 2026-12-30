@@ -1,0 +1,19 @@
+MSS.Three.threeSlopes {a b c x y z : ℝ} (ha : 0 < a) (ab : a < b) (bc : b < c) {L : ℝ → ℝ} (h : MSS.Three.Good True L)
+  (u : L a = x) (w : L b = y) (r : L c = z) : MSS.Mono3 (x / a) ((y - x) / (b - a)) ((z - y) / (c - b))
+'MSS.Three.threeSlopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.ratioBounds {a x p v : ℝ} (ha : 0 < a) (hp : 0 < p) (hv : 0 < v) (hx : 0 < x) (y : ℝ) :
+  MSS.Mono3 (x / a) ((y - x) / p) (x / v) ↔ 1 + p / max a v ≤ y / x ∧ y / x ≤ 1 + p / min a v
+'MSS.Three.ratioBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.additiveRow {a b c x : ℝ} (ha : 0 < a) (ab : a < b) (bc : b < c) (hx : 0 < x) (y : ℝ) :
+  (∃ L, MSS.Three.Good True L ∧ L a = x ∧ L b = y ∧ L c = x + y) ↔
+    1 + (b - a) / max a (c - b) ≤ y / x ∧ y / x ≤ 1 + (b - a) / min a (c - b)
+'MSS.Three.additiveRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.retentionBounds {a x y z p v γ : ℝ} (ha : 0 < a) (hp : 0 < p) (hv : 0 < v) (hx : 0 < x) (lo : γ * x ≤ z)
+  (hi : z ≤ x) (m : MSS.Mono3 (x / a) ((y - x) / p) (z / v)) :
+  min (1 / a) (γ / v) ≤ (y / x - 1) / p ∧ (y / x - 1) / p ≤ max (1 / a) (1 / v)
+'MSS.Three.retentionBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.gainBounds {a b c γ : ℝ} {ι : Type} [DecidableEq ι] {W : Finset ι → ℝ} {i k : ι} (h : i ≠ k)
+  (g : MSS.Gain γ W) (ha : 0 < a) (ab : a < b) (bc : b < c) {L : ℝ → ℝ} (l : MSS.Three.Good True L) (u : L a = W {i})
+  (w : L b = W {k}) (r : L c = W {i, k}) :
+  min (1 / a) (γ / (c - b)) ≤ (W {k} / W {i} - 1) / (b - a) ∧ (W {k} / W {i} - 1) / (b - a) ≤ max (1 / a) (1 / (c - b))
+'MSS.Three.gainBounds' depends on axioms: [propext, Classical.choice, Quot.sound]

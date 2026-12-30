@@ -27,6 +27,7 @@ theorem reversal_cons_tail_iff (τ : Ori) (K : Nat) (x : F) (xs : List F) :
     obtain ⟨σ, hc, hb⟩ := (tail_completion_iff τ K xs).mpr ht
     exact ⟨τ::σ, List.Forall₂.cons hx hc, rfl, hb⟩
 
+omit [IsStrictOrderedRing F] in
 theorem maximal_go_iff_strictAlternating (τ : Ori) (xs : List F) :
     switchCount.go τ (nonzeroSigns xs) = xs.length ↔ strictAlternatingFrom τ xs := by
   induction xs generalizing τ with
@@ -79,6 +80,7 @@ theorem sharp_reversal_normal_form (τ : Ori) (K : Nat) (x : F) (xs : List F)
     exact hlow ((reversal_cons_tail_iff τ K x xs).mpr ⟨hx, by omega⟩)
   exact ⟨hx, (maximal_go_iff_strictAlternating τ xs).mp (by omega)⟩
 
+omit [IsStrictOrderedRing F] in
 theorem strictAlternatingFrom_nonzero (τ : Ori) (xs : List F)
     (h : strictAlternatingFrom τ xs) : ∀ x ∈ xs, x ≠ 0 := by
   induction xs generalizing τ with
@@ -91,6 +93,7 @@ theorem strictAlternatingFrom_nonzero (τ : Ori) (xs : List F)
       simpa [hx, forcedSign] using h.1
     · exact ih τ.flip h.2 y hy
 
+omit [IsStrictOrderedRing F] in
 theorem zero_head_flip_of_failure (τ : Ori) (K : Nat) (xs : List F)
     (hlen : xs.length ≤ K+1) (hnot : ¬reversalAtMost τ K (0::xs)) :
     reversalAtMost τ.flip K (0::xs) := by
@@ -119,6 +122,7 @@ theorem alternatingSign_even (τ : Ori) (r : Nat) : alternatingSign τ (2*r) = �
 theorem alternatingSign_odd (τ : Ori) (r : Nat) : alternatingSign τ (2*r+1) = τ := by
   rw [alternatingSign, alternatingSign_even, Ori.flip_flip]
 
+omit [IsStrictOrderedRing F] in
 theorem strictAlternatingFrom_get (τ : Ori) (xs : List F) (h : strictAlternatingFrom τ xs)
     (i : Nat) (hi : i < xs.length) : forcedSign xs[i] = some (alternatingSign τ i) := by
   induction xs generalizing τ i with
@@ -130,12 +134,14 @@ theorem strictAlternatingFrom_get (τ : Ori) (xs : List F) (h : strictAlternatin
       have hi' : i < xs.length := by simpa using hi
       simpa only [List.getElem_cons_succ, alternatingSign_shift] using ih τ.flip h.2 i hi'
 
+omit [IsStrictOrderedRing F] in
 theorem forcedSign_plus_iff (x : F) : forcedSign x = some .plus ↔ 0 < x := by
   by_cases hp : 0 < x
   · simp [forcedSign, hp]
   · simp only [forcedSign, if_neg hp]
     split_ifs <;> simp [hp]
 
+omit [IsStrictOrderedRing F] in
 theorem forcedSign_minus_iff (x : F) : forcedSign x = some .minus ↔ x < 0 := by
   by_cases hp : 0 < x
   · have hn : ¬x < 0 := not_lt_of_ge hp.le

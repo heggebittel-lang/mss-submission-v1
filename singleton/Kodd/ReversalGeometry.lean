@@ -18,6 +18,7 @@ def directionNonnegative (τ : Ori) (δ : F) : Prop :=
   | .plus => 0 ≤ δ
   | .minus => δ ≤ 0
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem differences_change_start (x y : F) (ss : List F) :
     differences y ss = shiftHead (x-y) (differences x ss) := by
   cases ss with
@@ -44,6 +45,7 @@ theorem reversal_shift_head (τ : Ori) (K : Nat) (δ : F) (ds : List F)
       | plus => exact add_nonneg hx hδ
       | minus => exact add_nonpos hx hδ
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem secantsFrom_same_representatives (α β : Row n F) (b x : F) (ks : List (Knot n F))
     (h : ∀ k ∈ ks, rowEval k.rep β = rowEval k.rep α) :
     secantsFrom β b x ks = secantsFrom α b x ks := by
@@ -54,6 +56,7 @@ theorem secantsFrom_same_representatives (α β : Row n F) (b x : F) (ks : List 
     have ht := ih k.threshold (rowEval k.rep α) (fun c hc => h c (by simp [hc]))
     simp only [secantsFrom, hk, ht]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem curvature_same_gains_target_change (st : Star n F) (α β : Row n F)
     (h : ∀ k ∈ st.knots, rowEval k.rep β = rowEval k.rep α) :
     curvature st β = shiftHead (α st.target-β st.target) (curvature st α) := by
@@ -70,6 +73,7 @@ theorem target_monotone_reversal (st : Star n F) (α β : Row n F) (τ : Ori) (K
   rw [curvature_same_gains_target_change st α β hg]
   exact reversal_shift_head τ K _ _ ht hr
 
+omit [IsStrictOrderedRing F] in
 theorem nonzeroSigns_length_lt_of_zero (xs : List F) (hz : (0 : F) ∈ xs) :
     (nonzeroSigns xs).length < xs.length := by
   induction xs with
@@ -94,6 +98,7 @@ theorem reversal_of_internal_zero (τ : Ori) (K : Nat) (x : F) (xs : List F)
   obtain ⟨σ, hc, hs⟩ := (tail_completion_iff τ K xs).mpr (by omega)
   exact ⟨τ :: σ, List.Forall₂.cons hx hc, rfl, hs⟩
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem rowEval_update (r α : Row n F) (i : Fin n) (v : F) :
     rowEval r (Function.update α i v) = rowEval r α + r i*(v-α i) := by
   classical
@@ -102,10 +107,11 @@ theorem rowEval_update (r α : Row n F) (i : Fin n) (v : F) :
     by_cases hj : j = i
     · subst j
       simp
-    · simp [Function.update_apply, hj]
+    · simp [hj]
   rw [heq, rowEval_add_assignment]
   simp [rowEval, mul_ite]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem rowEval_update_of_unused (r α : Row n F) (i : Fin n) (v : F) (hi : r i = 0) :
     rowEval r (Function.update α i v) = rowEval r α := by simp [rowEval_update, hi]
 

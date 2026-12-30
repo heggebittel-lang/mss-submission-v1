@@ -1,0 +1,558 @@
+declaration	type	axioms	explicit_type	source_check
+Kodd.OpenDesign.common_open_attainment	singleton/evidence/types.txt#L16	singleton/evidence/types.txt#L21	singleton/evidence/explicit-types.txt#L342	singleton/MSSBudget.lean#L83
+Kodd.OpenDesign.fixed_open_attainment	singleton/evidence/types.txt#L10	singleton/evidence/types.txt#L15	singleton/evidence/explicit-types.txt#L403	singleton/MSSBudget.lean#L81
+Kodd.OpenDesign.no_fixed_separator_low_dimension	singleton/evidence/types.txt#L87	singleton/evidence/types.txt#L90		singleton/MSSSingleton.lean#L39
+Kodd.OrderedReport.common_lower	singleton/evidence/types.txt#L6	singleton/evidence/types.txt#L9		singleton/MSSBudget.lean#L79
+Kodd.OrderedReport.fixed_lower	singleton/evidence/types.txt#L2	singleton/evidence/types.txt#L5	singleton/evidence/explicit-types.txt#L1	singleton/MSSBudget.lean#L77
+Kodd.OrderedReport.normal_focal_unique_high	singleton/evidence/types.txt#L190	singleton/evidence/types.txt#L193		singleton/MSSGraph.lean#L86
+Kodd.OrderedReport.ordered_exact_tie_shape	singleton/evidence/types.txt#L194	singleton/evidence/types.txt#L200		singleton/MSSGraph.lean#L88
+Kodd.OrderedReport.ordered_normal_form_exists	singleton/evidence/types.txt#L185	singleton/evidence/types.txt#L189		singleton/MSSGraph.lean#L84
+Kodd.OrderedReport.path_common_budget_lower	singleton/evidence/types.txt#L350	singleton/evidence/types.txt#L353		singleton/MSSIntegrated.lean#L464
+Kodd.OrderedReport.path_common_lower	singleton/evidence/types.txt#L346	singleton/evidence/types.txt#L349	singleton/evidence/explicit-types.txt#L26	singleton/MSSIntegrated.lean#L462
+Kodd.OrderedReport.path_critical_common_escape	singleton/evidence/types.txt#L342	singleton/evidence/types.txt#L345		singleton/MSSIntegrated.lean#L460
+Kodd.OrderedReport.path_ordered_even_targets_escape	singleton/evidence/types.txt#L332	singleton/evidence/types.txt#L337		singleton/MSSIntegrated.lean#L456
+Kodd.OrderedReport.path_ordered_feedback_escape	singleton/evidence/types.txt#L326	singleton/evidence/types.txt#L331		singleton/MSSIntegrated.lean#L454
+Kodd.OrderedReport.path_ordered_neutral_endpoint	singleton/evidence/types.txt#L312	singleton/evidence/types.txt#L325		singleton/MSSIntegrated.lean#L452
+Kodd.OrderedReport.path_ordered_singleton_escape	singleton/evidence/types.txt#L338	singleton/evidence/types.txt#L341		singleton/MSSIntegrated.lean#L458
+Kodd.OrderedReport.two_query_shape	singleton/evidence/types.txt#L201	singleton/evidence/types.txt#L204		singleton/MSSGraph.lean#L90
+Kodd.complete_projection_saturation	singleton/evidence/types.txt#L94	singleton/evidence/types.txt#L96		singleton/MSSSingleton.lean#L43
+Kodd.complete_saturation	singleton/evidence/types.txt#L91	singleton/evidence/types.txt#L93		singleton/MSSSingleton.lean#L41
+Kodd.directHead	singleton/evidence/types.txt#L272	singleton/evidence/types.txt#L287		singleton/MSSIntegrated.lean#L448
+Kodd.rankedHead	singleton/evidence/types.txt#L257	singleton/evidence/types.txt#L271		singleton/MSSIntegrated.lean#L446
+Kodd.rankedNetwork	singleton/evidence/types.txt#L237	singleton/evidence/types.txt#L256		singleton/MSSIntegrated.lean#L444
+Kodd.stoppedFit	singleton/evidence/types.txt#L288	singleton/evidence/types.txt#L311		singleton/MSSIntegrated.lean#L450
+MSS.Adjust.increase	formalization/evidence/types.txt#L186	formalization/evidence/types.txt#L188		formalization/MSSFinal.lean#L2
+MSS.Adjust.mono	formalization/evidence/types.txt#L197	formalization/evidence/types.txt#L199		formalization/MSSFinal.lean#L10
+MSS.Adjust.relax	formalization/evidence/types.txt#L189	formalization/evidence/types.txt#L190		formalization/MSSFinal.lean#L4
+MSS.Adjust.three	formalization/evidence/types.txt#L194	formalization/evidence/types.txt#L196		formalization/MSSFinal.lean#L8
+MSS.Adjust.two	formalization/evidence/types.txt#L191	formalization/evidence/types.txt#L193		formalization/MSSFinal.lean#L6
+MSS.Binary.appendixG3	formalization/evidence/types.txt#L1665	formalization/evidence/types.txt#L1674		formalization/MSSBinaryTriad.lean#L87
+MSS.Binary.appendixG8	formalization/evidence/types.txt#L1591	formalization/evidence/types.txt#L1596		formalization/MSSEightWitness.lean#L121
+MSS.Binary.complete_votes	formalization/evidence/types.txt#L1044	formalization/evidence/types.txt#L1050		formalization/MSSDirectVotes.lean#L160
+MSS.Binary.cost_eq	formalization/evidence/types.txt#L1055	formalization/evidence/types.txt#L1058		formalization/MSSDirectVotes.lean#L164
+MSS.Binary.directFour	formalization/evidence/types.txt#L1117	formalization/evidence/types.txt#L1122	formalization/evidence/explicit-types.txt#L594	formalization/MSSDirectFour.lean#L103
+MSS.Binary.directNull	formalization/evidence/types.txt#L1112	formalization/evidence/types.txt#L1116		formalization/MSSDirectFour.lean#L101
+MSS.Binary.directTable	formalization/evidence/types.txt#L1059	formalization/evidence/types.txt#L1065	formalization/evidence/explicit-types.txt#L556	formalization/MSSDirectVotes.lean#L166
+MSS.Binary.direct_iff	formalization/evidence/types.txt#L1051	formalization/evidence/types.txt#L1054		formalization/MSSDirectVotes.lean#L162
+MSS.Binary.exactEight	formalization/evidence/types.txt#L627	formalization/evidence/types.txt#L628		formalization/MSSBinaryEight.lean#L125
+MSS.Binary.exactFixed	formalization/evidence/types.txt#L617	formalization/evidence/types.txt#L619		formalization/MSSBinaryFour.lean#L83
+MSS.Binary.exactFour	formalization/evidence/types.txt#L614	formalization/evidence/types.txt#L616		formalization/MSSBinaryFour.lean#L81
+MSS.Binary.exclude8	formalization/evidence/types.txt#L624	formalization/evidence/types.txt#L626		formalization/MSSBinaryEight.lean#L123
+MSS.Binary.finiteListFloor	formalization/evidence/types.txt#L1087	formalization/evidence/types.txt#L1099		formalization/MSSTree.lean#L126
+MSS.Binary.fixedMin	formalization/evidence/types.txt#L609	formalization/evidence/types.txt#L611		formalization/MSSBinary.lean#L119
+MSS.Binary.lower8	formalization/evidence/types.txt#L622	formalization/evidence/types.txt#L623		formalization/MSSBinaryEight.lean#L121
+MSS.Binary.otherAdditive	formalization/evidence/types.txt#L1743	formalization/evidence/types.txt#L1751		formalization/MSSSignUtility.lean#L105
+MSS.Binary.pathLower	formalization/evidence/types.txt#L1071	formalization/evidence/types.txt#L1074		formalization/MSSTree.lean#L122
+MSS.Binary.path_eq	formalization/evidence/types.txt#L1068	formalization/evidence/types.txt#L1070		formalization/MSSTree.lean#L120
+MSS.Binary.predict_iff	formalization/evidence/types.txt#L1635	formalization/evidence/types.txt#L1638		formalization/MSSPrediction.lean#L132
+MSS.Binary.rawBinaryEight	formalization/evidence/types.txt#L745	formalization/evidence/types.txt#L747		formalization/MSSRawThree.lean#L256
+MSS.Binary.readings	formalization/evidence/types.txt#L1630	formalization/evidence/types.txt#L1634		formalization/MSSPrediction.lean#L130
+MSS.Binary.samOffer	formalization/evidence/types.txt#L1639	formalization/evidence/types.txt#L1641		formalization/MSSPrediction.lean#L134
+MSS.Binary.samTies	formalization/evidence/types.txt#L1642	formalization/evidence/types.txt#L1649		formalization/MSSPrediction.lean#L136
+MSS.Binary.shiftedVotes	formalization/evidence/types.txt#L1583	formalization/evidence/types.txt#L1590		formalization/MSSEightWitness.lean#L119
+MSS.Binary.signExact	formalization/evidence/types.txt#L1724	formalization/evidence/types.txt#L1730		formalization/MSSSignUtility.lean#L99
+MSS.Binary.signVotes	formalization/evidence/types.txt#L1731	formalization/evidence/types.txt#L1737		formalization/MSSSignUtility.lean#L101
+MSS.Binary.singletonVotes	formalization/evidence/types.txt#L1738	formalization/evidence/types.txt#L1742		formalization/MSSSignUtility.lean#L103
+MSS.Binary.strictMiss	formalization/evidence/types.txt#L1650	formalization/evidence/types.txt#L1659		formalization/MSSPrediction.lean#L138
+MSS.Binary.strictNull	formalization/evidence/types.txt#L1102	formalization/evidence/types.txt#L1105		formalization/MSSStrict.lean#L99
+MSS.Binary.strictPattern	formalization/evidence/types.txt#L1106	formalization/evidence/types.txt#L1109		formalization/MSSStrict.lean#L101
+MSS.Binary.threshold_exists	formalization/evidence/types.txt#L1039	formalization/evidence/types.txt#L1040		formalization/MSSDirectVotes.lean#L156
+MSS.Binary.threshold_vote	formalization/evidence/types.txt#L1041	formalization/evidence/types.txt#L1043		formalization/MSSDirectVotes.lean#L158
+MSS.Binary.transfer	formalization/evidence/types.txt#L602	formalization/evidence/types.txt#L604		formalization/MSSBinary.lean#L115
+MSS.Binary.treeFloor	formalization/evidence/types.txt#L1075	formalization/evidence/types.txt#L1086	formalization/evidence/explicit-types.txt#L617	formalization/MSSTree.lean#L124
+MSS.Binary.two	formalization/evidence/types.txt#L605	formalization/evidence/types.txt#L608		formalization/MSSBinary.lean#L117
+MSS.Binary.utilityVotes	formalization/evidence/types.txt#L1123	formalization/evidence/types.txt#L1134		formalization/MSSDirectFour.lean#L105
+MSS.Binary.weakImpossible	formalization/evidence/types.txt#L1662	formalization/evidence/types.txt#L1664		formalization/MSSBinaryTriad.lean#L85
+MSS.BundleCone.OrderData.fixed_iff	formalization/evidence/types.txt#L754	formalization/evidence/types.txt#L757		formalization/MSSBundleReport.lean#L138
+MSS.BundleCone.concaveCriterion	formalization/evidence/types.txt#L50	formalization/evidence/types.txt#L55		formalization/MSSCriterion.lean#L46
+MSS.BundleCone.concaveOpen	formalization/evidence/types.txt#L78	formalization/evidence/types.txt#L81		formalization/MSSBundleOrder.lean#L191
+MSS.BundleCone.convexCriterion	formalization/evidence/types.txt#L63	formalization/evidence/types.txt#L65		formalization/MSSConvexCriterion.lean#L105
+MSS.BundleCone.convexOpen	formalization/evidence/types.txt#L82	formalization/evidence/types.txt#L85		formalization/MSSBundleOrder.lean#L193
+MSS.BundleCone.convexSufficient	formalization/evidence/types.txt#L58	formalization/evidence/types.txt#L60		formalization/MSSConvex.lean#L69
+MSS.BundleCone.curve_iff	formalization/evidence/types.txt#L88	formalization/evidence/types.txt#L99		formalization/MSSBundleCurve.lean#L123
+MSS.BundleCone.everyConcave	formalization/evidence/types.txt#L104	formalization/evidence/types.txt#L108		formalization/MSSBundleCurve.lean#L127
+MSS.BundleCone.everyConvex	formalization/evidence/types.txt#L100	formalization/evidence/types.txt#L103		formalization/MSSBundleCurve.lean#L125
+MSS.BundleCone.failConcave	formalization/evidence/types.txt#L112	formalization/evidence/types.txt#L114		formalization/MSSBundleCurve.lean#L131
+MSS.BundleCone.failConvex	formalization/evidence/types.txt#L109	formalization/evidence/types.txt#L111		formalization/MSSBundleCurve.lean#L129
+MSS.BundleCone.generated_obstruction	formalization/evidence/types.txt#L40	formalization/evidence/types.txt#L47		formalization/MSSGenerators.lean#L70
+MSS.BundleCone.generators	formalization/evidence/types.txt#L68	formalization/evidence/types.txt#L72		formalization/MSSBundleOrder.lean#L187
+MSS.BundleCone.obstruction	formalization/evidence/types.txt#L34	formalization/evidence/types.txt#L37		formalization/MSSCone.lean#L74
+MSS.BundleCone.orderReport	formalization/evidence/types.txt#L750	formalization/evidence/types.txt#L753		formalization/MSSBundleReport.lean#L136
+MSS.BundleCone.orderedConcave	formalization/evidence/types.txt#L73	formalization/evidence/types.txt#L77		formalization/MSSBundleOrder.lean#L189
+MSS.BundleCone.proposition3	formalization/evidence/types.txt#L758	formalization/evidence/types.txt#L764	formalization/evidence/explicit-types.txt#L112	formalization/MSSBundleReport.lean#L140
+MSS.BundleCone.sufficiency	formalization/evidence/types.txt#L29	formalization/evidence/types.txt#L33		formalization/MSSCone.lean#L72
+MSS.Critical.endpoint	singleton/evidence/types.txt#L143	singleton/evidence/types.txt#L152		singleton/MSSEndpoint.lean#L113
+MSS.Critical.feedback	singleton/evidence/types.txt#L153	singleton/evidence/types.txt#L156		singleton/MSSEndpoint.lean#L115
+MSS.Critical.firstZero	singleton/evidence/types.txt#L107	singleton/evidence/types.txt#L115		singleton/MSSPath.lean#L141
+MSS.Critical.keepOrder	singleton/evidence/types.txt#L134	singleton/evidence/types.txt#L136		singleton/MSSPath.lean#L145
+MSS.Critical.keepTrade	singleton/evidence/types.txt#L137	singleton/evidence/types.txt#L140		singleton/MSSPath.lean#L147
+MSS.Critical.protect	singleton/evidence/types.txt#L176	singleton/evidence/types.txt#L184		singleton/MSSGraph.lean#L82
+MSS.Critical.singles	singleton/evidence/types.txt#L159	singleton/evidence/types.txt#L167		singleton/MSSGraph.lean#L78
+MSS.Critical.stop	singleton/evidence/types.txt#L116	singleton/evidence/types.txt#L133		singleton/MSSPath.lean#L143
+MSS.Critical.tied	singleton/evidence/types.txt#L168	singleton/evidence/types.txt#L175		singleton/MSSGraph.lean#L80
+MSS.Cycles.criterion	singleton/evidence/types.txt#L75	singleton/evidence/types.txt#L78		singleton/MSSCycles.lean#L98
+MSS.Cycles.linearLosses	singleton/evidence/types.txt#L83	singleton/evidence/types.txt#L86		singleton/MSSSingleton.lean#L36
+MSS.Cycles.sixAttainment	singleton/evidence/types.txt#L79	singleton/evidence/types.txt#L80		singleton/MSSCycles.lean#L100
+MSS.Design.Optimal.openMinimum	formalization/evidence/types.txt#L1957	formalization/evidence/types.txt#L1959		formalization/MSSUniversalOpen.lean#L89
+MSS.Design.convexAtZero	formalization/evidence/types.txt#L1914	formalization/evidence/types.txt#L1916	formalization/evidence/explicit-types.txt#L422	formalization/MSSDesignCases.lean#L118
+MSS.Design.five	formalization/evidence/types.txt#L1921	formalization/evidence/types.txt#L1931		formalization/MSSDesignCases.lean#L122
+MSS.Design.noConcaveAtZero	formalization/evidence/types.txt#L1917	formalization/evidence/types.txt#L1920	formalization/evidence/explicit-types.txt#L429	formalization/MSSDesignCases.lean#L120
+MSS.Design.openEmpty	formalization/evidence/types.txt#L1960	formalization/evidence/types.txt#L1962		formalization/MSSUniversalOpen.lean#L91
+MSS.Design.report_ext	formalization/evidence/types.txt#L1934	formalization/evidence/types.txt#L1936		formalization/MSSUniversalOpen.lean#L81
+MSS.Design.sandwich	formalization/evidence/types.txt#L1954	formalization/evidence/types.txt#L1956		formalization/MSSUniversalOpen.lean#L87
+MSS.Design.singletonEmpty	formalization/evidence/types.txt#L1901	formalization/evidence/types.txt#L1904	formalization/evidence/explicit-types.txt#L141	formalization/MSSDesignCases.lean#L112
+MSS.Design.theorem3and5	formalization/evidence/types.txt#L1909	formalization/evidence/types.txt#L1913	formalization/evidence/explicit-types.txt#L177	formalization/MSSDesignCases.lean#L116
+MSS.Design.theorem3and5Open	formalization/evidence/types.txt#L1963	formalization/evidence/types.txt#L1967	formalization/evidence/explicit-types.txt#L204	formalization/MSSUniversalOpen.lean#L93
+MSS.Design.twoEmpty	formalization/evidence/types.txt#L1905	formalization/evidence/types.txt#L1908	formalization/evidence/explicit-types.txt#L158	formalization/MSSDesignCases.lean#L114
+MSS.Design.uniqueReport	formalization/evidence/types.txt#L1937	formalization/evidence/types.txt#L1940		formalization/MSSUniversalOpen.lean#L83
+MSS.Design.universalBox	formalization/evidence/types.txt#L1941	formalization/evidence/types.txt#L1953	formalization/evidence/explicit-types.txt#L233	formalization/MSSUniversalOpen.lean#L85
+MSS.Five.fiveRaw	singleton/evidence/types.txt#L102	singleton/evidence/types.txt#L104		singleton/MSSBend.lean#L266
+MSS.Five.singletonFree	singleton/evidence/types.txt#L432	singleton/evidence/types.txt#L435		singleton/MSSFreeOne.lean#L203
+MSS.Five.sixExact	singleton/evidence/types.txt#L428	singleton/evidence/types.txt#L429		singleton/MSSRawSix.lean#L104
+MSS.Five.sixLower	singleton/evidence/types.txt#L99	singleton/evidence/types.txt#L101		singleton/MSSBend.lean#L264
+MSS.Geometric.bundleSchedule	formalization/evidence/types.txt#L1384	formalization/evidence/types.txt#L1392		formalization/MSSGeometricFloor.lean#L96
+MSS.Geometric.fitRanks	formalization/evidence/types.txt#L1356	formalization/evidence/types.txt#L1361		formalization/MSSGeometric.lean#L127
+MSS.Geometric.gapBounds	formalization/evidence/types.txt#L1371	formalization/evidence/types.txt#L1374		formalization/MSSGeometricFloor.lean#L90
+MSS.Geometric.geometricGain	formalization/evidence/types.txt#L1381	formalization/evidence/types.txt#L1383		formalization/MSSGeometricFloor.lean#L94
+MSS.Geometric.ranked	formalization/evidence/types.txt#L1350	formalization/evidence/types.txt#L1352		formalization/MSSGeometric.lean#L123
+MSS.Geometric.schedule	formalization/evidence/types.txt#L1353	formalization/evidence/types.txt#L1355		formalization/MSSGeometric.lean#L125
+MSS.Geometric.singletonSchedule	formalization/evidence/types.txt#L1362	formalization/evidence/types.txt#L1368		formalization/MSSGeometric.lean#L129
+MSS.Geometric.smallerMarginal	formalization/evidence/types.txt#L1375	formalization/evidence/types.txt#L1380		formalization/MSSGeometricFloor.lean#L92
+MSS.Incidence.coding	formalization/evidence/types.txt#L1410	formalization/evidence/types.txt#L1412		formalization/MSSLabeled.lean#L206
+MSS.Incidence.evenCount	formalization/evidence/types.txt#L1395	formalization/evidence/types.txt#L1396		formalization/MSSIncidence.lean#L59
+MSS.Incidence.evenTradeCount	formalization/evidence/types.txt#L1449	formalization/evidence/types.txt#L1451		formalization/MSSGraphLabels.lean#L257
+MSS.Incidence.evenTrades	formalization/evidence/types.txt#L1446	formalization/evidence/types.txt#L1448		formalization/MSSGraphLabels.lean#L255
+MSS.Incidence.labeledOdd	formalization/evidence/types.txt#L1416	formalization/evidence/types.txt#L1418		formalization/MSSLabeled.lean#L210
+MSS.Incidence.oddCount	formalization/evidence/types.txt#L1405	formalization/evidence/types.txt#L1407		formalization/MSSIncidence.lean#L63
+MSS.Incidence.oddRows	formalization/evidence/types.txt#L1397	formalization/evidence/types.txt#L1404		formalization/MSSIncidence.lean#L61
+MSS.Incidence.oddTradeCount	formalization/evidence/types.txt#L1442	formalization/evidence/types.txt#L1445		formalization/MSSGraphLabels.lean#L253
+MSS.Incidence.oddTrades	formalization/evidence/types.txt#L1439	formalization/evidence/types.txt#L1441		formalization/MSSGraphLabels.lean#L251
+MSS.Incidence.single_iff_extra	formalization/evidence/types.txt#L1421	formalization/evidence/types.txt#L1423		formalization/MSSGraphRows.lean#L177
+MSS.Incidence.sixRows	formalization/evidence/types.txt#L1424	formalization/evidence/types.txt#L1433		formalization/MSSGraphRows.lean#L179
+MSS.Incidence.tradeCount	formalization/evidence/types.txt#L1436	formalization/evidence/types.txt#L1438		formalization/MSSGraphLabels.lean#L249
+MSS.Incidence.uniqueEdge	formalization/evidence/types.txt#L1413	formalization/evidence/types.txt#L1415		formalization/MSSLabeled.lean#L208
+MSS.Interval.Survey.compress_iff	formalization/evidence/types.txt#L1516	formalization/evidence/types.txt#L1518		formalization/MSSIntervalRows.lean#L139
+MSS.Interval.Survey.compressedOptimum	formalization/evidence/types.txt#L1519	formalization/evidence/types.txt#L1522	formalization/evidence/explicit-types.txt#L779	formalization/MSSIntervalRows.lean#L141
+MSS.Interval.Survey.disjoint	formalization/evidence/types.txt#L1523	formalization/evidence/types.txt#L1525		formalization/MSSIntervalRows.lean#L143
+MSS.Interval.Survey.intersection	formalization/evidence/types.txt#L1510	formalization/evidence/types.txt#L1512		formalization/MSSIntervalRows.lean#L135
+MSS.Interval.Survey.overlap_iff	formalization/evidence/types.txt#L1513	formalization/evidence/types.txt#L1515		formalization/MSSIntervalRows.lean#L137
+MSS.Interval.bracket	formalization/evidence/types.txt#L1490	formalization/evidence/types.txt#L1493		formalization/MSSBisection.lean#L122
+MSS.Interval.compactProgram	formalization/evidence/types.txt#L1479	formalization/evidence/types.txt#L1481		formalization/MSSEndpointLP.lean#L137
+MSS.Interval.downward	formalization/evidence/types.txt#L925	formalization/evidence/types.txt#L927		formalization/MSSInterval.lean#L125
+MSS.Interval.endpoint_iff	formalization/evidence/types.txt#L922	formalization/evidence/types.txt#L924		formalization/MSSInterval.lean#L123
+MSS.Interval.finiteConstraints	formalization/evidence/types.txt#L1469	formalization/evidence/types.txt#L1473		formalization/MSSEndpointLP.lean#L133
+MSS.Interval.finiteVariables	formalization/evidence/types.txt#L1474	formalization/evidence/types.txt#L1478		formalization/MSSEndpointLP.lean#L135
+MSS.Interval.independent	formalization/evidence/types.txt#L928	formalization/evidence/types.txt#L931		formalization/MSSInterval.lean#L127
+MSS.Interval.optimum	formalization/evidence/types.txt#L1482	formalization/evidence/types.txt#L1484		formalization/MSSEndpointLP.lean#L139
+MSS.Interval.oracle	formalization/evidence/types.txt#L1504	formalization/evidence/types.txt#L1507		formalization/MSSBisection.lean#L126
+MSS.Interval.positiveMargin	formalization/evidence/types.txt#L1464	formalization/evidence/types.txt#L1466		formalization/MSSMargin.lean#L96
+MSS.Interval.positiveOptimum	formalization/evidence/types.txt#L1485	formalization/evidence/types.txt#L1487		formalization/MSSEndpointLP.lean#L141
+MSS.Interval.realize	formalization/evidence/types.txt#L914	formalization/evidence/types.txt#L916		formalization/MSSInterval.lean#L117
+MSS.Interval.rescale	formalization/evidence/types.txt#L917	formalization/evidence/types.txt#L919		formalization/MSSInterval.lean#L119
+MSS.Interval.retentionBisection	formalization/evidence/types.txt#L1494	formalization/evidence/types.txt#L1503	formalization/evidence/explicit-types.txt#L791	formalization/MSSBisection.lean#L124
+MSS.Interval.scaleLoss	formalization/evidence/types.txt#L920	formalization/evidence/types.txt#L921		formalization/MSSInterval.lean#L121
+MSS.Link.Arcs.free	bridge/evidence/types.txt#L163	bridge/evidence/types.txt#L166		bridge/MSSArcLink.lean#L146
+MSS.Link.Arcs.orders	bridge/evidence/types.txt#L159	bridge/evidence/types.txt#L162		bridge/MSSArcLink.lean#L144
+MSS.Link.Arcs.projected	bridge/evidence/types.txt#L169	bridge/evidence/types.txt#L172		bridge/MSSLinkedResults.lean#L157
+MSS.Link.Arcs.read	bridge/evidence/types.txt#L146	bridge/evidence/types.txt#L149		bridge/MSSArcLink.lean#L136
+MSS.Link.Arcs.size	bridge/evidence/types.txt#L150	bridge/evidence/types.txt#L152		bridge/MSSArcLink.lean#L138
+MSS.Link.Arcs.tracks	bridge/evidence/types.txt#L142	bridge/evidence/types.txt#L145		bridge/MSSArcLink.lean#L134
+MSS.Link.LinearFit.zeroOrder	bridge/evidence/types.txt#L216	bridge/evidence/types.txt#L217		bridge/MSSCycleLink.lean#L113
+MSS.Link.Numbering.classified	bridge/evidence/types.txt#L49	bridge/evidence/types.txt#L60	bridge/evidence/explicit-types.txt#L297	bridge/MSSIncidenceLink.lean#L96
+MSS.Link.Numbering.familyCount	bridge/evidence/types.txt#L61	bridge/evidence/types.txt#L66	bridge/evidence/explicit-types.txt#L432	bridge/MSSIncidenceLink.lean#L98
+MSS.Link.Numbering.inFamily	bridge/evidence/types.txt#L40	bridge/evidence/types.txt#L48		bridge/MSSIncidenceLink.lean#L94
+MSS.Link.Numbering.labels	bridge/evidence/types.txt#L2	bridge/evidence/types.txt#L14		bridge/MSSNumberLink.lean#L63
+MSS.Link.Numbering.legal	bridge/evidence/types.txt#L21	bridge/evidence/types.txt#L24		bridge/MSSEdgeLink.lean#L72
+MSS.Link.Numbering.range	bridge/evidence/types.txt#L25	bridge/evidence/types.txt#L28		bridge/MSSEdgeLink.lean#L74
+MSS.Link.Numbering.recover	bridge/evidence/types.txt#L29	bridge/evidence/types.txt#L32		bridge/MSSEdgeLink.lean#L76
+MSS.Link.Numbering.singlePay	bridge/evidence/types.txt#L17	bridge/evidence/types.txt#L20		bridge/MSSEdgeLink.lean#L70
+MSS.Link.Numbering.sources	bridge/evidence/types.txt#L33	bridge/evidence/types.txt#L37		bridge/MSSEdgeLink.lean#L78
+MSS.Link.Tracks.base_iff	bridge/evidence/types.txt#L99	bridge/evidence/types.txt#L101		bridge/MSSAnswerLink.lean#L140
+MSS.Link.Tracks.common	bridge/evidence/types.txt#L113	bridge/evidence/types.txt#L115		bridge/MSSBehaviorLink.lean#L107
+MSS.Link.Tracks.fixed	bridge/evidence/types.txt#L109	bridge/evidence/types.txt#L112		bridge/MSSBehaviorLink.lean#L105
+MSS.Link.Tracks.free	bridge/evidence/types.txt#L116	bridge/evidence/types.txt#L118		bridge/MSSBehaviorLink.lean#L109
+MSS.Link.Tracks.grid	bridge/evidence/types.txt#L92	bridge/evidence/types.txt#L94		bridge/MSSAnswerLink.lean#L136
+MSS.Link.Tracks.matrix	bridge/evidence/types.txt#L127	bridge/evidence/types.txt#L132		bridge/MSSBehaviorLink.lean#L115
+MSS.Link.Tracks.perRow	bridge/evidence/types.txt#L104	bridge/evidence/types.txt#L108		bridge/MSSBehaviorLink.lean#L103
+MSS.Link.Tracks.points_eq	bridge/evidence/types.txt#L95	bridge/evidence/types.txt#L98		bridge/MSSAnswerLink.lean#L138
+MSS.Link.Tracks.utility	bridge/evidence/types.txt#L124	bridge/evidence/types.txt#L126		bridge/MSSBehaviorLink.lean#L113
+MSS.Link.Tracks.valuation	bridge/evidence/types.txt#L119	bridge/evidence/types.txt#L123		bridge/MSSBehaviorLink.lean#L111
+MSS.Link.allDrops	bridge/evidence/types.txt#L202	bridge/evidence/types.txt#L203		bridge/MSSLinkedResults.lean#L173
+MSS.Link.assignments	bridge/evidence/types.txt#L80	bridge/evidence/types.txt#L82		bridge/MSSSignLink.lean#L90
+MSS.Link.balancedZero	bridge/evidence/types.txt#L218	bridge/evidence/types.txt#L220		bridge/MSSCycleLink.lean#L115
+MSS.Link.commonGrids	bridge/evidence/types.txt#L246	bridge/evidence/types.txt#L256	bridge/evidence/explicit-types.txt#L43	bridge/MSSPolicyLink.lean#L138
+MSS.Link.commonLower	bridge/evidence/types.txt#L264	bridge/evidence/types.txt#L267	bridge/evidence/explicit-types.txt#L257	bridge/MSSPolicyLink.lean#L144
+MSS.Link.commonZero	bridge/evidence/types.txt#L271	bridge/evidence/types.txt#L273		bridge/MSSPolicyLink.lean#L148
+MSS.Link.compatible	bridge/evidence/types.txt#L69	bridge/evidence/types.txt#L71		bridge/MSSSignLink.lean#L82
+MSS.Link.costs_eq	bridge/evidence/types.txt#L176	bridge/evidence/types.txt#L177		bridge/MSSLinkedResults.lean#L161
+MSS.Link.cycleTest	bridge/evidence/types.txt#L213	bridge/evidence/types.txt#L215	bridge/evidence/explicit-types.txt#L294	bridge/MSSCycleLink.lean#L111
+MSS.Link.discrepancies_eq	bridge/evidence/types.txt#L198	bridge/evidence/types.txt#L199		bridge/MSSLinkedResults.lean#L169
+MSS.Link.empty	bridge/evidence/types.txt#L180	bridge/evidence/types.txt#L181	bridge/evidence/explicit-types.txt#L88	bridge/MSSLinkedResults.lean#L165
+MSS.Link.fixedGrids	bridge/evidence/types.txt#L236	bridge/evidence/types.txt#L245	bridge/evidence/explicit-types.txt#L28	bridge/MSSPolicyLink.lean#L136
+MSS.Link.fixedLower	bridge/evidence/types.txt#L260	bridge/evidence/types.txt#L263	bridge/evidence/explicit-types.txt#L232	bridge/MSSPolicyLink.lean#L142
+MSS.Link.freeCosts_eq	bridge/evidence/types.txt#L204	bridge/evidence/types.txt#L205		bridge/MSSLinkedResults.lean#L175
+MSS.Link.independentGrids	bridge/evidence/types.txt#L227	bridge/evidence/types.txt#L235	bridge/evidence/explicit-types.txt#L59	bridge/MSSPolicyLink.lean#L134
+MSS.Link.independentHigher	bridge/evidence/types.txt#L274	bridge/evidence/types.txt#L276		bridge/MSSPolicyLink.lean#L150
+MSS.Link.independentLower	bridge/evidence/types.txt#L277	bridge/evidence/types.txt#L279		bridge/MSSPolicyLink.lean#L152
+MSS.Link.independentOne	bridge/evidence/types.txt#L208	bridge/evidence/types.txt#L210	bridge/evidence/explicit-types.txt#L284	bridge/MSSLinkedResults.lean#L179
+MSS.Link.independentSix	bridge/evidence/types.txt#L206	bridge/evidence/types.txt#L207	bridge/evidence/explicit-types.txt#L290	bridge/MSSLinkedResults.lean#L177
+MSS.Link.independentTwo	bridge/evidence/types.txt#L223	bridge/evidence/types.txt#L224		bridge/MSSCycleLink.lean#L119
+MSS.Link.labels	bridge/evidence/types.txt#L72	bridge/evidence/types.txt#L74		bridge/MSSSignLink.lean#L84
+MSS.Link.lists	bridge/evidence/types.txt#L83	bridge/evidence/types.txt#L84		bridge/MSSSignLink.lean#L92
+MSS.Link.minimum	bridge/evidence/types.txt#L178	bridge/evidence/types.txt#L179	bridge/evidence/explicit-types.txt#L81	bridge/MSSLinkedResults.lean#L163
+MSS.Link.openEmpty	bridge/evidence/types.txt#L304	bridge/evidence/types.txt#L305	bridge/evidence/explicit-types.txt#L225	bridge/MSSOpenLink.lean#L74
+MSS.Link.openMinimum	bridge/evidence/types.txt#L182	bridge/evidence/types.txt#L197	bridge/evidence/explicit-types.txt#L95	bridge/MSSLinkedResults.lean#L167
+MSS.Link.openSharp	bridge/evidence/types.txt#L301	bridge/evidence/types.txt#L303	bridge/evidence/explicit-types.txt#L218	bridge/MSSOpenLink.lean#L72
+MSS.Link.open_subset_exact	bridge/evidence/types.txt#L282	bridge/evidence/types.txt#L283		bridge/MSSOpenLink.lean#L68
+MSS.Link.pinned	bridge/evidence/types.txt#L77	bridge/evidence/types.txt#L79		bridge/MSSSignLink.lean#L88
+MSS.Link.rawMatrix	bridge/evidence/types.txt#L133	bridge/evidence/types.txt#L139	bridge/evidence/explicit-types.txt#L13	bridge/MSSBehaviorLink.lean#L117
+MSS.Link.records	bridge/evidence/types.txt#L87	bridge/evidence/types.txt#L91	bridge/evidence/explicit-types.txt#L1	bridge/MSSAnswerLink.lean#L134
+MSS.Link.report_spec	bridge/evidence/types.txt#L156	bridge/evidence/types.txt#L158		bridge/MSSArcLink.lean#L142
+MSS.Link.restrictGrids	bridge/evidence/types.txt#L257	bridge/evidence/types.txt#L259		bridge/MSSPolicyLink.lean#L140
+MSS.Link.sharpDiscrepancy	bridge/evidence/types.txt#L200	bridge/evidence/types.txt#L201	bridge/evidence/explicit-types.txt#L282	bridge/MSSLinkedResults.lean#L171
+MSS.Link.switches	bridge/evidence/types.txt#L75	bridge/evidence/types.txt#L76		bridge/MSSSignLink.lean#L86
+MSS.Link.theorem2	bridge/evidence/types.txt#L173	bridge/evidence/types.txt#L175	bridge/evidence/explicit-types.txt#L74	bridge/MSSLinkedResults.lean#L159
+MSS.Link.threeRaw	bridge/evidence/types.txt#L268	bridge/evidence/types.txt#L270	bridge/evidence/explicit-types.txt#L275	bridge/MSSPolicyLink.lean#L146
+MSS.Link.toArcs	bridge/evidence/types.txt#L153	bridge/evidence/types.txt#L155		bridge/MSSArcLink.lean#L140
+MSS.Link.twoLinear	bridge/evidence/types.txt#L221	bridge/evidence/types.txt#L222		bridge/MSSCycleLink.lean#L117
+MSS.Link.universalBox	bridge/evidence/types.txt#L284	bridge/evidence/types.txt#L300	bridge/evidence/explicit-types.txt#L169	bridge/MSSOpenLink.lean#L70
+MSS.OpenCosts.box_open	formalization/evidence/types.txt#L1853	formalization/evidence/types.txt#L1855		formalization/MSSOpenCosts.lean#L164
+MSS.OpenCosts.eightBox	formalization/evidence/types.txt#L1866	formalization/evidence/types.txt#L1868		formalization/MSSOpenCosts.lean#L172
+MSS.OpenCosts.fixedBox	formalization/evidence/types.txt#L1860	formalization/evidence/types.txt#L1862		formalization/MSSOpenCosts.lean#L168
+MSS.OpenCosts.fourBox	formalization/evidence/types.txt#L1863	formalization/evidence/types.txt#L1865		formalization/MSSOpenCosts.lean#L170
+MSS.OpenCosts.presented_iff	formalization/evidence/types.txt#L1856	formalization/evidence/types.txt#L1859		formalization/MSSOpenCosts.lean#L166
+MSS.OpenCosts.tableOpen	formalization/evidence/types.txt#L1873	formalization/evidence/types.txt#L1877		formalization/MSSOpenCosts.lean#L176
+MSS.OpenCosts.twoEmpty	formalization/evidence/types.txt#L1869	formalization/evidence/types.txt#L1872		formalization/MSSOpenCosts.lean#L174
+MSS.PL.Four.answers	formalization/evidence/types.txt#L324	formalization/evidence/types.txt#L326		formalization/MSSFinal.lean#L74
+MSS.PL.Four.attain	formalization/evidence/types.txt#L252	formalization/evidence/types.txt#L255		formalization/MSSFinal.lean#L34
+MSS.PL.Four.cost	formalization/evidence/types.txt#L327	formalization/evidence/types.txt#L329		formalization/MSSFinal.lean#L76
+MSS.PL.Four.diff	formalization/evidence/types.txt#L319	formalization/evidence/types.txt#L323		formalization/MSSFinal.lean#L72
+MSS.PL.Four.figure1	formalization/evidence/types.txt#L1607	formalization/evidence/types.txt#L1617		formalization/MSSSam.lean#L82
+MSS.PL.Four.normalizePair	formalization/evidence/types.txt#L1553	formalization/evidence/types.txt#L1556		formalization/MSSPairRatios.lean#L92
+MSS.PL.Four.normalizedRange	formalization/evidence/types.txt#L1560	formalization/evidence/types.txt#L1562	formalization/evidence/explicit-types.txt#L403	formalization/MSSPairRatios.lean#L96
+MSS.PL.Four.pairRatios	formalization/evidence/types.txt#L1557	formalization/evidence/types.txt#L1559		formalization/MSSPairRatios.lean#L94
+MSS.PL.Four.peak_iff	formalization/evidence/types.txt#L1017	formalization/evidence/types.txt#L1021	formalization/evidence/explicit-types.txt#L389	formalization/MSSRawFour.lean#L175
+MSS.PL.Four.proposition4	formalization/evidence/types.txt#L1022	formalization/evidence/types.txt#L1028	formalization/evidence/explicit-types.txt#L260	formalization/MSSRawFour.lean#L177
+MSS.PL.Four.ratio_endpoints	formalization/evidence/types.txt#L1034	formalization/evidence/types.txt#L1036		formalization/MSSRawFour.lean#L181
+MSS.PL.Four.realized	formalization/evidence/types.txt#L1006	formalization/evidence/types.txt#L1009		formalization/MSSRawFour.lean#L171
+MSS.PL.Four.reject_model	formalization/evidence/types.txt#L1029	formalization/evidence/types.txt#L1033		formalization/MSSRawFour.lean#L179
+MSS.PL.Four.samEndpoint	formalization/evidence/types.txt#L1601	formalization/evidence/types.txt#L1603		formalization/MSSSam.lean#L78
+MSS.PL.Four.samFloors	formalization/evidence/types.txt#L1599	formalization/evidence/types.txt#L1600		formalization/MSSSam.lean#L76
+MSS.PL.Four.samRatios	formalization/evidence/types.txt#L1604	formalization/evidence/types.txt#L1606		formalization/MSSSam.lean#L80
+MSS.PL.Four.samThird	formalization/evidence/types.txt#L1618	formalization/evidence/types.txt#L1627		formalization/MSSSam.lean#L84
+MSS.PL.Four.theorem4	formalization/evidence/types.txt#L1010	formalization/evidence/types.txt#L1016	formalization/evidence/explicit-types.txt#L349	formalization/MSSRawFour.lean#L173
+MSS.PL.Gifts.consistent	formalization/evidence/types.txt#L463	formalization/evidence/types.txt#L465		formalization/MSSFinal.lean#L150
+MSS.PL.Gifts.constructThree	formalization/evidence/types.txt#L1692	formalization/evidence/types.txt#L1695		formalization/MSSTiedTriad.lean#L193
+MSS.PL.Gifts.count	formalization/evidence/types.txt#L460	formalization/evidence/types.txt#L462		formalization/MSSFinal.lean#L148
+MSS.PL.Gifts.exclude	formalization/evidence/types.txt#L466	formalization/evidence/types.txt#L468		formalization/MSSFinal.lean#L152
+MSS.PL.Gifts.limits	formalization/evidence/types.txt#L1689	formalization/evidence/types.txt#L1691		formalization/MSSTiedTriad.lean#L191
+MSS.PL.Gifts.ne	formalization/evidence/types.txt#L457	formalization/evidence/types.txt#L459		formalization/MSSFinal.lean#L146
+MSS.PL.Gifts.questions	formalization/evidence/types.txt#L1680	formalization/evidence/types.txt#L1682		formalization/MSSTiedTriad.lean#L187
+MSS.PL.Gifts.tiedNodes	formalization/evidence/types.txt#L1683	formalization/evidence/types.txt#L1688		formalization/MSSTiedTriad.lean#L189
+MSS.PL.Gifts.triad	formalization/evidence/types.txt#L1696	formalization/evidence/types.txt#L1700		formalization/MSSTiedTriad.lean#L195
+MSS.PL.Gifts.twoGain	formalization/evidence/types.txt#L1677	formalization/evidence/types.txt#L1679		formalization/MSSTiedTriad.lean#L185
+MSS.PL.Indexed.curve	formalization/evidence/types.txt#L22	formalization/evidence/types.txt#L26		formalization/MSSIndexed.lean#L115
+MSS.PL.Loss.compose	formalization/evidence/types.txt#L1317	formalization/evidence/types.txt#L1318		formalization/MSSOrdinal.lean#L98
+MSS.PL.Realized.scale	formalization/evidence/types.txt#L1296	formalization/evidence/types.txt#L1298		formalization/MSSNormalization.lean#L88
+MSS.PL.Report.mem	formalization/evidence/types.txt#L448	formalization/evidence/types.txt#L450		formalization/MSSFinal.lean#L140
+MSS.PL.additiveBridge	formalization/evidence/types.txt#L1333	formalization/evidence/types.txt#L1335		formalization/MSSPreferences.lean#L126
+MSS.PL.additiveRealization	formalization/evidence/types.txt#L395	formalization/evidence/types.txt#L401		formalization/MSSFinal.lean#L108
+MSS.PL.additiveTest	formalization/evidence/types.txt#L1330	formalization/evidence/types.txt#L1332	formalization/evidence/explicit-types.txt#L1	formalization/MSSPreferences.lean#L124
+MSS.PL.affinePiece_continuous	formalization/evidence/types.txt#L287	formalization/evidence/types.txt#L288		formalization/MSSFinal.lean#L52
+MSS.PL.affinePiece_right	formalization/evidence/types.txt#L289	formalization/evidence/types.txt#L290		formalization/MSSFinal.lean#L54
+MSS.PL.affinePiece_strictMono	formalization/evidence/types.txt#L285	formalization/evidence/types.txt#L286		formalization/MSSFinal.lean#L50
+MSS.PL.affine_conv	formalization/evidence/types.txt#L438	formalization/evidence/types.txt#L439		formalization/MSSFinal.lean#L134
+MSS.PL.arbitraryKinks	formalization/evidence/types.txt#L850	formalization/evidence/types.txt#L868		formalization/MSSKink.lean#L121
+MSS.PL.calibrated	formalization/evidence/types.txt#L869	formalization/evidence/types.txt#L879		formalization/MSSKink.lean#L123
+MSS.PL.component_spec	formalization/evidence/types.txt#L390	formalization/evidence/types.txt#L394		formalization/MSSFinal.lean#L106
+MSS.PL.construct	formalization/evidence/types.txt#L302	formalization/evidence/types.txt#L304		formalization/MSSFinal.lean#L62
+MSS.PL.depthOne	formalization/evidence/types.txt#L244	formalization/evidence/types.txt#L246		formalization/MSSFinal.lean#L28
+MSS.PL.directions	formalization/evidence/types.txt#L315	formalization/evidence/types.txt#L318		formalization/MSSFinal.lean#L70
+MSS.PL.envelope	formalization/evidence/types.txt#L440	formalization/evidence/types.txt#L444		formalization/MSSFinal.lean#L136
+MSS.PL.exactFour	formalization/evidence/types.txt#L279	formalization/evidence/types.txt#L281		formalization/MSSFinal.lean#L46
+MSS.PL.finite_test	formalization/evidence/types.txt#L312	formalization/evidence/types.txt#L314		formalization/MSSFinal.lean#L68
+MSS.PL.fixedExact	formalization/evidence/types.txt#L469	formalization/evidence/types.txt#L471		formalization/MSSFinal.lean#L154
+MSS.PL.fixedGoods	formalization/evidence/types.txt#L366	formalization/evidence/types.txt#L368		formalization/MSSFinal.lean#L100
+MSS.PL.fixedLower	formalization/evidence/types.txt#L247	formalization/evidence/types.txt#L249		formalization/MSSFinal.lean#L30
+MSS.PL.fixedOpen	formalization/evidence/types.txt#L369	formalization/evidence/types.txt#L386		formalization/MSSFinal.lean#L102
+MSS.PL.fixed_curve	formalization/evidence/types.txt#L241	formalization/evidence/types.txt#L243		formalization/MSSFinal.lean#L26
+MSS.PL.fourGoods	formalization/evidence/types.txt#L259	formalization/evidence/types.txt#L260		formalization/MSSFinal.lean#L38
+MSS.PL.fourMinimum	formalization/evidence/types.txt#L256	formalization/evidence/types.txt#L258		formalization/MSSFinal.lean#L36
+MSS.PL.full	formalization/evidence/types.txt#L359	formalization/evidence/types.txt#L361		formalization/MSSFinal.lean#L96
+MSS.PL.goodSpecific	formalization/evidence/types.txt#L362	formalization/evidence/types.txt#L365		formalization/MSSFinal.lean#L98
+MSS.PL.implemented_iff	formalization/evidence/types.txt#L276	formalization/evidence/types.txt#L278		formalization/MSSFinal.lean#L44
+MSS.PL.inclusionOnly	formalization/evidence/types.txt#L1339	formalization/evidence/types.txt#L1341		formalization/MSSPreferences.lean#L130
+MSS.PL.interpolate_spec	formalization/evidence/types.txt#L297	formalization/evidence/types.txt#L301		formalization/MSSFinal.lean#L60
+MSS.PL.openCoordinates	formalization/evidence/types.txt#L266	formalization/evidence/types.txt#L275		formalization/MSSFinal.lean#L42
+MSS.PL.openFour	formalization/evidence/types.txt#L261	formalization/evidence/types.txt#L265		formalization/MSSFinal.lean#L40
+MSS.PL.opposed	formalization/evidence/types.txt#L1313	formalization/evidence/types.txt#L1316		formalization/MSSOrdinal.lean#L96
+MSS.PL.permitted_iff	formalization/evidence/types.txt#L451	formalization/evidence/types.txt#L453		formalization/MSSFinal.lean#L142
+MSS.PL.restrictClasses	formalization/evidence/types.txt#L1310	formalization/evidence/types.txt#L1312		formalization/MSSOrdinal.lean#L94
+MSS.PL.run_of_convex	formalization/evidence/types.txt#L305	formalization/evidence/types.txt#L308		formalization/MSSFinal.lean#L64
+MSS.PL.scaleTest	formalization/evidence/types.txt#L1299	formalization/evidence/types.txt#L1304		formalization/MSSNormalization.lean#L90
+MSS.PL.shared	formalization/evidence/types.txt#L356	formalization/evidence/types.txt#L358		formalization/MSSFinal.lean#L94
+MSS.PL.singletonRatios	formalization/evidence/types.txt#L1324	formalization/evidence/types.txt#L1327		formalization/MSSOrdinal.lean#L102
+MSS.PL.singletonTransform	formalization/evidence/types.txt#L1319	formalization/evidence/types.txt#L1323		formalization/MSSOrdinal.lean#L100
+MSS.PL.spliceAt_continuous	formalization/evidence/types.txt#L291	formalization/evidence/types.txt#L293		formalization/MSSFinal.lean#L56
+MSS.PL.spliceAt_strictMono	formalization/evidence/types.txt#L294	formalization/evidence/types.txt#L296		formalization/MSSFinal.lean#L58
+MSS.PL.strictPoints_all_gt	formalization/evidence/types.txt#L282	formalization/evidence/types.txt#L284		formalization/MSSFinal.lean#L48
+MSS.PL.strict_of_loss	formalization/evidence/types.txt#L309	formalization/evidence/types.txt#L311		formalization/MSSFinal.lean#L66
+MSS.PL.theorem1	formalization/evidence/types.txt#L1336	formalization/evidence/types.txt#L1338	formalization/evidence/explicit-types.txt#L8	formalization/MSSPreferences.lean#L128
+MSS.PL.threeLower	formalization/evidence/types.txt#L454	formalization/evidence/types.txt#L456		formalization/MSSFinal.lean#L144
+MSS.PL.twoGoods	formalization/evidence/types.txt#L250	formalization/evidence/types.txt#L251		formalization/MSSFinal.lean#L32
+MSS.PL.twoSaturation	formalization/evidence/types.txt#L387	formalization/evidence/types.txt#L389		formalization/MSSFinal.lean#L104
+MSS.PL.unbounded	formalization/evidence/types.txt#L445	formalization/evidence/types.txt#L447		formalization/MSSFinal.lean#L138
+MSS.PL.unitRows_iff	formalization/evidence/types.txt#L1305	formalization/evidence/types.txt#L1307		formalization/MSSNormalization.lean#L92
+MSS.Posted.binary_iff	formalization/evidence/types.txt#L595	formalization/evidence/types.txt#L599		formalization/MSSPosted.lean#L130
+MSS.Posted.detected	formalization/evidence/types.txt#L1178	formalization/evidence/types.txt#L1183		formalization/MSSVolume.lean#L89
+MSS.Posted.integratedShare	formalization/evidence/types.txt#L1157	formalization/evidence/types.txt#L1159		formalization/MSSVolume.lean#L81
+MSS.Posted.optimal	formalization/evidence/types.txt#L1140	formalization/evidence/types.txt#L1150		formalization/MSSPrice.lean#L77
+MSS.Posted.robustShare	formalization/evidence/types.txt#L1173	formalization/evidence/types.txt#L1177		formalization/MSSVolume.lean#L87
+MSS.Posted.simplex	formalization/evidence/types.txt#L1160	formalization/evidence/types.txt#L1170		formalization/MSSVolume.lean#L83
+MSS.Posted.slice	formalization/evidence/types.txt#L1171	formalization/evidence/types.txt#L1172		formalization/MSSVolume.lean#L85
+MSS.Posted.table	formalization/evidence/types.txt#L1151	formalization/evidence/types.txt#L1154		formalization/MSSPrice.lean#L79
+MSS.Posted.upper	formalization/evidence/types.txt#L1137	formalization/evidence/types.txt#L1139		formalization/MSSPrice.lean#L75
+MSS.Projection.System.closed	formalization/evidence/types.txt#L1459	formalization/evidence/types.txt#L1461		formalization/MSSProjection.lean#L192
+MSS.Projection.eliminate	formalization/evidence/types.txt#L1454	formalization/evidence/types.txt#L1458		formalization/MSSProjection.lean#L190
+MSS.Singleton.completion	singleton/evidence/types.txt#L45	singleton/evidence/types.txt#L48		singleton/MSSCompletion.lean#L43
+MSS.Singleton.emptyCosts	singleton/evidence/types.txt#L40	singleton/evidence/types.txt#L42		singleton/MSSBudget.lean#L93
+MSS.Singleton.fixedCompletion	singleton/evidence/types.txt#L49	singleton/evidence/types.txt#L52	singleton/evidence/explicit-types.txt#L249	singleton/MSSCompletion.lean#L45
+MSS.Singleton.fixedNegative	singleton/evidence/types.txt#L410	singleton/evidence/types.txt#L412		singleton/MSSOrderedCosts.lean#L87
+MSS.Singleton.gapMaximum	singleton/evidence/types.txt#L71	singleton/evidence/types.txt#L72		singleton/MSSGap.lean#L111
+MSS.Singleton.lowDimension	singleton/evidence/types.txt#L405	singleton/evidence/types.txt#L409	singleton/evidence/explicit-types.txt#L215	singleton/MSSOrderedCosts.lean#L85
+MSS.Singleton.lower	singleton/evidence/types.txt#L22	singleton/evidence/types.txt#L25		singleton/MSSBudget.lean#L85
+MSS.Singleton.openReports	singleton/evidence/types.txt#L26	singleton/evidence/types.txt#L33		singleton/MSSBudget.lean#L87
+MSS.Singleton.pathRealMinimum	singleton/evidence/types.txt#L356	singleton/evidence/types.txt#L358		singleton/MSSRoute.lean#L40
+MSS.Singleton.pathSubfieldMinimum	singleton/evidence/types.txt#L359	singleton/evidence/types.txt#L361		singleton/MSSRoute.lean#L42
+MSS.Singleton.physicalBox	singleton/evidence/types.txt#L386	singleton/evidence/types.txt#L388	singleton/evidence/explicit-types.txt#L240	singleton/MSSPhysical.lean#L168
+MSS.Singleton.physicalEmpty	singleton/evidence/types.txt#L393	singleton/evidence/types.txt#L395		singleton/MSSPhysical.lean#L172
+MSS.Singleton.physicalFixedLower	singleton/evidence/types.txt#L370	singleton/evidence/types.txt#L373		singleton/MSSPhysical.lean#L165
+MSS.Singleton.physicalLower	singleton/evidence/types.txt#L367	singleton/evidence/types.txt#L369		singleton/MSSPhysical.lean#L163
+MSS.Singleton.physicalMinimum	singleton/evidence/types.txt#L389	singleton/evidence/types.txt#L392	singleton/evidence/explicit-types.txt#L232	singleton/MSSPhysical.lean#L170
+MSS.Singleton.rawPointwise	singleton/evidence/types.txt#L398	singleton/evidence/types.txt#L404	singleton/evidence/explicit-types.txt#L74	singleton/MSSOrderedCosts.lean#L83
+MSS.Singleton.realBudgets	singleton/evidence/types.txt#L413	singleton/evidence/types.txt#L420	singleton/evidence/explicit-types.txt#L136	singleton/MSSOrderedCosts.lean#L89
+MSS.Singleton.realMinimum	singleton/evidence/types.txt#L34	singleton/evidence/types.txt#L36		singleton/MSSBudget.lean#L89
+MSS.Singleton.sameFit	singleton/evidence/types.txt#L55	singleton/evidence/types.txt#L60		singleton/MSSBridge.lean#L118
+MSS.Singleton.sharpOpen	singleton/evidence/types.txt#L63	singleton/evidence/types.txt#L70		singleton/MSSGap.lean#L109
+MSS.Singleton.subfieldBudgets	singleton/evidence/types.txt#L421	singleton/evidence/types.txt#L425	singleton/evidence/explicit-types.txt#L169	singleton/MSSOrderedCosts.lean#L91
+MSS.Singleton.subfieldMinimum	singleton/evidence/types.txt#L37	singleton/evidence/types.txt#L39		singleton/MSSBudget.lean#L91
+MSS.Space.adjacent	formalization/evidence/types.txt#L513	formalization/evidence/types.txt#L517		formalization/MSSSaturation.lean#L177
+MSS.Space.big	formalization/evidence/types.txt#L510	formalization/evidence/types.txt#L512		formalization/MSSSaturation.lean#L175
+MSS.Space.convexZero	formalization/evidence/types.txt#L563	formalization/evidence/types.txt#L565		formalization/MSSSaturation.lean#L205
+MSS.Space.endogenous	formalization/evidence/types.txt#L560	formalization/evidence/types.txt#L562		formalization/MSSSaturation.lean#L203
+MSS.Space.finiteMenu	formalization/evidence/types.txt#L568	formalization/evidence/types.txt#L576		formalization/MSSFiniteMenu.lean#L46
+MSS.Space.free_of_fixed	formalization/evidence/types.txt#L548	formalization/evidence/types.txt#L550		formalization/MSSSaturation.lean#L195
+MSS.Space.incMono	formalization/evidence/types.txt#L528	formalization/evidence/types.txt#L530		formalization/MSSSaturation.lean#L183
+MSS.Space.increasing	formalization/evidence/types.txt#L508	formalization/evidence/types.txt#L509		formalization/MSSSaturation.lean#L173
+MSS.Space.noSingle	formalization/evidence/types.txt#L491	formalization/evidence/types.txt#L499		formalization/MSSSaturation.lean#L167
+MSS.Space.noZero	formalization/evidence/types.txt#L500	formalization/evidence/types.txt#L505		formalization/MSSSaturation.lean#L169
+MSS.Space.positiveFloor	formalization/evidence/types.txt#L557	formalization/evidence/types.txt#L559		formalization/MSSSaturation.lean#L201
+MSS.Space.run	formalization/evidence/types.txt#L518	formalization/evidence/types.txt#L523		formalization/MSSSaturation.lean#L179
+MSS.Space.simultaneous	formalization/evidence/types.txt#L537	formalization/evidence/types.txt#L541		formalization/MSSSaturation.lean#L189
+MSS.Space.singleBoth	formalization/evidence/types.txt#L551	formalization/evidence/types.txt#L553		formalization/MSSSaturation.lean#L197
+MSS.Space.singleton	formalization/evidence/types.txt#L542	formalization/evidence/types.txt#L544		formalization/MSSSaturation.lean#L191
+MSS.Space.submodular	formalization/evidence/types.txt#L531	formalization/evidence/types.txt#L533		formalization/MSSSaturation.lean#L185
+MSS.Space.test	formalization/evidence/types.txt#L524	formalization/evidence/types.txt#L527		formalization/MSSSaturation.lean#L181
+MSS.Space.weaken	formalization/evidence/types.txt#L534	formalization/evidence/types.txt#L536		formalization/MSSSaturation.lean#L187
+MSS.Space.zero	formalization/evidence/types.txt#L506	formalization/evidence/types.txt#L507		formalization/MSSSaturation.lean#L171
+MSS.Space.zeroConcave	formalization/evidence/types.txt#L545	formalization/evidence/types.txt#L547		formalization/MSSSaturation.lean#L193
+MSS.Space.zeroSaturation	formalization/evidence/types.txt#L554	formalization/evidence/types.txt#L556	formalization/evidence/explicit-types.txt#L415	formalization/MSSSaturation.lean#L199
+MSS.Tables.Conflict.essential	singleton/evidence/types.txt#L460	singleton/evidence/types.txt#L464	singleton/evidence/explicit-types.txt#L262	singleton/MSSStartConflict.lean#L107
+MSS.Tables.Conflict.impossible	singleton/evidence/types.txt#L453	singleton/evidence/types.txt#L455	singleton/evidence/explicit-types.txt#L464	singleton/MSSStartConflict.lean#L103
+MSS.Tables.Conflict.wholeFit	singleton/evidence/types.txt#L456	singleton/evidence/types.txt#L459	singleton/evidence/explicit-types.txt#L473	singleton/MSSStartConflict.lean#L105
+MSS.Tables.Nine.calibration	singleton/evidence/types.txt#L467	singleton/evidence/types.txt#L471		singleton/MSSTableNine.lean#L170
+MSS.Tables.Nine.fullSupport	singleton/evidence/types.txt#L486	singleton/evidence/types.txt#L487		singleton/MSSTableNine.lean#L178
+MSS.Tables.Nine.lower	singleton/evidence/types.txt#L492	singleton/evidence/types.txt#L495	singleton/evidence/explicit-types.txt#L481	singleton/MSSTableNine.lean#L182
+MSS.Tables.Nine.minima	singleton/evidence/types.txt#L500	singleton/evidence/types.txt#L504	singleton/evidence/explicit-types.txt#L316	singleton/MSSTableNine.lean#L186
+MSS.Tables.Nine.preserves	singleton/evidence/types.txt#L479	singleton/evidence/types.txt#L483	singleton/evidence/explicit-types.txt#L492	singleton/MSSTableNine.lean#L174
+MSS.Tables.Nine.readings	singleton/evidence/types.txt#L472	singleton/evidence/types.txt#L478		singleton/MSSTableNine.lean#L172
+MSS.Tables.Nine.shortFit	singleton/evidence/types.txt#L488	singleton/evidence/types.txt#L491	singleton/evidence/explicit-types.txt#L513	singleton/MSSTableNine.lean#L180
+MSS.Tables.Nine.size	singleton/evidence/types.txt#L484	singleton/evidence/types.txt#L485		singleton/MSSTableNine.lean#L176
+MSS.Tables.Nine.wholeFit	singleton/evidence/types.txt#L496	singleton/evidence/types.txt#L499	singleton/evidence/explicit-types.txt#L521	singleton/MSSTableNine.lean#L184
+MSS.Tables.Ordered.columns	singleton/evidence/types.txt#L438	singleton/evidence/types.txt#L442	singleton/evidence/explicit-types.txt#L529	singleton/MSSColumns.lean#L86
+MSS.Tables.Six.fullSupport	singleton/evidence/types.txt#L520	singleton/evidence/types.txt#L521		singleton/MSSTableSix.lean#L155
+MSS.Tables.Six.lower	singleton/evidence/types.txt#L526	singleton/evidence/types.txt#L529	singleton/evidence/explicit-types.txt#L539	singleton/MSSTableSix.lean#L159
+MSS.Tables.Six.minima	singleton/evidence/types.txt#L534	singleton/evidence/types.txt#L538	singleton/evidence/explicit-types.txt#L290	singleton/MSSTableSix.lean#L163
+MSS.Tables.Six.preserves	singleton/evidence/types.txt#L513	singleton/evidence/types.txt#L517	singleton/evidence/explicit-types.txt#L550	singleton/MSSTableSix.lean#L151
+MSS.Tables.Six.readings	singleton/evidence/types.txt#L507	singleton/evidence/types.txt#L512		singleton/MSSTableSix.lean#L149
+MSS.Tables.Six.shortFit	singleton/evidence/types.txt#L522	singleton/evidence/types.txt#L525	singleton/evidence/explicit-types.txt#L571	singleton/MSSTableSix.lean#L157
+MSS.Tables.Six.size	singleton/evidence/types.txt#L518	singleton/evidence/types.txt#L519		singleton/MSSTableSix.lean#L153
+MSS.Tables.Six.wholeFit	singleton/evidence/types.txt#L530	singleton/evidence/types.txt#L533	singleton/evidence/explicit-types.txt#L579	singleton/MSSTableSix.lean#L161
+MSS.Tables.exactCompletion	singleton/evidence/types.txt#L443	singleton/evidence/types.txt#L450	singleton/evidence/explicit-types.txt#L587	singleton/MSSColumns.lean#L88
+MSS.Three.Correspond.behavior	formalization/evidence/types.txt#L727	formalization/evidence/types.txt#L729		formalization/MSSRawThree.lean#L250
+MSS.Three.Correspond.cost	formalization/evidence/types.txt#L720	formalization/evidence/types.txt#L722		formalization/MSSRawThree.lean#L246
+MSS.Three.Correspond.matches	formalization/evidence/types.txt#L723	formalization/evidence/types.txt#L726		formalization/MSSRawThree.lean#L248
+MSS.Three.Data.raw_spec	formalization/evidence/types.txt#L718	formalization/evidence/types.txt#L719		formalization/MSSRawThree.lean#L244
+MSS.Three.Row.adapt	formalization/evidence/types.txt#L409	formalization/evidence/types.txt#L411		formalization/MSSFinal.lean#L116
+MSS.Three.Row.count	formalization/evidence/types.txt#L415	formalization/evidence/types.txt#L416		formalization/MSSFinal.lean#L120
+MSS.Three.Row.short	formalization/evidence/types.txt#L412	formalization/evidence/types.txt#L414		formalization/MSSFinal.lean#L118
+MSS.Three.Row.small	formalization/evidence/types.txt#L417	formalization/evidence/types.txt#L419		formalization/MSSFinal.lean#L122
+MSS.Three.Same.swap	formalization/evidence/types.txt#L404	formalization/evidence/types.txt#L405		formalization/MSSFinal.lean#L112
+MSS.Three.Same.tie	formalization/evidence/types.txt#L402	formalization/evidence/types.txt#L403		formalization/MSSFinal.lean#L110
+MSS.Three.Same.trans	formalization/evidence/types.txt#L406	formalization/evidence/types.txt#L408		formalization/MSSFinal.lean#L114
+MSS.Three.Solved.rot	formalization/evidence/types.txt#L433	formalization/evidence/types.txt#L434		formalization/MSSFinal.lean#L130
+MSS.Three.additiveRow	formalization/evidence/types.txt#L1709	formalization/evidence/types.txt#L1712		formalization/MSSRowRatios.lean#L101
+MSS.Three.bridge	formalization/evidence/types.txt#L203	formalization/evidence/types.txt#L205		formalization/MSSFinal.lean#L14
+MSS.Three.bundle	formalization/evidence/types.txt#L348	formalization/evidence/types.txt#L350		formalization/MSSFinal.lean#L88
+MSS.Three.commonPrizes	formalization/evidence/types.txt#L1565	formalization/evidence/types.txt#L1582		formalization/MSSEightWitness.lean#L117
+MSS.Three.encode_spec	formalization/evidence/types.txt#L716	formalization/evidence/types.txt#L717		formalization/MSSRawThree.lean#L242
+MSS.Three.equivalence	formalization/evidence/types.txt#L206	formalization/evidence/types.txt#L208		formalization/MSSFinal.lean#L16
+MSS.Three.exactBehavior	formalization/evidence/types.txt#L209	formalization/evidence/types.txt#L211		formalization/MSSFinal.lean#L18
+MSS.Three.gainBounds	formalization/evidence/types.txt#L1717	formalization/evidence/types.txt#L1721		formalization/MSSRowRatios.lean#L105
+MSS.Three.implement	formalization/evidence/types.txt#L351	formalization/evidence/types.txt#L353		formalization/MSSFinal.lean#L90
+MSS.Three.lower	formalization/evidence/types.txt#L354	formalization/evidence/types.txt#L355		formalization/MSSFinal.lean#L92
+MSS.Three.minimum	formalization/evidence/types.txt#L239	formalization/evidence/types.txt#L240		formalization/MSSFinal.lean#L24
+MSS.Three.openBehavior	formalization/evidence/types.txt#L212	formalization/evidence/types.txt#L223		formalization/MSSFinal.lean#L20
+MSS.Three.openEight	formalization/evidence/types.txt#L224	formalization/evidence/types.txt#L238		formalization/MSSFinal.lean#L22
+MSS.Three.proportional	formalization/evidence/types.txt#L420	formalization/evidence/types.txt#L425		formalization/MSSFinal.lean#L124
+MSS.Three.ratioBounds	formalization/evidence/types.txt#L1706	formalization/evidence/types.txt#L1708		formalization/MSSRowRatios.lean#L99
+MSS.Three.rawEight	formalization/evidence/types.txt#L730	formalization/evidence/types.txt#L732		formalization/MSSRawThree.lean#L252
+MSS.Three.rawOpenEight	formalization/evidence/types.txt#L733	formalization/evidence/types.txt#L744		formalization/MSSRawThree.lean#L254
+MSS.Three.retentionBounds	formalization/evidence/types.txt#L1713	formalization/evidence/types.txt#L1716		formalization/MSSRowRatios.lean#L103
+MSS.Three.rowConstruct	formalization/evidence/types.txt#L430	formalization/evidence/types.txt#L432		formalization/MSSFinal.lean#L128
+MSS.Three.rowNecessary	formalization/evidence/types.txt#L200	formalization/evidence/types.txt#L202		formalization/MSSFinal.lean#L12
+MSS.Three.seven	formalization/evidence/types.txt#L435	formalization/evidence/types.txt#L437		formalization/MSSFinal.lean#L132
+MSS.Three.threeSlopes	formalization/evidence/types.txt#L1703	formalization/evidence/types.txt#L1705		formalization/MSSRowRatios.lean#L97
+MSS.Three.triple	formalization/evidence/types.txt#L426	formalization/evidence/types.txt#L429		formalization/MSSFinal.lean#L126
+MSS.Three.unitPos	formalization/evidence/types.txt#L346	formalization/evidence/types.txt#L347		formalization/MSSFinal.lean#L86
+MSS.ThreeEdges.atMostThree	singleton/evidence/types.txt#L207	singleton/evidence/types.txt#L210		singleton/MSSFieldThree.lean#L143
+MSS.ThreeEdges.count	singleton/evidence/types.txt#L213	singleton/evidence/types.txt#L215		singleton/MSSUnconditional.lean#L135
+MSS.ThreeEdges.fromLines	singleton/evidence/types.txt#L226	singleton/evidence/types.txt#L231		singleton/MSSUnconditional.lean#L143
+MSS.ThreeEdges.linearSecants	singleton/evidence/types.txt#L222	singleton/evidence/types.txt#L225		singleton/MSSUnconditional.lean#L141
+MSS.ThreeEdges.observed	singleton/evidence/types.txt#L216	singleton/evidence/types.txt#L218		singleton/MSSUnconditional.lean#L137
+MSS.ThreeEdges.unconditional	singleton/evidence/types.txt#L232	singleton/evidence/types.txt#L234	singleton/evidence/explicit-types.txt#L52	singleton/MSSUnconditional.lean#L145
+MSS.ThreeEdges.unique	singleton/evidence/types.txt#L219	singleton/evidence/types.txt#L221		singleton/MSSUnconditional.lean#L139
+MSS.Unit.additive	formalization/evidence/types.txt#L702	formalization/evidence/types.txt#L710		formalization/MSSUnitReport.lean#L85
+MSS.Unit.augment	formalization/evidence/types.txt#L711	formalization/evidence/types.txt#L713		formalization/MSSUnitReport.lean#L87
+MSS.Unit.forceEqual	formalization/evidence/types.txt#L950	formalization/evidence/types.txt#L952		formalization/MSSNextAudit.lean#L29
+MSS.Unit.forceStrict	formalization/evidence/types.txt#L947	formalization/evidence/types.txt#L949		formalization/MSSNextAudit.lean#L27
+MSS.Unit.identified	formalization/evidence/types.txt#L631	formalization/evidence/types.txt#L640		formalization/MSSUnit.lean#L101
+MSS.Unit.incomparable	formalization/evidence/types.txt#L641	formalization/evidence/types.txt#L647		formalization/MSSUnit.lean#L103
+MSS.Unit.proposition1	formalization/evidence/types.txt#L1836	formalization/evidence/types.txt#L1850	formalization/evidence/explicit-types.txt#L19	formalization/MSSUnitUtility.lean#L81
+MSS.Unit.quotientPath	formalization/evidence/types.txt#L1826	formalization/evidence/types.txt#L1830		formalization/MSSQuotientPath.lean#L51
+MSS.Unit.reportIdentification	formalization/evidence/types.txt#L692	formalization/evidence/types.txt#L701		formalization/MSSUnitReport.lean#L83
+MSS.Unit.strictThree	formalization/evidence/types.txt#L844	formalization/evidence/types.txt#L847		formalization/MSSUnitCount.lean#L71
+MSS.Unit.threeExact	formalization/evidence/types.txt#L882	formalization/evidence/types.txt#L892		formalization/MSSUnitExact.lean#L69
+MSS.Unit.threeLower	formalization/evidence/types.txt#L837	formalization/evidence/types.txt#L843		formalization/MSSUnitCount.lean#L69
+MSS.Unit.values_iff	formalization/evidence/types.txt#L1833	formalization/evidence/types.txt#L1835		formalization/MSSUnitUtility.lean#L79
+MSS.Utility.affineIn	formalization/evidence/types.txt#L1540	formalization/evidence/types.txt#L1544		formalization/MSSMultilinear.lean#L123
+MSS.Utility.at_trade	formalization/evidence/types.txt#L478	formalization/evidence/types.txt#L481		formalization/MSSFinal.lean#L160
+MSS.Utility.continuous_U	formalization/evidence/types.txt#L472	formalization/evidence/types.txt#L474		formalization/MSSFinal.lean#L156
+MSS.Utility.expectation	formalization/evidence/types.txt#L1528	formalization/evidence/types.txt#L1530		formalization/MSSMultilinear.lean#L115
+MSS.Utility.expectedMarginal	formalization/evidence/types.txt#L1537	formalization/evidence/types.txt#L1539		formalization/MSSMultilinear.lean#L121
+MSS.Utility.implementation	formalization/evidence/types.txt#L482	formalization/evidence/types.txt#L488		formalization/MSSFinal.lean#L162
+MSS.Utility.mix_cont	formalization/evidence/types.txt#L340	formalization/evidence/types.txt#L342		formalization/MSSFinal.lean#L82
+MSS.Utility.mix_insert	formalization/evidence/types.txt#L330	formalization/evidence/types.txt#L333		formalization/MSSFinal.lean#L78
+MSS.Utility.mix_order	formalization/evidence/types.txt#L334	formalization/evidence/types.txt#L339		formalization/MSSFinal.lean#L80
+MSS.Utility.positivePartial	formalization/evidence/types.txt#L1545	formalization/evidence/types.txt#L1550		formalization/MSSMultilinear.lean#L125
+MSS.Utility.strict_U	formalization/evidence/types.txt#L475	formalization/evidence/types.txt#L477		formalization/MSSFinal.lean#L158
+MSS.Utility.totalMass	formalization/evidence/types.txt#L1534	formalization/evidence/types.txt#L1536		formalization/MSSMultilinear.lean#L119
+MSS.Utility.vertex	formalization/evidence/types.txt#L343	formalization/evidence/types.txt#L345		formalization/MSSFinal.lean#L84
+MSS.Utility.weight_nonneg	formalization/evidence/types.txt#L1531	formalization/evidence/types.txt#L1533		formalization/MSSMultilinear.lean#L117
+MSS.Variation.Repeated.Goods.budget_iff	formalization/evidence/types.txt#L1884	formalization/evidence/types.txt#L1887		formalization/MSSRawMenu.lean#L223
+MSS.Variation.Repeated.Goods.proposition5	formalization/evidence/types.txt#L1995	formalization/evidence/types.txt#L2003	formalization/evidence/explicit-types.txt#L295	formalization/MSSVariationMinimum.lean#L95
+MSS.Variation.Repeated.Goods.questions	formalization/evidence/types.txt#L1880	formalization/evidence/types.txt#L1883		formalization/MSSRawMenu.lean#L221
+MSS.Variation.Repeated.Goods.rawMinimum	formalization/evidence/types.txt#L1888	formalization/evidence/types.txt#L1893		formalization/MSSRawMenu.lean#L225
+MSS.Variation.Repeated.forceRaw	formalization/evidence/types.txt#L1894	formalization/evidence/types.txt#L1898		formalization/MSSRawMenu.lean#L227
+MSS.Variation.Repeated.forceTurns	formalization/evidence/types.txt#L961	formalization/evidence/types.txt#L966		formalization/MSSTurnDesign.lean#L63
+MSS.Variation.Repeated.forceV	formalization/evidence/types.txt#L2004	formalization/evidence/types.txt#L2008	formalization/evidence/explicit-types.txt#L328	formalization/MSSVariationMinimum.lean#L97
+MSS.Variation.Repeated.lower	formalization/evidence/types.txt#L895	formalization/evidence/types.txt#L901		formalization/MSSRepeated.lean#L82
+MSS.Variation.Repeated.menuMinimum	formalization/evidence/types.txt#L955	formalization/evidence/types.txt#L958		formalization/MSSRepeatedMenu.lean#L51
+MSS.Variation.Repeated.minimum	formalization/evidence/types.txt#L934	formalization/evidence/types.txt#L937		formalization/MSSNextAudit.lean#L21
+MSS.Variation.Repeated.witness	formalization/evidence/types.txt#L904	formalization/evidence/types.txt#L911		formalization/MSSRepeatedWitness.lean#L79
+MSS.Variation.V_eq	formalization/evidence/types.txt#L1973	formalization/evidence/types.txt#L1974		formalization/MSSVariationValues.lean#L124
+MSS.Variation.V_le	formalization/evidence/types.txt#L1970	formalization/evidence/types.txt#L1972		formalization/MSSVariationValues.lean#L122
+MSS.Variation.V_zero	formalization/evidence/types.txt#L1986	formalization/evidence/types.txt#L1987		formalization/MSSVariationMinimum.lean#L89
+MSS.Variation.allGrid	formalization/evidence/types.txt#L773	formalization/evidence/types.txt#L785		formalization/MSSGlobal.lean#L182
+MSS.Variation.assignedAll	formalization/evidence/types.txt#L1760	formalization/evidence/types.txt#L1763		formalization/MSSAssigned.lean#L159
+MSS.Variation.averages	formalization/evidence/types.txt#L683	formalization/evidence/types.txt#L684	formalization/evidence/explicit-types.txt#L770	formalization/MSSBlocks.lean#L93
+MSS.Variation.avg_between	formalization/evidence/types.txt#L674	formalization/evidence/types.txt#L676		formalization/MSSBlocks.lean#L87
+MSS.Variation.blocks_prefix	formalization/evidence/types.txt#L680	formalization/evidence/types.txt#L682		formalization/MSSBlocks.lean#L91
+MSS.Variation.capAtOne	formalization/evidence/types.txt#L1988	formalization/evidence/types.txt#L1990		formalization/MSSVariationMinimum.lean#L91
+MSS.Variation.cap_iff	formalization/evidence/types.txt#L819	formalization/evidence/types.txt#L821		formalization/MSSReportTurns.lean#L68
+MSS.Variation.checked_free	formalization/evidence/types.txt#L1773	formalization/evidence/types.txt#L1775		formalization/MSSSignGrid.lean#L108
+MSS.Variation.checked_iff	formalization/evidence/types.txt#L1770	formalization/evidence/types.txt#L1772		formalization/MSSSignGrid.lean#L106
+MSS.Variation.coarse	formalization/evidence/types.txt#L687	formalization/evidence/types.txt#L689		formalization/MSSGrid.lean#L56
+MSS.Variation.commonGrid	formalization/evidence/types.txt#L938	formalization/evidence/types.txt#L940		formalization/MSSNextAudit.lean#L23
+MSS.Variation.compress	formalization/evidence/types.txt#L677	formalization/evidence/types.txt#L679		formalization/MSSBlocks.lean#L89
+MSS.Variation.count_sub	formalization/evidence/types.txt#L653	formalization/evidence/types.txt#L655		formalization/MSSBlocks.lean#L73
+MSS.Variation.depthCap	formalization/evidence/types.txt#L988	formalization/evidence/types.txt#L991		formalization/MSSShortRows.lean#L153
+MSS.Variation.erase	formalization/evidence/types.txt#L658	formalization/evidence/types.txt#L660		formalization/MSSBlocks.lean#L77
+MSS.Variation.exactTurns	formalization/evidence/types.txt#L767	formalization/evidence/types.txt#L770		formalization/MSSTurns.lean#L85
+MSS.Variation.exactV	formalization/evidence/types.txt#L1981	formalization/evidence/types.txt#L1983	formalization/evidence/explicit-types.txt#L772	formalization/MSSVariationValues.lean#L130
+MSS.Variation.fixedSigns_iff	formalization/evidence/types.txt#L1756	formalization/evidence/types.txt#L1759		formalization/MSSAssigned.lean#L157
+MSS.Variation.fourCap	formalization/evidence/types.txt#L998	formalization/evidence/types.txt#L1000		formalization/MSSShortRows.lean#L159
+MSS.Variation.fourCurve	formalization/evidence/types.txt#L969	formalization/evidence/types.txt#L980		formalization/MSSFourCurve.lean#L48
+MSS.Variation.freeGrid	formalization/evidence/types.txt#L786	formalization/evidence/types.txt#L796		formalization/MSSGlobal.lean#L237
+MSS.Variation.freeSigns_iff	formalization/evidence/types.txt#L1754	formalization/evidence/types.txt#L1755		formalization/MSSAssigned.lean#L155
+MSS.Variation.goodSpecificTurns	formalization/evidence/types.txt#L1001	formalization/evidence/types.txt#L1003		formalization/MSSShortRows.lean#L161
+MSS.Variation.identicalBudgets	formalization/evidence/types.txt#L822	formalization/evidence/types.txt#L824		formalization/MSSReportTurns.lean#L70
+MSS.Variation.jump	formalization/evidence/types.txt#L650	formalization/evidence/types.txt#L652		formalization/MSSBlocks.lean#L71
+MSS.Variation.lastSecant	formalization/evidence/types.txt#L1801	formalization/evidence/types.txt#L1810		formalization/MSSTailExample.lean#L54
+MSS.Variation.leastV_of_cap	formalization/evidence/types.txt#L1991	formalization/evidence/types.txt#L1994		formalization/MSSVariationMinimum.lean#L93
+MSS.Variation.liftObservation	formalization/evidence/types.txt#L1975	formalization/evidence/types.txt#L1977		formalization/MSSVariationValues.lean#L126
+MSS.Variation.linearTailFails	formalization/evidence/types.txt#L1821	formalization/evidence/types.txt#L1823		formalization/MSSTailExample.lean#L60
+MSS.Variation.mass_pos	formalization/evidence/types.txt#L672	formalization/evidence/types.txt#L673		formalization/MSSBlocks.lean#L85
+MSS.Variation.merge	formalization/evidence/types.txt#L669	formalization/evidence/types.txt#L671		formalization/MSSBlocks.lean#L83
+MSS.Variation.oneObserved	formalization/evidence/types.txt#L1811	formalization/evidence/types.txt#L1813		formalization/MSSTailExample.lean#L56
+MSS.Variation.proposition2	formalization/evidence/types.txt#L1776	formalization/evidence/types.txt#L1787	formalization/evidence/explicit-types.txt#L64	formalization/MSSSignGrid.lean#L110
+MSS.Variation.proposition2Free	formalization/evidence/types.txt#L1788	formalization/evidence/types.txt#L1798	formalization/evidence/explicit-types.txt#L88	formalization/MSSSignGrid.lean#L112
+MSS.Variation.refineEdge	formalization/evidence/types.txt#L665	formalization/evidence/types.txt#L668		formalization/MSSBlocks.lean#L81
+MSS.Variation.refinedProfile	formalization/evidence/types.txt#L941	formalization/evidence/types.txt#L946		formalization/MSSNextAudit.lean#L25
+MSS.Variation.reportGrid	formalization/evidence/types.txt#L827	formalization/evidence/types.txt#L834		formalization/MSSReportGrid.lean#L75
+MSS.Variation.reportTurns	formalization/evidence/types.txt#L810	formalization/evidence/types.txt#L818		formalization/MSSReportTurns.lean#L66
+MSS.Variation.sampleUtility	formalization/evidence/types.txt#L1978	formalization/evidence/types.txt#L1980		formalization/MSSVariationValues.lean#L128
+MSS.Variation.sharedGrid	formalization/evidence/types.txt#L797	formalization/evidence/types.txt#L801		formalization/MSSGlobal.lean#L239
+MSS.Variation.shortCap	formalization/evidence/types.txt#L992	formalization/evidence/types.txt#L994		formalization/MSSShortRows.lean#L155
+MSS.Variation.splitEdge	formalization/evidence/types.txt#L661	formalization/evidence/types.txt#L664		formalization/MSSBlocks.lean#L79
+MSS.Variation.terminal_eq	formalization/evidence/types.txt#L1764	formalization/evidence/types.txt#L1767		formalization/MSSAssigned.lean#L161
+MSS.Variation.threeCap	formalization/evidence/types.txt#L995	formalization/evidence/types.txt#L997		formalization/MSSShortRows.lean#L157
+MSS.Variation.triangle	formalization/evidence/types.txt#L656	formalization/evidence/types.txt#L657		formalization/MSSBlocks.lean#L75
+MSS.Variation.turns_length	formalization/evidence/types.txt#L983	formalization/evidence/types.txt#L984		formalization/MSSShortRows.lean#L149
+MSS.Variation.twoOnHalfLine	formalization/evidence/types.txt#L1814	formalization/evidence/types.txt#L1820		formalization/MSSTailExample.lean#L58
+MSS.Variation.zeroCap	formalization/evidence/types.txt#L985	formalization/evidence/types.txt#L987		formalization/MSSShortRows.lean#L151
+MSS.Variation.zeroVariation	formalization/evidence/types.txt#L804	formalization/evidence/types.txt#L807		formalization/MSSZeroVariation.lean#L117
+MSS.Volume.bestCoverage	formalization/evidence/types.txt#L1216	formalization/evidence/types.txt#L1218		formalization/MSSCoverage.lean#L51
+MSS.Volume.binaryShare	formalization/evidence/types.txt#L1206	formalization/evidence/types.txt#L1210		formalization/MSSBinaryVolume.lean#L85
+MSS.Volume.breakpoint	formalization/evidence/types.txt#L1271	formalization/evidence/types.txt#L1272		formalization/MSSFigures.lean#L86
+MSS.Volume.corollary1	formalization/evidence/types.txt#L1224	formalization/evidence/types.txt#L1227	formalization/evidence/explicit-types.txt#L444	formalization/MSSRawVolume.lean#L161
+MSS.Volume.corollary2	formalization/evidence/types.txt#L1200	formalization/evidence/types.txt#L1203		formalization/MSSRobustVolume.lean#L108
+MSS.Volume.denominator	formalization/evidence/types.txt#L1186	formalization/evidence/types.txt#L1187		formalization/MSSSections.lean#L108
+MSS.Volume.figure2	formalization/evidence/types.txt#L1273	formalization/evidence/types.txt#L1277		formalization/MSSFigures.lean#L88
+MSS.Volume.fullCorollary2	formalization/evidence/types.txt#L1190	formalization/evidence/types.txt#L1194		formalization/MSSRobustVolume.lean#L104
+MSS.Volume.halfConcave	formalization/evidence/types.txt#L1282	formalization/evidence/types.txt#L1284		formalization/MSSFigures.lean#L92
+MSS.Volume.positiveShare	formalization/evidence/types.txt#L1239	formalization/evidence/types.txt#L1245		formalization/MSSRawVolume.lean#L167
+MSS.Volume.proposition6	formalization/evidence/types.txt#L1213	formalization/evidence/types.txt#L1215		formalization/MSSCoverage.lean#L49
+MSS.Volume.rawCorollary2	formalization/evidence/types.txt#L1233	formalization/evidence/types.txt#L1238	formalization/evidence/explicit-types.txt#L463	formalization/MSSRawVolume.lean#L165
+MSS.Volume.rawProposition6	formalization/evidence/types.txt#L1250	formalization/evidence/types.txt#L1268	formalization/evidence/explicit-types.txt#L637	formalization/MSSRawVolume.lean#L171
+MSS.Volume.refineLast	formalization/evidence/types.txt#L1278	formalization/evidence/types.txt#L1281		formalization/MSSFigures.lean#L90
+MSS.Volume.revealed_eq	formalization/evidence/types.txt#L1246	formalization/evidence/types.txt#L1249		formalization/MSSRawVolume.lean#L169
+MSS.Volume.robustVolume	formalization/evidence/types.txt#L1195	formalization/evidence/types.txt#L1199		formalization/MSSRobustVolume.lean#L106
+MSS.Volume.samTolerance	formalization/evidence/types.txt#L1228	formalization/evidence/types.txt#L1232		formalization/MSSRawVolume.lean#L163
+MSS.Volume.sharesAt	formalization/evidence/types.txt#L1285	formalization/evidence/types.txt#L1288		formalization/MSSFigures.lean#L94
+MSS.Volume.table4	formalization/evidence/types.txt#L1219	formalization/evidence/types.txt#L1221		formalization/MSSCoverage.lean#L53
+MSS.Volume.table4Prices	formalization/evidence/types.txt#L1289	formalization/evidence/types.txt#L1293		formalization/MSSFigures.lean#L96
+MSS.additive_iff	formalization/evidence/types.txt#L130	formalization/evidence/types.txt#L155		formalization/MSSAudit.lean#L17
+MSS.corner	formalization/evidence/types.txt#L11	formalization/evidence/types.txt#L14		formalization/MSS.lean#L91
+MSS.curvatureFloor	formalization/evidence/types.txt#L1342	formalization/evidence/types.txt#L1344		formalization/MSSPreferences.lean#L132
+MSS.curvatureRange	formalization/evidence/types.txt#L1345	formalization/evidence/types.txt#L1347		formalization/MSSPreferences.lean#L134
+MSS.cutoff	formalization/evidence/types.txt#L579	formalization/evidence/types.txt#L584		formalization/MSSRetention.lean#L74
+MSS.eight	formalization/evidence/types.txt#L144	formalization/evidence/types.txt#L160		formalization/MSSAudit.lean#L22
+MSS.eight_conflict	formalization/evidence/types.txt#L13	formalization/evidence/types.txt#L15		formalization/MSS.lean#L92
+MSS.forced_peak	formalization/evidence/types.txt#L132	formalization/evidence/types.txt#L156		formalization/MSSAudit.lean#L18
+MSS.four	formalization/evidence/types.txt#L127	formalization/evidence/types.txt#L154		formalization/MSSAudit.lean#L16
+MSS.fourth_iff	formalization/evidence/types.txt#L589	formalization/evidence/types.txt#L592		formalization/MSSRetention.lean#L78
+MSS.gap_inverse	formalization/evidence/types.txt#L8	formalization/evidence/types.txt#L19		formalization/MSS.lean#L90
+MSS.joint	formalization/evidence/types.txt#L137	formalization/evidence/types.txt#L158		formalization/MSSAudit.lean#L20
+MSS.key	formalization/evidence/types.txt#L122	formalization/evidence/types.txt#L152		formalization/MSSAudit.lean#L14
+MSS.levels	formalization/evidence/types.txt#L119	formalization/evidence/types.txt#L151		formalization/MSSAudit.lean#L13
+MSS.necessary	formalization/evidence/types.txt#L4	formalization/evidence/types.txt#L17		formalization/MSS.lean#L88
+MSS.offer_gain	formalization/evidence/types.txt#L117	formalization/evidence/types.txt#L150		formalization/MSSAudit.lean#L12
+MSS.pair_test	formalization/evidence/types.txt#L2	formalization/evidence/types.txt#L16		formalization/MSS.lean#L87
+MSS.prediction	formalization/evidence/types.txt#L146	formalization/evidence/types.txt#L161		formalization/MSSAudit.lean#L23
+MSS.realize	formalization/evidence/types.txt#L124	formalization/evidence/types.txt#L153		formalization/MSSAudit.lean#L15
+MSS.reject_iff	formalization/evidence/types.txt#L135	formalization/evidence/types.txt#L157		formalization/MSSAudit.lean#L19
+MSS.retention_iff	formalization/evidence/types.txt#L585	formalization/evidence/types.txt#L588		formalization/MSSRetention.lean#L76
+MSS.robust8	formalization/evidence/types.txt#L164	formalization/evidence/types.txt#L183		formalization/MSSRobust.lean#L61
+MSS.sam	formalization/evidence/types.txt#L140	formalization/evidence/types.txt#L159		formalization/MSSAudit.lean#L21
+MSS.tolerance	formalization/evidence/types.txt#L6	formalization/evidence/types.txt#L18		formalization/MSS.lean#L89

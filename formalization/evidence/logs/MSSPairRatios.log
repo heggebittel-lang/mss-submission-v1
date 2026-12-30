@@ -1,0 +1,10 @@
+MSS.PL.Four.normalizePair {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) (t : MSS.PL.Times4)
+  {W : Finset ι → ℝ} {ρ γ : ℝ} (g : MSS.Gain γ W) (a : F.OnePair W) (h : MSS.PL.Realized (F.data t) W fun x => -1)
+  (e : MSS.Marg W F.A {F.B, F.C} = ρ * W {F.A}) : ρ ∈ F.PairRatios t γ
+'MSS.PL.Four.normalizePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.pairRatios {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) (t : MSS.PL.Times4) {γ : ℝ}
+  (hu : γ ≤ 1) : F.PairRatios t γ = F.RatioSet t γ
+'MSS.PL.Four.pairRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.Four.normalizedRange {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) (t : MSS.PL.Times4) {γ : ℝ}
+  (hu : γ ≤ 1) : F.PairRatios t γ = {ρ | 0 < ρ ∧ ρ ≤ 1 ∧ γ ≤ ρ ∧ ρ < (t.b - t.a) / t.a}
+'MSS.PL.Four.normalizedRange' depends on axioms: [propext, Classical.choice, Quot.sound]

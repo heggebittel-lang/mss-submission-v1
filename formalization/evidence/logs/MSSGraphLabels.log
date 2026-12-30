@@ -1,0 +1,16 @@
+MSS.Incidence.tradeCount {t r n : ℕ} {E : MSS.Incidence.Trades} (l : MSS.Incidence.Critical t r n E) :
+  Finset.card E = t + 1
+'MSS.Incidence.tradeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddTrades (t ell : ℕ) :
+  MSS.Incidence.Graphs t ell ≃ { E // MSS.Incidence.Critical t t (2 * t + 1 + ell) E }
+'MSS.Incidence.oddTrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.oddTradeCount (t ell : ℕ) :
+  Nat.card { E // MSS.Incidence.Critical t t (2 * t + 1 + ell) E } =
+    (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Incidence.oddTradeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.evenTrades (t ell : ℕ) :
+  MSS.Incidence.Even t ≃ { E // MSS.Incidence.Critical t (t + 1) (2 * t + 2 + ell) E }
+'MSS.Incidence.evenTrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Incidence.evenTradeCount (t ell : ℕ) :
+  Nat.card { E // MSS.Incidence.Critical t (t + 1) (2 * t + 2 + ell) E } = 2 * (t + 1).factorial
+'MSS.Incidence.evenTradeCount' depends on axioms: [propext, Classical.choice, Quot.sound]

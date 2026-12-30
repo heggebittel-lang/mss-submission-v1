@@ -1,0 +1,32 @@
+MSS.Binary.path_eq (ι : Type) [DecidableEq ι] (γ : ℝ) (s : Bool) (H : MSS.Binary.Shape) :
+  MSS.Binary.pathCosts ι γ s H = MSS.Binary.directCosts ι γ s H
+'MSS.Binary.path_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.pathLower {ι : Type} [DecidableEq ι] {s : Bool} {γ : ℝ} {H : MSS.Binary.Shape} {T : MSS.Binary.Tree ι}
+  {m : MSS.Binary.Menu ι} {n : ℕ} (p : m ∈ T.paths) (fit : MSS.Binary.Direct m γ s MSS.Binary.anyLoss)
+  (rej : ¬MSS.Binary.Direct m γ false H) (b : IsLeast (MSS.Binary.directCosts ι γ s H) n) : n ≤ List.length m
+'MSS.Binary.pathLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.treeFloor {ι : Type} [DecidableEq ι] [Fintype ι] (T : MSS.Binary.Tree ι) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        ∀ m ∈ T.paths,
+          ∀ (s : Bool) (η : ℝ),
+            MSS.Binary.Direct m η s MSS.Binary.anyLoss →
+              ∀ (γ : ℝ),
+                0 < γ →
+                  γ ≤ ε →
+                    MSS.Binary.Direct m γ s (MSS.Binary.signed (-1)) ∧ MSS.Binary.Direct m γ false MSS.Binary.either
+'MSS.Binary.treeFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.finiteListFloor {ι : Type} [DecidableEq ι] [Fintype ι] (P : List ((ι × Finset ι) × ℝ)) :
+  ∃ ε,
+    0 < ε ∧
+      ε ≤ 1 ∧
+        ∀ (m : MSS.Binary.Menu ι),
+          MSS.Binary.offers m = P →
+            ∀ (s : Bool) (η : ℝ),
+              MSS.Binary.Direct m η s MSS.Binary.anyLoss →
+                ∀ (γ : ℝ),
+                  0 < γ →
+                    γ ≤ ε →
+                      MSS.Binary.Direct m γ s (MSS.Binary.signed (-1)) ∧ MSS.Binary.Direct m γ false MSS.Binary.either
+'MSS.Binary.finiteListFloor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+MSS.Five.sixExact (n : ℕ) (h : 3 ≤ n) : IsLeast (MSS.Five.budgets n) 6
+'MSS.Five.sixExact' depends on axioms: [propext, Classical.choice, Quot.sound]

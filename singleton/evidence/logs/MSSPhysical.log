@@ -1,0 +1,29 @@
+MSS.Singleton.physicalLower {n K q : ℕ} {b : Bool} (h : q ∈ MSS.Singleton.physicalCosts n K b) :
+  K + 3 ≤ n ∧ MSS.Singleton.price b K ≤ q
+'MSS.Singleton.physicalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalFixedLower {n K : ℕ} (E : Finset (Kodd.CompensationArc n)) (v : Kodd.CompensationArc n → ℝ)
+  (hv : ∀ x ∈ E, 0 < v x) (τ : Kodd.Ori) (h : Kodd.singletonFeasible E v hv τ (K + 1))
+  (l : ¬Kodd.singletonFeasible E v hv τ K) : K + 3 ≤ n ∧ Kodd.OrderedReport.fixedBudget K ≤ E.card
+'MSS.Singleton.physicalFixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MSS.Singleton.BoxOn : {n : ℕ} → Bool → ℕ → Finset (Kodd.CompensationArc n) → Prop :=
+fun {n} b K E =>
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        (∀ (i : Fin n), 0 < α i) ∧
+          ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+            ∃ (ha : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+              Kodd.fixedAt (Kodd.singletonData E (MSS.Singleton.readThreshold E a) ha) Kodd.Ori.plus (K + 1) α ∧
+                IsLeast (MSS.Singleton.localOrders E (MSS.Singleton.readThreshold E a) ha (MSS.Singleton.policy b))
+                    (K + 1) ∧
+                  IsLeast (MSS.Singleton.fullOrders E (MSS.Singleton.readThreshold E a) (MSS.Singleton.policy b)) 1
+MSS.Singleton.physicalBox {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E, E.card = MSS.Singleton.price b K ∧ MSS.Singleton.BoxOn b K E
+'MSS.Singleton.physicalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalMinimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.physicalCosts n K b) (MSS.Singleton.price b K) ∧
+    IsLeast (MSS.Singleton.openCosts n K b) (MSS.Singleton.price b K)
+'MSS.Singleton.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalEmpty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) :
+  MSS.Singleton.physicalCosts n K b = ∅ ∧ MSS.Singleton.openCosts n K b = ∅
+'MSS.Singleton.physicalEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+MSS.Volume.breakpoint {γ : ℝ} (h : 0 ≤ γ) : 1 / 4 ≤ (2 * γ - 1) / (2 + γ) ↔ 6 / 7 ≤ γ
+'MSS.Volume.breakpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.figure2 {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {e : ℝ} (hp : 0 ≤ e) (hq : e < 1 / 2) :
+  (MSS.Volume.radius F 1 e ↔ 60 * e ≤ 15) ∧
+    (MSS.Volume.radius F (3 / 4) e ↔ 60 * e ≤ 120 / 11) ∧
+      (MSS.Volume.radius F (6 / 7) e ↔ 60 * e ≤ 15) ∧ (MSS.Volume.radius F (1 / 2) e ↔ e = 0)
+'MSS.Volume.figure2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.refineLast {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {γ : ℝ} (hg : 0 ≤ γ) (ho : γ ≤ 1)
+  {a b : ℝ} (ha : 0 < a) (ab : a < b) (fail : γ * a < b - a) (c d : ℝ) (bc : b < c) (cd : c < d) :
+  MSS.PL.Fixed (F.data { a := a, b := b, c := c, d := d, ha := ha, ab := ab, bc := bc, cd := cd }) γ (-1)
+'MSS.Volume.refineLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.halfConcave {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {e : ℝ} (p : 0 < e) (q : e < 1 / 2) :
+  ∃ r, (r.a, r.b, r.c, r.d) = (2 - e, 3 + e, 4, 6) ∧ MSS.PL.Fixed (F.data r) (1 / 2) (-1)
+'MSS.Volume.halfConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.sharesAt {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {T : ℝ} (ht : 0 < T) :
+  MSS.Volume.measured F 1 0 T = 1 / 3 ∧
+    MSS.Volume.measured F (1 / 2) 0 T = 1 / 4 ∧ MSS.Volume.measured F (1 / 2) (T / 40) T = 1 / 64
+'MSS.Volume.sharesAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Volume.table4Prices {ι : Type} [DecidableEq ι] [Fintype ι] (F : MSS.PL.Four ι) {T : ℝ} (ht : 0 < T) :
+  MSS.Volume.PriceRow F 1 T (3 * T / 16) (6 * T / 16) (9 * T / 16) (12 * T / 16) (27 / 1024) ∧
+    MSS.Volume.PriceRow F (1 / 2) T (12 * T / 44) (18 * T / 44) (27 * T / 44) (33 * T / 44) (27 / 1936) ∧
+      27 / 1024 / MSS.Volume.measured F 1 0 T = 81 / 1024 ∧ 27 / 1936 / MSS.Volume.measured F (1 / 2) 0 T = 27 / 484
+'MSS.Volume.table4Prices' depends on axioms: [propext, Classical.choice, Quot.sound]

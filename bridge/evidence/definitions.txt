@@ -1,0 +1,88 @@
+def MSS.Link.sign : Kodd.Ori → Bool :=
+fun x =>
+  match x with
+  | Kodd.Ori.plus => true
+  | Kodd.Ori.minus => false
+def MSS.Link.Tracks : {n : ℕ} → MSS.PL.Report (Fin n) → List (Kodd.BundleQuery n) → Prop :=
+fun {n} D B =>
+  ∀ (j : Fin n) (S : Finset (Fin n)) (t : ℝ), D.asks j S t ↔ ∃ q ∈ B, q.target = j ∧ q.sources = S ∧ q.threshold = t
+def MSS.Link.points : {n : ℕ} → MSS.PL.Report (Fin n) → (Fin n → ℝ → ℝ) → Fin n → List (ℝ × ℝ) :=
+fun {n} D Y j => List.map (fun t => (t, Y j t)) (D.nodes j)
+def MSS.Link.Exact : {n : ℕ} → MSS.PL.Report (Fin n) → Kodd.Row n ℝ → (Fin n → ℝ → ℝ) → Prop :=
+fun {n} D α Y => ∀ (j : Fin n) (S : Finset (Fin n)) (t : ℝ), D.asks j S t → Y j t = ∑ i ∈ S, α i
+def MSS.Link.Chart : {n : ℕ} → MSS.PL.Report (Fin n) → Kodd.Row n ℝ → (Fin n → ℝ → ℝ) → Prop :=
+fun {n} D α Y =>
+  (∀ (i : Fin n), 0 < α i) ∧ MSS.Link.Exact D α Y ∧ ∀ (j : Fin n), MSS.PL.strictPoints 0 0 (MSS.Link.points D Y j)
+def MSS.Link.recorded : {n : ℕ} → MSS.PL.Report (Fin n) → (Fin n → ℝ → ℝ) → Fin n → List ℝ :=
+fun {n} D Y j => MSS.Variation.differences 0 0 (MSS.Link.points D Y j)
+def MSS.Link.Pinned : {n : ℕ} → MSS.PL.Report (Fin n) → Bool → ℕ → Kodd.Row n ℝ → Prop :=
+fun {n} D b k α =>
+  ∃ Y, MSS.Link.Chart D α Y ∧ ∀ (j : Fin n), MSS.Variation.FixedSigns b (α j) k (MSS.Link.recorded D Y j)
+def MSS.Link.Independent : {n : ℕ} → MSS.PL.Report (Fin n) → ℕ → Kodd.Row n ℝ → Prop :=
+fun {n} D k α => ∃ Y, MSS.Link.Chart D α Y ∧ ∀ (j : Fin n), MSS.Variation.FreeSigns (α j) k (MSS.Link.recorded D Y j)
+def MSS.Link.FixedGridTest : {n : ℕ} → MSS.PL.Report (Fin n) → Bool → ℕ → Kodd.Row n ℝ → Prop :=
+fun {n} D b k α =>
+  (∀ (j : Fin n), 0 < α j) ∧
+    ∃ Y, MSS.Link.Exact D α Y ∧ ∀ (j : Fin n), MSS.Variation.FiniteAssigned b (α j) k (MSS.Link.points D Y j)
+def MSS.Link.Arcs : {n : ℕ} →
+  MSS.PL.Report (Fin n) → Finset (Kodd.CompensationArc n) → (Kodd.CompensationArc n → ℝ) → Prop :=
+fun {n} D E v =>
+  ∀ (j : Fin n) (S : Finset (Fin n)) (t : ℝ),
+    D.asks j S t ↔ ∃ e ∈ E, Kodd.arcTarget e = j ∧ {Kodd.arcSource e} = S ∧ v e = t
+def MSS.Link.Orders : {n : ℕ} → MSS.PL.Report (Fin n) → Bool → Set ℕ :=
+fun {n} D b => {k | ∃ s, (b = true ∨ s = true) ∧ ∃ α, MSS.Link.Pinned D s k α}
+def MSS.Link.FreeOrders : {n : ℕ} → MSS.PL.Report (Fin n) → Set ℕ :=
+fun {n} D => {k | ∃ α, MSS.Link.Independent D k α}
+def MSS.Link.AllPairs : {n : ℕ} → MSS.PL.Report (Fin n) → Prop :=
+fun {n} R => MSS.Space.Single R ∧ ∀ (e : Kodd.CompensationArc n), ∃ t, R.asks (Kodd.arcTarget e) {Kodd.arcSource e} t
+def MSS.Link.Projected : {n : ℕ} → MSS.PL.Report (Fin n) → Bool → Set ℕ :=
+fun {n} D b =>
+  {k |
+    ∃ R,
+      MSS.Link.AllPairs R ∧
+        (∀ (j : Fin n) (S : Finset (Fin n)) (t : ℝ), D.asks j S t → R.asks j S t) ∧ k ∈ MSS.Link.Orders R b}
+def MSS.Link.costs : ℕ → ℕ → Bool → Set ℕ :=
+fun n K b => {q | ∃ D, MSS.Space.Single D ∧ D.support.card = q ∧ K + 1 ∈ MSS.Link.Orders D b ∧ K ∉ MSS.Link.Orders D b}
+def MSS.Link.openQuestions : ℕ → ℕ → Bool → Set ℕ :=
+fun n K b =>
+  {q |
+    ∃ E U,
+      E.card = q ∧
+        IsOpen U ∧
+          U.Nonempty ∧
+            ∀ a ∈ U,
+              (∀ (i : ↥E), 0 < a i) ∧
+                ∀ (D : MSS.PL.Report (Fin n)),
+                  MSS.Link.Arcs D E (MSS.Singleton.readThreshold E a) →
+                    K + 1 ∈ MSS.Link.Orders D b ∧ K ∉ MSS.Link.Orders D b}
+def MSS.Link.discrepancies : ℕ → ℕ → Bool → Set ℕ :=
+fun n q b =>
+  {d |
+    ∃ D,
+      MSS.Space.Single D ∧
+        D.support.card ≤ q ∧ ∃ k l, IsLeast (MSS.Link.Orders D b) k ∧ IsLeast (MSS.Link.Projected D b) l ∧ k - l = d}
+def MSS.Link.freeCosts : ℕ → Set ℕ :=
+fun n => {q | ∃ D, MSS.Space.Single D ∧ D.support.card = q ∧ 1 ∈ MSS.Link.FreeOrders D ∧ 0 ∉ MSS.Link.FreeOrders D}
+def MSS.Link.tied : {n : ℕ} → MSS.PL.Report (Fin n) → Fin n → Fin n → Prop :=
+fun {n} D i k => ∃ j t, D.asks j {i} t ∧ D.asks j {k} t
+def MSS.Link.merged : {n : ℕ} → (D : MSS.PL.Report (Fin n)) → Fin n → Quot (MSS.Link.tied D) → ℝ → Prop :=
+fun {n} D j u t => ∃ i, Quot.mk (MSS.Link.tied D) i = u ∧ D.asks j {i} t
+def MSS.Link.Balanced : {n : ℕ} → MSS.PL.Report (Fin n) → Prop :=
+fun {n} D =>
+  ∀ (x : Fin n ⊕ Quot (MSS.Link.tied D)) (p : ℝ),
+    MSS.Cycles.Walk (MSS.Cycles.incidence (MSS.Link.merged D)) x x p → p = 1
+def MSS.Link.LinearFit : {n : ℕ} → MSS.PL.Report (Fin n) → Prop :=
+fun {n} D =>
+  ∃ s α,
+    (∀ (j : Fin n), 0 < s j) ∧
+      (∀ (i : Fin n), 0 < α i) ∧ ∀ (j : Fin n) (S : Finset (Fin n)) (t : ℝ), D.asks j S t → ∑ i ∈ S, α i = s j * t
+def MSS.Link.Numbering.Raw.{u_1} : {n K : ℕ} →
+  {F : Type u_1} →
+    [inst : Field F] →
+      [inst_1 : LinearOrder F] →
+        {D : Kodd.OrderedReport.Dataset n F} →
+          {τ : Kodd.Ori} → Kodd.OrderedReport.CriticalNormalForm D τ K → Fin n → Fin n → Prop :=
+fun {n K} {F} [Field F] [LinearOrder F] {D} {τ} N i j =>
+  ∃ u ∈ D.stars, u ≠ N.focal ∧ u.target = j ∧ ∃ k ∈ u.knots, i ∈ k.sources
+def MSS.Link.Numbering.Family : ℕ → ℕ → Type :=
+fun n K => { E // MSS.Incidence.Critical ((K + 1) / 2) ((K + 2) / 2) (n - 1) E }

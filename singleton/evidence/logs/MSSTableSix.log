@@ -1,0 +1,32 @@
+MSS.Tables.Six.readings :
+  List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 0) = [1, 2, 3] ∧
+    List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 1) = [2 / 21, 2 / 3, 2] ∧
+      List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 2) = [1 / 8, 3 / 4, 21 / 8] ∧
+        List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 3) = [1 / 24, 1 / 4, 7 / 24]
+'MSS.Tables.Six.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.preserves :
+  (MSS.Tables.support MSS.Tables.Six.whole).card = 12 ∧
+    Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) ⊆
+      Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯)
+'MSS.Tables.Six.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.size : (MSS.Tables.support MSS.Tables.Six.short).card = 6
+'MSS.Tables.Six.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.fullSupport : MSS.Tables.support MSS.Tables.Six.whole = Finset.univ
+'MSS.Tables.Six.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.shortFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) Kodd.Ori.plus 2
+    MSS.Tables.Six.original
+'MSS.Tables.Six.shortFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.lower (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row 4 ℝ)
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) τ k x) :
+  τ = Kodd.Ori.plus ∧ 2 ≤ k
+'MSS.Tables.Six.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯) Kodd.Ori.plus 1
+    MSS.Tables.Six.revised
+'MSS.Tables.Six.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.minima (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯ P) 2 ∧
+    IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯ P) 1 ∧
+      IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price P) 1
+'MSS.Tables.Six.minima' depends on axioms: [propext, Classical.choice, Quot.sound]

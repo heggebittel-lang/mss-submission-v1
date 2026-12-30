@@ -1,0 +1,42 @@
+MSS.Link.Arcs.projected {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (b : Bool) :
+  MSS.Link.Projected D b = MSS.Singleton.fullOrders E v (MSS.Singleton.policy b)
+'MSS.Link.Arcs.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.theorem2 {n : ℕ} {D : MSS.PL.Report (Fin n)} (s : MSS.Space.Single D) (b : Bool) {d : ℕ}
+  (m : IsLeast (MSS.Link.Orders D b) d) : IsLeast (MSS.Link.Projected D b) (min d 1)
+'MSS.Link.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.costs_eq (n K : ℕ) (b : Bool) : MSS.Link.costs n K b = MSS.Singleton.physicalCosts n K b
+'MSS.Link.costs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.minimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) : IsLeast (MSS.Link.costs n K b) (MSS.Singleton.price b K)
+'MSS.Link.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.empty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) : MSS.Link.costs n K b = ∅
+'MSS.Link.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openMinimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E l u α,
+    E.card = MSS.Singleton.price b K ∧
+      IsLeast (MSS.Link.costs n K b) E.card ∧
+        IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+          (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+            (∀ (i : Fin n), 0 < α i) ∧
+              ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+                ∃ (p : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+                  have R := MSS.Link.report E (MSS.Singleton.readThreshold E a) p;
+                  MSS.Space.Single R ∧
+                    R.support.card = E.card ∧
+                      (∀ (e : ↥E), R.asks (Kodd.arcTarget ↑e) {Kodd.arcSource ↑e} (a e)) ∧
+                        MSS.Link.Pinned R true (K + 1) α ∧
+                          IsLeast (MSS.Link.Orders R b) (K + 1) ∧ IsLeast (MSS.Link.Projected R b) 1
+'MSS.Link.openMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.discrepancies_eq (n q : ℕ) (b : Bool) : MSS.Link.discrepancies n q b = MSS.Singleton.drops n q b
+'MSS.Link.discrepancies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.sharpDiscrepancy (n q : ℕ) (b : Bool) : IsGreatest (MSS.Link.discrepancies n q b) (MSS.Singleton.bound n q b)
+'MSS.Link.sharpDiscrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.allDrops (d : ℕ) (b : Bool) : ∃ n, d ∈ MSS.Link.discrepancies n (MSS.Singleton.price b d) b
+'MSS.Link.allDrops' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.freeCosts_eq (n : ℕ) : MSS.Link.freeCosts n = MSS.Five.budgets n
+'MSS.Link.freeCosts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentSix {n : ℕ} (hn : 3 ≤ n) : IsLeast (MSS.Link.freeCosts n) 6
+'MSS.Link.independentSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentOne {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (u : MSS.Space.Consistent D) :
+  1 ∈ MSS.Link.FreeOrders D
+'MSS.Link.independentOne' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,12 @@
+MSS.Link.cycleTest {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) :
+  MSS.Link.LinearFit D ↔ MSS.Link.Balanced D
+'MSS.Link.cycleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.LinearFit.zeroOrder {n : ℕ} {D : MSS.PL.Report (Fin n)} (r : MSS.Link.LinearFit D) : 0 ∈ MSS.Link.FreeOrders D
+'MSS.Link.LinearFit.zeroOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.balancedZero {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (m : MSS.Link.Balanced D) :
+  0 ∈ MSS.Link.FreeOrders D
+'MSS.Link.balancedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.twoLinear {R : MSS.PL.Report (Fin 2)} (h : MSS.Space.Single R) : MSS.Link.LinearFit R
+'MSS.Link.twoLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentTwo {R : MSS.PL.Report (Fin 2)} (h : MSS.Space.Single R) : 0 ∈ MSS.Link.FreeOrders R
+'MSS.Link.independentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -15,6 +15,7 @@ def Data.queryCount (D : Data n F) : Nat := (D.stars.map Star.queryCount).sum
 def nonemptyKnots (D : Data n F) : Prop :=
   ∀ st ∈ D.stars, ∀ k ∈ st.knots, k.sources ≠ []
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem increasingFrom_all_lt (a : F) (xs : List F) (h : increasingFrom a xs) :
     ∀ x ∈ xs, a < x := by
   induction xs generalizing a with
@@ -25,6 +26,7 @@ theorem increasingFrom_all_lt (a : F) (xs : List F) (h : increasingFrom a xs) :
     · simpa [hxy] using h.1
     · exact h.1.trans (ih y h.2 x hx)
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem increasingFrom_pairwise (a : F) (xs : List F) (h : increasingFrom a xs) :
     xs.Pairwise (· < ·) := by
   induction xs generalizing a with
@@ -32,6 +34,7 @@ theorem increasingFrom_pairwise (a : F) (xs : List F) (h : increasingFrom a xs) 
   | cons x xs ih =>
     exact List.pairwise_cons.mpr ⟨increasingFrom_all_lt x xs h.2, ih x h.2⟩
 
+omit [IsStrictOrderedRing F] in
 theorem representative_rows_nodup (st : Star n F) (α : Row n F)
     (h : increasingFrom 0 (gainValues st α)) :
     (st.knots.map Knot.rep).Nodup := by
@@ -39,8 +42,9 @@ theorem representative_rows_nodup (st : Star n F) (α : Row n F)
   have hp' : (st.knots.map Knot.rep).Pairwise
       (fun r s => rowEval r α < rowEval s α) := by
     simpa only [gainValues, List.pairwise_map] using hp
-  exact hp'.imp (fun {r s} hlt heq => by simpa only [heq, lt_self_iff_false] using hlt)
+  exact hp'.imp (fun {r s} hlt heq => by simp only [heq, lt_self_iff_false] at hlt)
 
+omit [IsStrictOrderedRing F] in
 theorem depth_le_dictionary_card (st : Star n F) (α : Row n F)
     (h : increasingFrom 0 (gainValues st α)) (C : Finset (Row n F))
     (hC : ∀ k ∈ st.knots, k.rep ∈ C) : st.knots.length ≤ C.card := by
@@ -54,6 +58,7 @@ theorem depth_le_dictionary_card (st : Star n F) (α : Row n F)
       obtain ⟨k, hk, rfl⟩ := List.mem_map.mp (List.mem_toFinset.mp hr)
       exact hC k hk)
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem depth_le_physical_count (st : Star n F)
     (hne : ∀ k ∈ st.knots, k.sources ≠ []) : st.knots.length ≤ st.queryCount := by
   have h : ∀ ks : List (Knot n F), (∀ k ∈ ks, k.sources ≠ []) →
@@ -82,11 +87,13 @@ theorem member_cost_le_sum {A : Type*} (xs : List A) (f : A → Nat) (a : A) (ha
       simp only [List.map_cons, List.sum_cons]
       omega
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem star_depth_le_total_count (D : Data n F) (hne : nonemptyKnots D)
     (st : Star n F) (hst : st ∈ D.stars) : st.knots.length ≤ D.queryCount :=
   (depth_le_physical_count st (hne st hst)).trans
     (member_cost_le_sum D.stars Star.queryCount st hst)
 
+omit [IsStrictOrderedRing F] in
 theorem fixed_dictionary_dimension (D : Data n F) (τ : Ori) (K : Nat)
     (C : Star n F → Finset (Row n F)) (hC : ∀ st ∈ D.stars, ∀ k ∈ st.knots, k.rep ∈ C st)
     (hne : nonemptyKnots D)
@@ -97,6 +104,7 @@ theorem fixed_dictionary_dimension (D : Data n F) (τ : Ori) (K : Nat)
   exact ⟨st, hst, hd, hd.trans (depth_le_dictionary_card st α (hα.1.2 st hst).2
     (C st) (hC st hst)), hd.trans (star_depth_le_total_count D hne st hst)⟩
 
+omit [IsStrictOrderedRing F] in
 theorem common_dictionary_dimension (D : Data n F) (K : Nat)
     (C : Star n F → Finset (Row n F)) (hC : ∀ st ∈ D.stars, ∀ k ∈ st.knots, k.rep ∈ C st)
     (hne : nonemptyKnots D)
@@ -108,6 +116,7 @@ theorem common_dictionary_dimension (D : Data n F) (K : Nat)
   exact ⟨st, hst, hd, hd.trans (depth_le_dictionary_card st α (hb.2 st hst).2
     (C st) (hC st hst)), hd.trans (star_depth_le_total_count D hne st hst)⟩
 
+omit [IsStrictOrderedRing F] in
 theorem free_dictionary_dimension (D : Data n F) (K : Nat)
     (C : Star n F → Finset (Row n F)) (hC : ∀ st ∈ D.stars, ∀ k ∈ st.knots, k.rep ∈ C st)
     (hne : nonemptyKnots D)

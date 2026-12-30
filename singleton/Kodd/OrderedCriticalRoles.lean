@@ -35,6 +35,7 @@ theorem externallyUsed_iff_target_or_source (D : Dataset n F)
         ((actualSourceUsedOutside_iff _ _ i (ordered_outside_singleton_rows D st)).mpr hsource)
       exact ⟨u, hu, hne, Or.inr ⟨k, hk, hi⟩⟩
 
+omit [IsStrictOrderedRing F] in
 theorem normal_first_not_even (N : CriticalNormalForm D τ K) :
     N.first.rep ∉ evenSourceSet N.second N.tail := by
   intro hmem
@@ -44,6 +45,7 @@ theorem normal_first_not_even (N : CriticalNormalForm D τ K) :
   rw [N.knots_eq, List.map_cons] at hreps
   exact (List.nodup_cons.mp hreps).1 (List.mem_map.mpr ⟨q, hqtail, heq⟩)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_first_not_odd (N : CriticalNormalForm D τ K) :
     N.first.rep ∉ (everyOther N.tail).map KnotClass.rep := by
   intro hmem
@@ -53,6 +55,7 @@ theorem normal_first_not_odd (N : CriticalNormalForm D τ K) :
   exact (List.nodup_cons.mp hreps).1 (List.mem_cons_of_mem _
     (List.mem_map.mpr ⟨q, everyOther_mem _ _ hq, heq⟩))
 
+omit [IsStrictOrderedRing F] in
 theorem normal_first_ne_target (N : CriticalNormalForm D τ K) :
     N.first.rep ≠ N.focal.target :=
   N.focal.nonself N.first (by rw [N.knots_eq]; simp) N.first.rep N.first.rep_mem
@@ -95,14 +98,17 @@ theorem ordered_roles_disjoint (N : CriticalNormalForm D τ K) :
   · rintro ⟨hF, hH⟩
     exact hF.2 ((normal_headJ_first_used_iff_target N hH.1).mpr hH.2)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_noHard_of_exact_even_targets (N : CriticalNormalForm D τ K)
     (htargets : activeTargetSet D N.focal = evenSourceSet N.second N.tail) : ¬RoleHard N := by
   rintro ⟨_, hfirst⟩
   exact normal_first_not_even N (htargets ▸ hfirst)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_even_noHard (N : CriticalNormalForm D τ K) (hK : K % 2 = 0) : ¬RoleHard N :=
   normal_noHard_of_exact_even_targets N (N.even_case hK).1
 
+omit [IsStrictOrderedRing F] in
 theorem normal_extra_target_Hard_iff (N : CriticalNormalForm D τ K) (e : Fin n)
     (htargets : activeTargetSet D N.focal = insert e (evenSourceSet N.second N.tail)) :
     RoleHard N ↔ N.head = N.focal.target ∧ e = N.first.rep := by
@@ -119,6 +125,7 @@ section
 
 variable {n K : Nat} {τ : Ori} {D : Dataset n F}
 
+omit [IsStrictOrderedRing F] in
 theorem strict_focal_gains_injective (st : StarSpec n F)
     (α : Fin n → F) (horder : StrictGainOrder α st)
     {i j : Fin n} (hi : i ∈ st.knots.map KnotClass.rep)
@@ -229,16 +236,18 @@ variable {n : Nat}
 theorem list_pairwise_disjoint_of_mem_ne {A B : Type*} (xs : List A) (f : A → List B)
     (h : xs.Pairwise (fun a b => (f a).Disjoint (f b))) :
     ∀ a ∈ xs, ∀ b ∈ xs, a ≠ b → (f a).Disjoint (f b) := by
-  letI : Std.Symm (fun a b => (f a).Disjoint (f b)) := ⟨fun _ _ hdis => hdis.symm⟩
+  let : Std.Symm (fun a b => (f a).Disjoint (f b)) := ⟨fun _ _ hdis => hdis.symm⟩
   intro a ha b hb hab
   exact h.forall ha hb hab
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_star_ne_of_mem_ne (D : Dataset n F)
     (st u : StarSpec n F) (hst : st ∈ D.stars) (hu : u ∈ D.stars)
     (hne : u ≠ st) : StarSpec.toStar u ≠ StarSpec.toStar st := by
   intro heq
   exact hne (List.inj_on_of_nodup_map D.targets_nodup hu hst (congrArg Star.target heq))
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_outside_source_unique (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars)
     (hnd : (outsideSourceRows (Dataset.toData D) (StarSpec.toStar st)).Nodup)
@@ -265,6 +274,7 @@ theorem ordered_outside_source_unique (D : Dataset n F)
       List.mem_map.mpr ⟨i, Finset.mem_toList.mpr hi, rfl⟩⟩
   exact List.disjoint_left.mp hdis (hrow u k hk hik) (hrow v l hl hil)
 
+omit [IsStrictOrderedRing F] in
 theorem one_query_singleton (u : StarSpec n F) (hQ : u.queryCount = 1) :
     ∃ k : KnotClass n F, u.knots = [k] ∧ k.sources = {k.rep} := by
   have hn : u.knots ≠ [] := by intro h; simp [StarSpec.queryCount, h] at hQ
@@ -286,18 +296,21 @@ def ActiveQuery.knot {D : Dataset n F} {st : StarSpec n F}
 def ActiveQuery.source {D : Dataset n F} {st : StarSpec n F}
     (u : ActiveQuery D st) : Fin n := u.knot.rep
 
+omit [IsStrictOrderedRing F] in
 theorem ActiveQuery.knots_eq {D : Dataset n F} {st : StarSpec n F}
     (u : ActiveQuery D st) (hQ : u.val.queryCount = 1) : u.val.knots = [u.knot] := by
   obtain ⟨k, hk, _⟩ := one_query_singleton u.val hQ
   have hhead : u.knot = k := by simp [ActiveQuery.knot, hk]
   exact hk.trans (by rw [hhead])
 
+omit [IsStrictOrderedRing F] in
 theorem ActiveQuery.sources_eq {D : Dataset n F} {st : StarSpec n F}
     (u : ActiveQuery D st) (hQ : u.val.queryCount = 1) : u.knot.sources = {u.source} := by
   obtain ⟨k, hk, hs⟩ := one_query_singleton u.val hQ
   have hhead : u.knot = k := by simp [ActiveQuery.knot, hk]
   simpa only [ActiveQuery.source, hhead] using hs
 
+omit [IsStrictOrderedRing F] in
 theorem active_source_injective {K : Nat} {τ : Ori} {D : Dataset n F}
     (N : CriticalNormalForm D τ K) : Function.Injective (ActiveQuery.source (D := D) (st := N.focal)) := by
   intro u v heq
@@ -395,6 +408,7 @@ theorem sourceOwner_target_mem (N : CriticalNormalForm D τ K)
   classical
   exact List.mem_toFinset.mpr (List.mem_map.mpr ⟨_, (sourceOwner N hall i).property, rfl⟩)
 
+omit [IsStrictOrderedRing F] in
 theorem singleton_target_set (N : CriticalNormalForm D τ K)
     (hall : ∀ u ∈ activeOutside D N.focal, u.queryCount = 1) :
     activeTargetSet D N.focal = evenSourceSet N.second N.tail ∨
@@ -421,24 +435,28 @@ theorem sourceOwner_at_most_one_extra (N : CriticalNormalForm D τ K)
     have hje := (Finset.mem_insert.mp hjt).resolve_right hj
     exact sourceOwner_target_injective N hall (hie.trans hje.symm)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_J_not_odd (N : CriticalNormalForm D τ K) :
     N.focal.target ∉ (everyOther N.tail).map KnotClass.rep := by
   intro hmem
   obtain ⟨q, hq, heq⟩ := List.mem_map.mp hmem
   exact N.focal.nonself q (by rw [N.knots_eq]; simp [everyOther_mem _ _ hq]) q.rep q.rep_mem heq
 
+omit [IsStrictOrderedRing F] in
 theorem normal_head_mem_sources (N : CriticalNormalForm D τ K) :
     N.head ∈ outsideSources (Dataset.toData D) (StarSpec.toStar N.focal) := by
   classical
   rw [N.sources_eq]
   exact Finset.mem_insert_self _ _
 
+omit [IsStrictOrderedRing F] in
 theorem normal_first_source_iff_head (N : CriticalNormalForm D τ K) :
     N.first.rep ∈ outsideSources (Dataset.toData D) (StarSpec.toStar N.focal) ↔ N.head = N.first.rep := by
   classical
   rw [N.sources_eq, Finset.mem_insert, List.mem_toFinset]
   simpa only [normal_first_not_odd N, or_false] using (eq_comm : N.first.rep = N.head ↔ N.head = N.first.rep)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_J_source_iff_head (N : CriticalNormalForm D τ K) :
     N.focal.target ∈ outsideSources (Dataset.toData D) (StarSpec.toStar N.focal) ↔ N.head = N.focal.target := by
   classical
@@ -446,6 +464,7 @@ theorem normal_J_source_iff_head (N : CriticalNormalForm D τ K) :
   simpa only [normal_J_not_odd N, or_false] using
     (eq_comm : N.focal.target = N.head ↔ N.head = N.focal.target)
 
+omit [IsStrictOrderedRing F] in
 theorem normal_even_not_source (N : CriticalNormalForm D τ K) :
     ∀ i ∈ evenSourceSet N.second N.tail,
       i ∉ outsideSources (Dataset.toData D) (StarSpec.toStar N.focal) := by

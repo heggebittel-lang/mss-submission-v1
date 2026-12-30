@@ -1,0 +1,14 @@
+MSS.Cycles.linearLosses {J G : Type} (P : J → G → ℝ → Prop) (pos : ∀ (j : J) (i : G) (r : ℝ), P j i r → 0 < r) :
+  (∃ s g, (∀ (j : J), 0 < s j) ∧ (∀ (i : G), 0 < g i) ∧ ∀ (j : J) (i : G) (r : ℝ), P j i r → g i = s j * r) ↔
+    ∀ (x : J ⊕ G) (p : ℝ), MSS.Cycles.Walk (MSS.Cycles.incidence P) x x p → p = 1
+'MSS.Cycles.linearLosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OpenDesign.no_fixed_separator_low_dimension.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] (K : ℕ) (hn : n ≤ K + 2) (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) :
+  D.FixedFits τ (K + 1) → D.FixedFits τ K
+'Kodd.OpenDesign.no_fixed_separator_low_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.complete_saturation {n : ℕ} (a : Kodd.CompensationArc n → ℝ) (ha : ∀ (e : Kodd.CompensationArc n), 0 < a e)
+  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.completeFeasible a ha τ K ↔ Kodd.completeFeasible a ha τ 1
+'Kodd.complete_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.complete_projection_saturation {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
+  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.projectsComplete E a τ K ↔ Kodd.projectsComplete E a τ 1
+'Kodd.complete_projection_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]

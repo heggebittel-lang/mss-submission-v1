@@ -1,0 +1,557 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formalization: 119 local modules, 0 parent modules
+[1/119] checking MSS
+PASSED MSS (11.14s)
+[2/119] checking MSSGain
+PASSED MSSGain (10.59s)
+[3/119] checking MSSMix
+PASSED MSSMix (10.53s)
+[4/119] checking MSSUtility
+PASSED MSSUtility (10.75s)
+[5/119] checking MSSInterp
+PASSED MSSInterp (10.39s)
+[6/119] checking MSSShape
+PASSED MSSShape (10.89s)
+[7/119] checking MSSLoss
+PASSED MSSLoss (10.23s)
+[8/119] checking MSSIndexed
+PASSED MSSIndexed (10.5s)
+[9/119] checking MSSFour
+PASSED MSSFour (10.25s)
+[10/119] checking MSSBox
+PASSED MSSBox (9.84s)
+[11/119] checking MSSCone
+PASSED MSSCone (9.53s)
+[12/119] checking MSSGenerators
+PASSED MSSGenerators (9.06s)
+[13/119] checking MSSCriterion
+PASSED MSSCriterion (9.53s)
+[14/119] checking MSSAdjust
+PASSED MSSAdjust (9.8s)
+[15/119] checking MSSConvex
+PASSED MSSConvex (9.45s)
+[16/119] checking MSSConvexCriterion
+PASSED MSSConvexCriterion (9.86s)
+[17/119] checking MSSBundleRays
+PASSED MSSBundleRays (9.5s)
+[18/119] checking MSSBundleOrder
+PASSED MSSBundleOrder (11.44s)
+[19/119] checking MSSBundleCurve
+PASSED MSSBundleCurve (10.72s)
+[20/119] checking MSSEight
+PASSED MSSEight (9.83s)
+[21/119] checking MSSRow
+PASSED MSSRow (9.66s)
+[22/119] checking MSSSeven
+PASSED MSSSeven (10.53s)
+[23/119] checking MSSModel
+PASSED MSSModel (9.05s)
+[24/119] checking MSSAudit
+PASSED MSSAudit (8.7s)
+[25/119] checking MSSRobust
+PASSED MSSRobust (16.86s)
+[26/119] checking MSSExact
+PASSED MSSExact (9.3s)
+[27/119] checking MSSReport
+PASSED MSSReport (10.08s)
+[28/119] checking MSSRowCurve
+PASSED MSSRowCurve (10.75s)
+[29/119] checking MSSBehavior
+PASSED MSSBehavior (10.64s)
+[30/119] checking MSSSmall
+PASSED MSSSmall (11.06s)
+[31/119] checking MSSMenu
+PASSED MSSMenu (10.62s)
+[32/119] checking MSSFourMin
+PASSED MSSFourMin (12.17s)
+[33/119] checking MSSFixed
+PASSED MSSFixed (11.09s)
+[34/119] checking MSSTriad
+PASSED MSSTriad (12.05s)
+[35/119] checking MSSResults
+PASSED MSSResults (11.89s)
+[36/119] checking MSSFinal
+PASSED MSSFinal (9.97s)
+[37/119] checking MSSScale
+PASSED MSSScale (12.36s)
+[38/119] checking MSSSaturation
+PASSED MSSSaturation (12.25s)
+[39/119] checking MSSFiniteMenu
+PASSED MSSFiniteMenu (11.28s)
+[40/119] checking MSSRetention
+PASSED MSSRetention (11.88s)
+[41/119] checking MSSPosted
+PASSED MSSPosted (15.47s)
+[42/119] checking MSSBinary
+PASSED MSSBinary (13.3s)
+[43/119] checking MSSBinaryFour
+PASSED MSSBinaryFour (13.52s)
+[44/119] checking MSSBinaryEight
+PASSED MSSBinaryEight (16.38s)
+[45/119] checking MSSGraph
+PASSED MSSGraph (11.19s)
+[46/119] checking MSSOrder
+PASSED MSSOrder (10.3s)
+[47/119] checking MSSUnit
+PASSED MSSUnit (11.5s)
+[48/119] checking MSSVariation
+PASSED MSSVariation (10.09s)
+[49/119] checking MSSBlocks
+PASSED MSSBlocks (13.52s)
+[50/119] checking MSSGrid
+PASSED MSSGrid (13.95s)
+[51/119] checking MSSUnitReport
+PASSED MSSUnitReport (13.42s)
+[52/119] checking MSSRawThree
+PASSED MSSRawThree (16.19s)
+[53/119] checking MSSBundleReport
+PASSED MSSBundleReport (16.41s)
+[54/119] checking MSSGridExact
+PASSED MSSGridExact (15.75s)
+[55/119] checking MSSProfile
+PASSED MSSProfile (16.62s)
+[56/119] checking MSSTurns
+PASSED MSSTurns (13.56s)
+[57/119] checking MSSGlobal
+PASSED MSSGlobal (16.12s)
+[58/119] checking MSSZeroVariation
+PASSED MSSZeroVariation (12.67s)
+[59/119] checking MSSReportTurns
+PASSED MSSReportTurns (12.41s)
+[60/119] checking MSSReportGrid
+PASSED MSSReportGrid (12.16s)
+[61/119] checking MSSUnitCount
+PASSED MSSUnitCount (12.78s)
+[62/119] checking MSSKink
+PASSED MSSKink (15.8s)
+[63/119] checking MSSUnitExact
+PASSED MSSUnitExact (14.64s)
+[64/119] checking MSSRepeated
+PASSED MSSRepeated (13.12s)
+[65/119] checking MSSRepeatedWitness
+PASSED MSSRepeatedWitness (13.53s)
+[66/119] checking MSSInterval
+PASSED MSSInterval (13.23s)
+[67/119] checking MSSNextAudit
+PASSED MSSNextAudit (13.45s)
+[68/119] checking MSSRepeatedMenu
+PASSED MSSRepeatedMenu (13.7s)
+[69/119] checking MSSTurnDesign
+PASSED MSSTurnDesign (14.83s)
+[70/119] checking MSSFourCurve
+PASSED MSSFourCurve (18.58s)
+[71/119] checking MSSShortRows
+PASSED MSSShortRows (14.28s)
+[72/119] checking MSSRawFour
+PASSED MSSRawFour (14.94s)
+[73/119] checking MSSDirectVotes
+PASSED MSSDirectVotes (14.22s)
+[74/119] checking MSSTree
+PASSED MSSTree (13.34s)
+[75/119] checking MSSStrict
+PASSED MSSStrict (13.81s)
+[76/119] checking MSSDirectFour
+PASSED MSSDirectFour (14.02s)
+[77/119] checking MSSPrice
+PASSED MSSPrice (13.11s)
+[78/119] checking MSSVolume
+PASSED MSSVolume (19.75s)
+[79/119] checking MSSSections
+PASSED MSSSections (19.89s)
+[80/119] checking MSSRobustVolume
+PASSED MSSRobustVolume (19.52s)
+[81/119] checking MSSBinaryVolume
+PASSED MSSBinaryVolume (17.31s)
+[82/119] checking MSSCoverage
+PASSED MSSCoverage (14.91s)
+[83/119] checking MSSRawVolume
+PASSED MSSRawVolume (18.64s)
+[84/119] checking MSSFigures
+PASSED MSSFigures (17.95s)
+[85/119] checking MSSNormalization
+PASSED MSSNormalization (14.23s)
+[86/119] checking MSSOrdinal
+PASSED MSSOrdinal (14.83s)
+[87/119] checking MSSPreferences
+PASSED MSSPreferences (14.33s)
+[88/119] checking MSSGeometric
+PASSED MSSGeometric (13.7s)
+[89/119] checking MSSGeometricFloor
+PASSED MSSGeometricFloor (15.91s)
+[90/119] checking MSSIncidence
+PASSED MSSIncidence (12.38s)
+[91/119] checking MSSLabeled
+PASSED MSSLabeled (12.94s)
+[92/119] checking MSSGraphRows
+PASSED MSSGraphRows (12.56s)
+[93/119] checking MSSGraphLabels
+PASSED MSSGraphLabels (14.14s)
+[94/119] checking MSSProjection
+PASSED MSSProjection (14.47s)
+[95/119] checking MSSMargin
+PASSED MSSMargin (15.38s)
+[96/119] checking MSSEndpointLP
+PASSED MSSEndpointLP (14.36s)
+[97/119] checking MSSBisection
+PASSED MSSBisection (15.3s)
+[98/119] checking MSSIntervalRows
+PASSED MSSIntervalRows (13.58s)
+[99/119] checking MSSMultilinear
+PASSED MSSMultilinear (14.62s)
+[100/119] checking MSSPairRatios
+PASSED MSSPairRatios (15.11s)
+[101/119] checking MSSEightWitness
+PASSED MSSEightWitness (20.12s)
+[102/119] checking MSSSam
+PASSED MSSSam (16.25s)
+[103/119] checking MSSPrediction
+PASSED MSSPrediction (14.0s)
+[104/119] checking MSSBinaryTriad
+PASSED MSSBinaryTriad (14.14s)
+[105/119] checking MSSTiedTriad
+PASSED MSSTiedTriad (15.38s)
+[106/119] checking MSSRowRatios
+PASSED MSSRowRatios (14.94s)
+[107/119] checking MSSSignUtility
+PASSED MSSSignUtility (13.83s)
+[108/119] checking MSSAssigned
+PASSED MSSAssigned (13.86s)
+[109/119] checking MSSSignGrid
+PASSED MSSSignGrid (13.2s)
+[110/119] checking MSSTailExample
+PASSED MSSTailExample (13.08s)
+[111/119] checking MSSQuotientPath
+PASSED MSSQuotientPath (14.53s)
+[112/119] checking MSSUnitUtility
+PASSED MSSUnitUtility (15.53s)
+[113/119] checking MSSOpenCosts
+PASSED MSSOpenCosts (18.49s)
+[114/119] checking MSSRawMenu
+PASSED MSSRawMenu (17.3s)
+[115/119] checking MSSDesignCases
+PASSED MSSDesignCases (16.28s)
+[116/119] checking MSSUniversalOpen
+PASSED MSSUniversalOpen (13.5s)
+[117/119] checking MSSVariationValues
+PASSED MSSVariationValues (17.61s)
+[118/119] checking MSSVariationMinimum
+PASSED MSSVariationMinimum (14.19s)
+[119/119] checking MSSAuditAll
+PASSED MSSAuditAll (16.16s)
+Rechecking declarations from compiled Lean objects.
+Loaded 119 local modules. Direct external imports: 45.
+Rechecking an alternate proof of MSS.PL.strictPoints.eq_def.
+Repeated theorem name: MSS.Gain.congr_simp
+Repeated theorem name: MSS.PL.Fits.eq_1
+Repeated theorem name: MSS.PL.strictPoints.eq_def
+Repeated theorem name: MSS.PL.strictPoints.eq_1
+Repeated theorem name: MSS.PL.strictPoints.eq_2
+Repeated theorem name: MSS.Variation.ν.eq_1
+Lean kernel replay passed. Distinct theorem names: 1400. Occurrences: 1406. Repeats: 6. Alternate proofs checked: 1.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 25. No theorem excluded.
+ALL REQUESTED MODULES PASSED (119 compiled, 0 cached)
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formalization: 119 local modules, 0 imported parent modules, 403 distinct type and axiom reports, 0 warnings.
+57 printed definitions, 30 fully explicit types.
+Lean checked 1406 theorem constants in 118 local modules (private and generated theorems included). The last module runs the audit.
+Kernel replay checked 1400 theorem names across this import closure (1406 occurrences, including 0 parent occurrences).
+Union of reported axioms: Classical.choice, Quot.sound, propext.
+Local sources, objects, import closure and compiler logs checked.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+singleton: 112 local modules, 0 parent modules
+[1/112] checking Kodd.Sign
+PASSED Kodd.Sign (12.55s)
+[2/112] checking Kodd.Matrix
+PASSED Kodd.Matrix (12.33s)
+[3/112] checking Kodd.LinearCells
+PASSED Kodd.LinearCells (10.67s)
+[4/112] checking Kodd.Closure
+PASSED Kodd.Closure (12.16s)
+[5/112] checking Kodd.Rationality
+PASSED Kodd.Rationality (13.2s)
+[6/112] checking Kodd.CastData
+PASSED Kodd.CastData (12.31s)
+[7/112] checking Kodd.Interpolation
+PASSED Kodd.Interpolation (12.26s)
+[8/112] checking Kodd.Saturation
+PASSED Kodd.Saturation (11.17s)
+[9/112] checking Kodd.DictionaryDimension
+PASSED Kodd.DictionaryDimension (10.17s)
+[10/112] checking Kodd.Utility
+PASSED Kodd.Utility (12.77s)
+[11/112] checking Kodd.Bundles
+PASSED Kodd.Bundles (12.91s)
+[12/112] checking Kodd.DictionaryCounting
+PASSED Kodd.DictionaryCounting (11.67s)
+[13/112] checking Kodd.OrderedGains
+PASSED Kodd.OrderedGains (9.58s)
+[14/112] checking Kodd.OrderedReport
+PASSED Kodd.OrderedReport (11.53s)
+[15/112] checking Kodd.BehaviorGaps
+PASSED Kodd.BehaviorGaps (10.7s)
+[16/112] checking Kodd.BehaviorLevels
+PASSED Kodd.BehaviorLevels (11.19s)
+[17/112] checking Kodd.BehaviorSaturation
+PASSED Kodd.BehaviorSaturation (12.53s)
+[18/112] checking Kodd.FinitePartition
+PASSED Kodd.FinitePartition (7.88s)
+[19/112] checking Kodd.BundleNormalization
+PASSED Kodd.BundleNormalization (11.47s)
+[20/112] checking Kodd.BundleRepresentation
+PASSED Kodd.BundleRepresentation (11.49s)
+[21/112] checking Kodd.BehaviorReports
+PASSED Kodd.BehaviorReports (11.64s)
+[22/112] checking Kodd.OrderedSupport
+PASSED Kodd.OrderedSupport (12.3s)
+[23/112] checking Kodd.OrderedSupportCast
+PASSED Kodd.OrderedSupportCast (13.05s)
+[24/112] checking Kodd.BehaviorSubdivision
+PASSED Kodd.BehaviorSubdivision (14.91s)
+[25/112] checking Kodd.BehaviorCompletion
+PASSED Kodd.BehaviorCompletion (12.91s)
+[26/112] checking Kodd.ZeroBudget
+PASSED Kodd.ZeroBudget (10.98s)
+[27/112] checking JetLegacy.FinitePrecision
+PASSED JetLegacy.FinitePrecision (14.19s)
+[28/112] checking JetLegacy.LocalGeometry
+PASSED JetLegacy.LocalGeometry (11.97s)
+[29/112] checking JetLegacy.WeakInterpolation
+PASSED JetLegacy.WeakInterpolation (11.86s)
+[30/112] checking JetLegacy.Examples
+PASSED JetLegacy.Examples (13.58s)
+[31/112] checking JetLegacy.EndpointEquivalence
+PASSED JetLegacy.EndpointEquivalence (11.56s)
+[32/112] checking Kodd.BehaviorZero
+PASSED Kodd.BehaviorZero (11.75s)
+[33/112] checking Kodd.BehaviorStarGrids
+PASSED Kodd.BehaviorStarGrids (12.38s)
+[34/112] checking Kodd.OrderedSupportGrid
+PASSED Kodd.OrderedSupportGrid (12.22s)
+[35/112] checking Kodd.OpenDesignSupport
+PASSED Kodd.OpenDesignSupport (14.0s)
+[36/112] checking Kodd.BehaviorSmallSupports
+PASSED Kodd.BehaviorSmallSupports (12.17s)
+[37/112] checking Kodd.BehaviorBudgetWitnesses
+PASSED Kodd.BehaviorBudgetWitnesses (13.56s)
+[38/112] checking Kodd.RestructuredOpenSam
+PASSED Kodd.RestructuredOpenSam (13.7s)
+[39/112] checking Kodd.ReversalGeometry
+PASSED Kodd.ReversalGeometry (9.49s)
+[40/112] checking Kodd.Smoothing
+PASSED Kodd.Smoothing (11.09s)
+[41/112] checking Kodd.AffineBoundary
+PASSED Kodd.AffineBoundary (10.53s)
+[42/112] checking Kodd.PatternCounting
+PASSED Kodd.PatternCounting (9.41s)
+[43/112] checking Kodd.SharpSigns
+PASSED Kodd.SharpSigns (9.75s)
+[44/112] checking Kodd.AlternatingOrder
+PASSED Kodd.AlternatingOrder (11.78s)
+[45/112] checking Kodd.AlternatingClosed
+PASSED Kodd.AlternatingClosed (9.69s)
+[46/112] checking Kodd.ZeroHead
+PASSED Kodd.ZeroHead (9.11s)
+[47/112] checking Kodd.SourceUpdate
+PASSED Kodd.SourceUpdate (9.3s)
+[48/112] checking Kodd.ChordUpdate
+PASSED Kodd.ChordUpdate (10.81s)
+[49/112] checking Kodd.AffineData
+PASSED Kodd.AffineData (9.88s)
+[50/112] checking Kodd.TerminalUpdate
+PASSED Kodd.TerminalUpdate (10.28s)
+[51/112] checking Kodd.SharpSmoothing
+PASSED Kodd.SharpSmoothing (10.28s)
+[52/112] checking Kodd.TerminalEarlyExit
+PASSED Kodd.TerminalEarlyExit (10.41s)
+[53/112] checking Kodd.RestructuredCapacity
+PASSED Kodd.RestructuredCapacity (10.64s)
+[54/112] checking Kodd.RestructuredAttainmentArithmetic
+PASSED Kodd.RestructuredAttainmentArithmetic (11.02s)
+[55/112] checking Kodd.RestructuredAttainmentExclusion
+PASSED Kodd.RestructuredAttainmentExclusion (11.84s)
+[56/112] checking Kodd.RestructuredOpenGaps
+PASSED Kodd.RestructuredOpenGaps (11.83s)
+[57/112] checking Kodd.OpenDesignHeights
+PASSED Kodd.OpenDesignHeights (12.58s)
+[58/112] checking Kodd.OpenDesignBox
+PASSED Kodd.OpenDesignBox (13.19s)
+[59/112] checking Kodd.OpenDesignGrid
+PASSED Kodd.OpenDesignGrid (11.17s)
+[60/112] checking Kodd.OpenDesignFit
+PASSED Kodd.OpenDesignFit (12.88s)
+[61/112] checking Kodd.OpenAttainment
+PASSED Kodd.OpenAttainment (11.08s)
+[62/112] checking MSSLift
+PASSED MSSLift (11.86s)
+[63/112] checking Kodd.OrderedCompressionSlopes
+PASSED Kodd.OrderedCompressionSlopes (13.34s)
+[64/112] checking Kodd.OrderedCompression
+PASSED Kodd.OrderedCompression (12.38s)
+[65/112] checking Kodd.OrderedEndpointCount
+PASSED Kodd.OrderedEndpointCount (13.81s)
+[66/112] checking Kodd.OrderedLower
+PASSED Kodd.OrderedLower (11.19s)
+[67/112] checking Kodd.OrderedZeroLower
+PASSED Kodd.OrderedZeroLower (12.08s)
+[68/112] checking Kodd.SourceForcing
+PASSED Kodd.SourceForcing (9.36s)
+[69/112] checking Kodd.HeadUpdate
+PASSED Kodd.HeadUpdate (9.98s)
+[70/112] checking Kodd.SourceLists
+PASSED Kodd.SourceLists (7.48s)
+[71/112] checking Kodd.OrderedSourceForcing
+PASSED Kodd.OrderedSourceForcing (12.11s)
+[72/112] checking Kodd.SourceSlotCounting
+PASSED Kodd.SourceSlotCounting (11.09s)
+[73/112] checking Kodd.OrderedSourceSlots
+PASSED Kodd.OrderedSourceSlots (10.99s)
+[74/112] checking Kodd.OrderedUntouched
+PASSED Kodd.OrderedUntouched (13.83s)
+[75/112] checking Kodd.FiniteWeight
+PASSED Kodd.FiniteWeight (10.64s)
+[76/112] checking Kodd.OrderedNormalForm
+PASSED Kodd.OrderedNormalForm (12.67s)
+[77/112] checking Kodd.OrderedCriticalRoles
+PASSED Kodd.OrderedCriticalRoles (12.59s)
+[78/112] checking Kodd.AffineEscape
+PASSED Kodd.AffineEscape (10.55s)
+[79/112] checking Kodd.OrderedWitnessBridge
+PASSED Kodd.OrderedWitnessBridge (13.14s)
+[80/112] checking Kodd.NeutralNetwork
+PASSED Kodd.NeutralNetwork (11.55s)
+[81/112] checking Kodd.HeadLift
+PASSED Kodd.HeadLift (13.45s)
+[82/112] checking Kodd.OrderedEvenEscape
+PASSED Kodd.OrderedEvenEscape (14.34s)
+[83/112] checking Kodd.HeadNetwork
+PASSED Kodd.HeadNetwork (11.8s)
+[84/112] checking Kodd.HeadSmoothingExplicit
+PASSED Kodd.HeadSmoothingExplicit (11.52s)
+[85/112] checking Kodd.HeadFeedbackScalar
+PASSED Kodd.HeadFeedbackScalar (14.47s)
+[86/112] checking Kodd.OrderedSingletonEscape
+PASSED Kodd.OrderedSingletonEscape (14.05s)
+[87/112] checking Kodd.OrderedCommonLower
+PASSED Kodd.OrderedCommonLower (12.73s)
+[88/112] checking MSSBudget
+PASSED MSSBudget (11.94s)
+[89/112] checking MSSCompletion
+PASSED MSSCompletion (11.09s)
+[90/112] checking MSSBridge
+PASSED MSSBridge (11.11s)
+[91/112] checking MSSGap
+PASSED MSSGap (14.39s)
+[92/112] checking MSSCycles
+PASSED MSSCycles (12.17s)
+[93/112] checking MSSSingleton
+PASSED MSSSingleton (11.22s)
+[94/112] checking MSSBend
+PASSED MSSBend (13.8s)
+[95/112] checking MSSPath
+PASSED MSSPath (12.83s)
+[96/112] checking MSSEndpoint
+PASSED MSSEndpoint (13.24s)
+[97/112] checking MSSGraph
+PASSED MSSGraph (12.44s)
+[98/112] checking MSSRanked
+PASSED MSSRanked (12.3s)
+[99/112] checking MSSStopped
+PASSED MSSStopped (12.09s)
+[100/112] checking MSSFieldThree
+PASSED MSSFieldThree (11.56s)
+[101/112] checking MSSUnconditional
+PASSED MSSUnconditional (11.31s)
+[102/112] checking MSSIntegrated
+PASSED MSSIntegrated (16.61s)
+[103/112] checking MSSRoute
+PASSED MSSRoute (13.77s)
+[104/112] checking MSSPhysical
+PASSED MSSPhysical (10.72s)
+[105/112] checking MSSOrderedCosts
+PASSED MSSOrderedCosts (12.72s)
+[106/112] checking MSSRawSix
+PASSED MSSRawSix (15.52s)
+[107/112] checking MSSFreeOne
+PASSED MSSFreeOne (13.05s)
+[108/112] checking MSSColumns
+PASSED MSSColumns (12.8s)
+[109/112] checking MSSStartConflict
+PASSED MSSStartConflict (14.53s)
+[110/112] checking MSSTableNine
+PASSED MSSTableNine (21.91s)
+[111/112] checking MSSTableSix
+PASSED MSSTableSix (17.27s)
+[112/112] checking MSSSingletonAudit
+PASSED MSSSingletonAudit (12.23s)
+Rechecking declarations from compiled Lean objects.
+Loaded 112 local modules. Direct external imports: 46.
+Repeated theorem name: Kodd.OrderedReport.targetExternalBit.eq_1
+Repeated theorem name: Kodd.directionNonnegative.eq_2
+Repeated theorem name: Kodd.directionNonnegative.eq_1
+Repeated theorem name: Kodd.headLift.congr_simp
+Repeated theorem name: Kodd.OrderedReport.Support.normalize.congr_simp
+Repeated theorem name: Kodd.Ori.flip.eq_1
+Repeated theorem name: Kodd.Ori.flip.eq_2
+Repeated theorem name: Kodd.affineGains.eq_1
+Repeated theorem name: Kodd.fixedAt.eq_1
+Lean kernel replay passed. Distinct theorem names: 2168. Occurrences: 2177. Repeats: 9. Alternate proofs checked: 0.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 31. No theorem excluded.
+ALL REQUESTED MODULES PASSED (112 compiled, 0 cached)
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+singleton: 112 local modules, 0 imported parent modules, 89 distinct type and axiom reports, 0 warnings.
+31 printed definitions, 27 fully explicit types.
+Lean checked 2177 theorem constants in 111 local modules (private and generated theorems included). The last module runs the audit.
+Kernel replay checked 2168 theorem names across this import closure (2177 occurrences, including 0 parent occurrences).
+Union of reported axioms: Classical.choice, Quot.sound, propext.
+Local sources, objects, import closure and compiler logs checked.
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bridge: 12 local modules, 151 parent modules
+[1/12] checking MSSNumberLink
+PASSED MSSNumberLink (12.5s)
+[2/12] checking MSSEdgeLink
+PASSED MSSEdgeLink (12.47s)
+[3/12] checking MSSIncidenceLink
+PASSED MSSIncidenceLink (12.77s)
+[4/12] checking MSSSignLink
+PASSED MSSSignLink (11.81s)
+[5/12] checking MSSAnswerLink
+PASSED MSSAnswerLink (12.91s)
+[6/12] checking MSSBehaviorLink
+PASSED MSSBehaviorLink (12.09s)
+[7/12] checking MSSArcLink
+PASSED MSSArcLink (11.95s)
+[8/12] checking MSSLinkedResults
+PASSED MSSLinkedResults (13.47s)
+[9/12] checking MSSCycleLink
+PASSED MSSCycleLink (12.38s)
+[10/12] checking MSSPolicyLink
+PASSED MSSPolicyLink (13.97s)
+[11/12] checking MSSOpenLink
+PASSED MSSOpenLink (12.88s)
+[12/12] checking MSSLinkAudit
+PASSED MSSLinkAudit (12.98s)
+Rechecking declarations from compiled Lean objects.
+Loaded 163 local modules. Direct external imports: 60.
+Repeated theorem name: Kodd.OrderedReport.targetExternalBit.eq_1
+Repeated theorem name: Kodd.directionNonnegative.eq_2
+Repeated theorem name: Kodd.directionNonnegative.eq_1
+Repeated theorem name: Kodd.headLift.congr_simp
+Repeated theorem name: Kodd.OrderedReport.Support.normalize.congr_simp
+Repeated theorem name: Kodd.Ori.flip.eq_1
+Repeated theorem name: Kodd.Ori.flip.eq_2
+Repeated theorem name: Kodd.affineGains.eq_1
+Repeated theorem name: Kodd.fixedAt.eq_1
+Lean kernel replay passed. Distinct theorem names: 2674. Occurrences: 2683. Repeats: 9. Alternate proofs checked: 0.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 42. No theorem excluded.
+ALL REQUESTED MODULES PASSED (12 compiled, 0 cached)
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bridge: 12 local modules, 151 imported parent modules, 65 distinct type and axiom reports, 0 warnings.
+24 printed definitions, 21 fully explicit types.
+Lean checked 131 theorem constants in 11 local modules (private and generated theorems included). The last module runs the audit.
+Kernel replay checked 2674 theorem names across this import closure (2683 occurrences, including 2552 parent occurrences).
+Union of reported axioms: Classical.choice, Quot.sound, propext.
+Local sources, objects, import closure and compiler logs checked.
+MATCH finite_checks.py
+MATCH construction_checks.py
+MATCH design_checks.py
+All requested checks passed.

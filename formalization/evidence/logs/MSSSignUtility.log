@@ -1,0 +1,28 @@
+MSS.Binary.signExact {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (γ : ℝ) (H : MSS.Binary.Shape) :
+  MSS.Binary.Model D γ H ↔
+    ∃ W L U,
+      MSS.Gain γ W ∧
+        (∀ (j : ι), MSS.PL.Loss (L j) ∧ H (L j)) ∧
+          MSS.Binary.Reference W L U ∧ ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → U (MSS.Utility.trade S j t) = 0
+'MSS.Binary.signExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.signVotes {ι : Type} [DecidableEq ι] [Fintype ι] (m : MSS.Binary.Menu ι) (γ : ℝ) (s : Bool)
+  (H : MSS.Binary.Shape) :
+  MSS.Binary.Direct m γ s H ↔
+    ∃ W L U,
+      MSS.Gain γ W ∧
+        (∀ (j : ι), MSS.PL.Loss (L j) ∧ H (L j)) ∧ MSS.Binary.Reference W L U ∧ MSS.Binary.AtReference m s U
+'MSS.Binary.signVotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.singletonVotes {ι : Type} [DecidableEq ι] [Fintype ι] {γ : ℝ} (m : MSS.Binary.Menu ι)
+  (u : ∀ q ∈ m, ∃ i, q.1.2 = {i}) (b : Bool) (ho : γ ≤ 1) (h : MSS.Binary.Direct m γ b MSS.Binary.anyLoss) :
+  MSS.Binary.Direct m γ b (MSS.Binary.signed 1) ∧
+    MSS.Binary.Direct m γ b (MSS.Binary.signed (-1)) ∧ MSS.Binary.Direct m γ b MSS.Binary.either
+'MSS.Binary.singletonVotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.otherAdditive {ι : Type} [DecidableEq ι] [Fintype ι] {u w h k : ℝ} (F : MSS.PL.Four ι) (hu : 0 < u)
+  (hw : u < w) (hh : w < h) (hk : h < k) (i j l m : Bool) (ne : ¬(i = true ∧ j = false ∧ l = false ∧ m = true)) :
+  ∃ W L v,
+    (∀ γ ≤ 1, MSS.Gain γ W) ∧
+      (∀ (j : ι), MSS.PL.Loss (L j) ∧ MSS.Binary.either (L j)) ∧
+        (∀ (j : ι),
+            Continuous (v j) ∧ StrictMono (v j) ∧ v j 0 = 0 ∧ v j 1 = W {j} ∧ ∀ (t : ℝ), 0 ≤ t → v j (-t) = -L j t) ∧
+          MSS.Binary.AtReference (MSS.Binary.posted F u w h k i j l m) true fun z => ∑ j, v j (z j)
+'MSS.Binary.otherAdditive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -74,6 +74,7 @@ theorem finite_affine_boundary {I : Type*} (S : Finset I) (a b : I → F)
       · exact affineAt_nonnegative_before (a j) (b j) s t (haS j hj).le hs.le hst.le
           (hclosed j hj)
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem rowEval_affineAt {n : Nat} (r α β : Row n F) (t : F) :
     rowEval r (fun i => affineAt t (α i) (β i)) = affineAt t (rowEval r α) (rowEval r β) := by
   simp only [rowEval, affineAt, mul_add, Finset.sum_add_distrib]

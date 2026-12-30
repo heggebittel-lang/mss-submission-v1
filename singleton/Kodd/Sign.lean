@@ -332,26 +332,31 @@ theorem switchCount_lt_length_of_ne_nil {σ : List Ori} (hσ : σ ≠ []) :
 
 def chooseSign (x : F) : Ori := if 0 ≤ x then .plus else .minus
 
+omit [IsStrictOrderedRing F] in
 theorem chooseSign_compatible (x : F) : compatibleEntry x (chooseSign x) := by
   unfold chooseSign
   split_ifs with h
   · exact h
   · exact le_of_lt (lt_of_not_ge h)
 
+omit [IsStrictOrderedRing F] in
 theorem map_chooseSign_compatible (xs : List F) :
     compatibleCompletion xs (xs.map chooseSign) := by
   induction xs with
   | nil => exact List.Forall₂.nil
   | cons x xs ih => exact List.Forall₂.cons (chooseSign_compatible x) ih
 
+omit [IsStrictOrderedRing F] in
 theorem reversal_mono {τ : Ori} {K L : Nat} {xs : List F}
     (hKL : K ≤ L) (h : reversalAtMost τ K xs) : reversalAtMost τ L xs := by
   obtain ⟨σ, hc, hs, hb⟩ := h
   exact ⟨σ, hc, hs, hb.trans hKL⟩
 
+omit [IsStrictOrderedRing F] in
 theorem reversal_nil (τ : Ori) (K : Nat) : reversalAtMost τ K ([] : List F) := by
   exact ⟨[], List.Forall₂.nil, trivial, Nat.zero_le K⟩
 
+omit [IsStrictOrderedRing F] in
 theorem saturated_cons (τ : Ori) (K : Nat) (x : F) (xs : List F)
     (hK : xs.length ≤ K) :
     reversalAtMost τ K (x :: xs) ↔ compatibleEntry x τ := by
@@ -369,6 +374,7 @@ theorem saturated_cons (τ : Ori) (K : Nat) (x : F) (xs : List F)
     have hb := switchCount_go_le_length τ (xs.map chooseSign)
     simpa only [switchCount, List.length_map] using hb.trans (by simpa using hK)
 
+omit [IsStrictOrderedRing F] in
 theorem tighten_of_length_le (τ : Ori) (K : Nat) (xs : List F)
     (h : reversalAtMost τ (K+1) xs) (hlen : xs.length ≤ K+1) :
     reversalAtMost τ K xs := by
@@ -380,6 +386,7 @@ theorem tighten_of_length_le (τ : Ori) (K : Nat) (xs : List F)
   · have hb := switchCount_lt_length_of_ne_nil hn
     omega
 
+omit [IsStrictOrderedRing F] in
 theorem zero_head_direction (K : Nat) (xs : List F) (hlen : xs.length ≤ K+1) :
     ∃ τ : Ori, reversalAtMost τ K (0 :: xs) := by
   cases xs with

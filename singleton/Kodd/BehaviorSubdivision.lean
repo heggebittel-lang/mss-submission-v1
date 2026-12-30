@@ -62,7 +62,7 @@ private theorem nonzeroSigns_zero_prefix (k : ℕ) (xs : List ℝ) :
     nonzeroSigns (List.replicate k 0 ++ xs) = nonzeroSigns xs := by
   induction k with
   | zero => rfl
-  | succ k ih => simpa [List.replicate_succ,nonzeroSigns,forcedSign] using ih
+  | succ k ih => simp [List.replicate_succ,nonzeroSigns,forcedSign]
 
 private theorem SlopeRefines.nonzero_eq {s : ℝ} {xs ys : List ℝ} (h : SlopeRefines s xs ys) :
     nonzeroSigns (differences s ys) = nonzeroSigns (differences s xs) := by
@@ -92,7 +92,7 @@ theorem SlopeRefines.reversal_iff {s : ℝ} {xs ys : List ℝ} (h : SlopeRefines
     | zero => rfl
     | succ k =>
       simp only [List.replicate_succ] at hz ⊢
-      simp [closedReversalAtMost,forcedSign,hz,differences,nonzeroSigns]
+      simp [closedReversalAtMost,forcedSign,differences,nonzeroSigns]
   | @next s m k xs ys _ =>
     simp only [List.replicate_succ,List.cons_append,differences] at hz ⊢
     simp only [closedReversalAtMost,hz]
@@ -176,7 +176,8 @@ theorem interpolate_reaches (b v s : ℝ) (ps : List (ℝ × ℝ)) (hs : 0 < s)
     have hq : 0 ≤ (w-v)/s := div_nonneg (sub_nonneg.mpr hw) hs.le
     refine ⟨b+(w-v)/s,by linarith,?_⟩
     change v+s*(b+(w-v)/s-b) = w
-    field_simp [hs.ne'] <;> ring
+    field_simp [hs.ne']
+    ring
   | cons p ps ih =>
     obtain ⟨c,u⟩ := p
     obtain ⟨hbc,hvu,hps⟩ := hp
@@ -193,7 +194,8 @@ theorem interpolate_reaches (b v s : ℝ) (ps : List (ℝ × ℝ)) (hs : 0 < s)
       refine ⟨t,ht₁,?_⟩
       rw [interpolate,spliceAt,if_pos ht₂]
       change v+d*(b+(w-v)/d-b) = w
-      field_simp [hd.ne'] <;> ring
+      field_simp [hd.ne']
+      ring
     · obtain ⟨t,ht,he⟩ := ih c u d hd hps (le_of_not_ge hu)
       have hct : c < t := by
         refine lt_of_le_of_ne ht ?_

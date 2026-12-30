@@ -15,9 +15,11 @@ theorem ordered_fixedAt {n : ℕ} (D : Dataset n F) (τ : Ori) (K : ℕ) (α : R
   simp only [fixedAt,base_iff]
   simp only [Dataset.toData,List.forall_mem_map,curvature_eq]
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_commonClass_iff {n : ℕ} (D : Dataset n F) (K : ℕ) :
     D.CommonFits K ↔ ∃ α : Row n F, commonAt D.toData K α := Iff.rfl
 
+omit [IsStrictOrderedRing F] in
 theorem source_attribute_unique_knot {n : ℕ} (u : StarSpec n F) {k l : KnotClass n F}
     {i : Fin n} (hk : k ∈ u.knots) (hl : l ∈ u.knots) (hi : i ∈ k.sources)
     (hj : i ∈ l.sources) : k = l := by
@@ -31,6 +33,7 @@ section
 
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : Nat}
 
+omit [IsStrictOrderedRing F] in
 theorem oddMovement_of_parts (τ : Ori) (α β : Row n F) (ks : List (Knot n F))
     (hodd : ∀ k ∈ everyOther ks, directionNonnegative τ (rowEval k.rep α-rowEval k.rep β))
     (heven : ∀ k ∈ everyOther ks.tail, rowEval k.rep β = rowEval k.rep α) :
@@ -65,6 +68,7 @@ theorem singleton_direction_inequality (τ : Ori) (s z c : F) (hc : 0 < c)
     dsimp [directionNonnegative]
     nlinarith
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem zeroHead_of_first_knot (st : Star n F) (α : Row n F) (f : Knot n F)
     (ks : List (Knot n F)) (hk : st.knots = f::ks)
     (hz : rowEval f.rep α/f.threshold-α st.target = 0) : zeroHead (curvature st α) := by
@@ -82,6 +86,7 @@ theorem ordered_threshold_order (st : StarSpec n F) :
   · simpa only [StarSpec.toStar, List.map_map, Function.comp_def, KnotClass.toKnot, List.pairwise_map]
       using st.threshold_strict
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_ties_of_singletons (st : StarSpec n F) (α : Fin n → F)
     (hs : ∀ k ∈ st.knots, k.sources = {k.rep}) : ties (StarSpec.toStar st) α := by
   rw [exact_ties]
@@ -89,6 +94,7 @@ theorem ordered_ties_of_singletons (st : StarSpec n F) (α : Fin n → F)
   have heq : i = k.rep := by simpa only [hs k hk, Finset.mem_singleton] using hi
   rw [heq]
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_singleton_gain_order (u : StarSpec n F) (α : Fin n → F)
     (hQ : u.queryCount = 1) (hp : ∀ i, 0 < α i) :
     increasingFrom 0 (gainValues (StarSpec.toStar u) α) := by

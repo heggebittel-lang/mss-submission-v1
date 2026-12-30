@@ -1,0 +1,305 @@
+## MSSNumberLink
+MSS.Link.Numbering.labels.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (i : Fin n), f i < n) ∧
+        f N.focal.target = 0 ∧
+          f N.first.rep = 1 ∧
+            List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+              List.map f (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther N.tail)) =
+                  List.range' 3 ((K + 1) / 2) 2 ∧
+                List.map f (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther (N.second :: N.tail))) =
+                  List.range' 2 ((K + 2) / 2) 2
+'MSS.Link.Numbering.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSEdgeLink
+MSS.Link.Numbering.singlePay.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
+  {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {i j z : Fin n}
+  (h : MSS.Link.Numbering.Raw N i j) (g : MSS.Link.Numbering.Raw N i z) : j = z
+'MSS.Link.Numbering.singlePay' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.legal.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {i j : Fin n} (h : MSS.Link.Numbering.Raw N i j) :
+  j ≠ N.focal.target ∧ j ≠ i
+'MSS.Link.Numbering.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.range.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (j : Fin n) :
+  (∃ i, MSS.Link.Numbering.Raw N i j) ↔ j ∈ Kodd.OrderedReport.activeTargetSet D N.focal
+'MSS.Link.Numbering.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.recover.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) {f : Fin n → ℕ} (p : Function.Injective f)
+  (i j : Fin n) : (f i, f j) ∈ MSS.Link.Numbering.outside N f ↔ MSS.Link.Numbering.Raw N i j
+'MSS.Link.Numbering.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.sources.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} [IsStrictOrderedRing F] (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (i : Fin n) :
+  (∃ j, MSS.Link.Numbering.Raw N i j) ↔
+    i = N.head ∨ i ∈ List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther N.tail)
+'MSS.Link.Numbering.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSIncidenceLink
+MSS.Link.Numbering.inFamily.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (i : Fin n), f i < n) ∧
+        f N.focal.target = 0 ∧
+          List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+            MSS.Incidence.Critical ((K + 1) / 2) ((K + 2) / 2) (n - 1) (MSS.Link.Numbering.outside N f)
+'MSS.Link.Numbering.inFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.classified.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (k : 1 ≤ K) (p : D.FixedFits τ (K + 1)) (q : ¬D.FixedFits τ K)
+  (b : D.queryCount ≤ Kodd.OrderedReport.fixedBudget K) :
+  D.queryCount = Kodd.OrderedReport.fixedBudget K ∧
+    ∃ N f E,
+      Function.Injective f ∧
+        (∀ (i : Fin n), f i < n) ∧
+          f N.focal.target = 0 ∧
+            List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+              (∀ (i j : Fin n), (f i, f j) ∈ ↑E ↔ MSS.Link.Numbering.Raw N i j) ∧
+                Finset.card ↑E = D.queryCount - N.focal.queryCount
+'MSS.Link.Numbering.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.familyCount (n K : ℕ) (hn : K + 3 ≤ n) :
+  have t := (K + 1) / 2;
+  have ell := n - K - 3;
+  Nat.card (MSS.Link.Numbering.Family n K) =
+    if K % 2 = 0 then 2 * (t + 1).factorial else (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Link.Numbering.familyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSSignLink
+MSS.Link.compatible (x y : ℝ) (s : Kodd.Ori) :
+  Kodd.compatibleEntry (y - x) s ↔ MSS.Variation.compatible (MSS.Link.sign s) x y
+'MSS.Link.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.labels (x : ℝ) (s : List ℝ) (l : List Kodd.Ori) :
+  Kodd.compatibleCompletion (Kodd.differences x s) l ↔ MSS.Variation.assigned x s (List.map MSS.Link.sign l)
+'MSS.Link.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.switches (l : List Kodd.Ori) : Kodd.switchCount l = MSS.Variation.count none (List.map MSS.Link.sign l)
+'MSS.Link.switches' depends on axioms: [propext]
+MSS.Link.pinned (τ : Kodd.Ori) (l : List Kodd.Ori) :
+  Kodd.startsWith τ l ↔ MSS.Variation.starts (MSS.Link.sign τ) (List.map MSS.Link.sign l)
+'MSS.Link.pinned' does not depend on any axioms
+MSS.Link.assignments (τ : Kodd.Ori) (k : ℕ) (x : ℝ) (s : List ℝ) :
+  Kodd.reversalAtMost τ k (Kodd.differences x s) ↔ MSS.Variation.FixedSigns (MSS.Link.sign τ) x k s
+'MSS.Link.assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.lists (x y : ℝ) (ps : List (ℝ × ℝ)) : Kodd.pointSlopes x y ps = MSS.Variation.differences x y ps
+'MSS.Link.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSAnswerLink
+MSS.Link.records {n : ℕ} (D : MSS.PL.Report (Fin n)) :
+  MSS.Link.Tracks D (MSS.Link.queries D) ∧
+    (MSS.Link.queries D).length = D.support.card ∧
+      (List.map (fun q => (q.target, q.sources)) (MSS.Link.queries D)).Nodup
+'MSS.Link.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.grid {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (j : Fin n) : D.nodes j = Kodd.thresholdKeys B j
+'MSS.Link.Tracks.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.points_eq {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} {α : Kodd.Row n ℝ}
+  {Y : Fin n → ℝ → ℝ} (h : MSS.Link.Tracks D B) (o : MSS.Link.Exact D α Y) (j : Fin n) :
+  (Kodd.groupStar B j).points α = MSS.Link.points D Y j
+'MSS.Link.Tracks.points_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.base_iff {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (α : Kodd.Row n ℝ) : Kodd.base (Kodd.normalizedBundleData B) α ↔ ∃ Y, MSS.Link.Chart D α Y
+'MSS.Link.Tracks.base_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSBehaviorLink
+MSS.Link.Tracks.perRow {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} {α : Kodd.Row n ℝ}
+  {Y : Fin n → ℝ → ℝ} (h : MSS.Link.Tracks D B) (o : MSS.Link.Exact D α Y) (j : Fin n) (τ : Kodd.Ori) (k : ℕ) :
+  Kodd.reversalAtMost τ k (Kodd.curvature (Kodd.groupStar B j) α) ↔
+    MSS.Variation.FixedSigns (MSS.Link.sign τ) (α j) k (MSS.Link.recorded D Y j)
+'MSS.Link.Tracks.perRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.fixed {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (τ : Kodd.Ori) (k : ℕ) (α : Kodd.Row n ℝ) :
+  Kodd.fixedAt (Kodd.normalizedBundleData B) τ k α ↔ MSS.Link.Pinned D (MSS.Link.sign τ) k α
+'MSS.Link.Tracks.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.common {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (k : ℕ) (α : Kodd.Row n ℝ) : Kodd.commonAt (Kodd.normalizedBundleData B) k α ↔ ∃ b, MSS.Link.Pinned D b k α
+'MSS.Link.Tracks.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.free {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (k : ℕ) (α : Kodd.Row n ℝ) : Kodd.freeAt (Kodd.normalizedBundleData B) k α ↔ MSS.Link.Independent D k α
+'MSS.Link.Tracks.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.valuation {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (α : Kodd.Row n ℝ) :
+  Kodd.base (Kodd.normalizedBundleData B) α ↔
+    (∀ (i : Fin n), 0 < α i) ∧ MSS.PL.Realized D (MSS.Link.sumGifts α) fun x => 0
+'MSS.Link.Tracks.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.utility {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) : MSS.Link.Pinned D b k α ↔ Kodd.rawBundleCompatible B (MSS.Link.dir b) k α
+'MSS.Link.Tracks.utility' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.matrix {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.Pinned D b k α ↔
+    ∃ s ∈ Kodd.allowedPatterns (Kodd.normalizedBundleData B) (MSS.Link.dir b) k,
+      Kodd.matrixCell (Kodd.normalizedBundleData B) s α
+'MSS.Link.Tracks.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.rawMatrix {n : ℕ} (D : MSS.PL.Report (Fin n)) (b : Bool) (k : ℕ) :
+  (∃ α, MSS.Link.Pinned D b k α) ↔
+    ∃ s ∈ Kodd.allowedPatterns (Kodd.normalizedBundleData (MSS.Link.queries D)) (MSS.Link.dir b) k,
+      (Kodd.unitCone (Kodd.H (Kodd.normalizedBundleData (MSS.Link.queries D)))
+          (Kodd.M (Kodd.normalizedBundleData (MSS.Link.queries D)))
+          (Kodd.G (Kodd.normalizedBundleData (MSS.Link.queries D)).stars s)).Nonempty
+'MSS.Link.rawMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSArcLink
+MSS.Link.Arcs.tracks {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) :
+  MSS.Link.Tracks D (Kodd.singletonQueries E v p)
+'MSS.Link.Arcs.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.read {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) {e : Kodd.CompensationArc n} (t : ℝ) :
+  D.asks (Kodd.arcTarget e) {Kodd.arcSource e} t ↔ e ∈ E ∧ v e = t
+'MSS.Link.Arcs.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.size {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) : D.support.card = E.card
+'MSS.Link.Arcs.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.toArcs {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) :
+  ∃ E v, (∀ e ∈ E, 0 < v e) ∧ MSS.Link.Arcs D E v
+'MSS.Link.toArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.report_spec {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (v : Kodd.CompensationArc n → ℝ)
+  (p : ∀ e ∈ E, 0 < v e) : MSS.Link.Arcs (MSS.Link.report E v p) E v
+'MSS.Link.report_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.orders {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) (b : Bool) :
+  MSS.Link.Orders D b = MSS.Singleton.localOrders E v p (MSS.Singleton.policy b)
+'MSS.Link.Arcs.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.free {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) (k : ℕ) :
+  k ∈ MSS.Link.FreeOrders D ↔ ∃ α, Kodd.freeAt (Kodd.singletonData E v p) k α
+'MSS.Link.Arcs.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSLinkedResults
+MSS.Link.Arcs.projected {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (b : Bool) :
+  MSS.Link.Projected D b = MSS.Singleton.fullOrders E v (MSS.Singleton.policy b)
+'MSS.Link.Arcs.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.theorem2 {n : ℕ} {D : MSS.PL.Report (Fin n)} (s : MSS.Space.Single D) (b : Bool) {d : ℕ}
+  (m : IsLeast (MSS.Link.Orders D b) d) : IsLeast (MSS.Link.Projected D b) (min d 1)
+'MSS.Link.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.costs_eq (n K : ℕ) (b : Bool) : MSS.Link.costs n K b = MSS.Singleton.physicalCosts n K b
+'MSS.Link.costs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.minimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) : IsLeast (MSS.Link.costs n K b) (MSS.Singleton.price b K)
+'MSS.Link.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.empty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) : MSS.Link.costs n K b = ∅
+'MSS.Link.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openMinimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E l u α,
+    E.card = MSS.Singleton.price b K ∧
+      IsLeast (MSS.Link.costs n K b) E.card ∧
+        IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+          (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+            (∀ (i : Fin n), 0 < α i) ∧
+              ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+                ∃ (p : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+                  have R := MSS.Link.report E (MSS.Singleton.readThreshold E a) p;
+                  MSS.Space.Single R ∧
+                    R.support.card = E.card ∧
+                      (∀ (e : ↥E), R.asks (Kodd.arcTarget ↑e) {Kodd.arcSource ↑e} (a e)) ∧
+                        MSS.Link.Pinned R true (K + 1) α ∧
+                          IsLeast (MSS.Link.Orders R b) (K + 1) ∧ IsLeast (MSS.Link.Projected R b) 1
+'MSS.Link.openMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.discrepancies_eq (n q : ℕ) (b : Bool) : MSS.Link.discrepancies n q b = MSS.Singleton.drops n q b
+'MSS.Link.discrepancies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.sharpDiscrepancy (n q : ℕ) (b : Bool) : IsGreatest (MSS.Link.discrepancies n q b) (MSS.Singleton.bound n q b)
+'MSS.Link.sharpDiscrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.allDrops (d : ℕ) (b : Bool) : ∃ n, d ∈ MSS.Link.discrepancies n (MSS.Singleton.price b d) b
+'MSS.Link.allDrops' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.freeCosts_eq (n : ℕ) : MSS.Link.freeCosts n = MSS.Five.budgets n
+'MSS.Link.freeCosts_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentSix {n : ℕ} (hn : 3 ≤ n) : IsLeast (MSS.Link.freeCosts n) 6
+'MSS.Link.independentSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentOne {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (u : MSS.Space.Consistent D) :
+  1 ∈ MSS.Link.FreeOrders D
+'MSS.Link.independentOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSCycleLink
+MSS.Link.cycleTest {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) :
+  MSS.Link.LinearFit D ↔ MSS.Link.Balanced D
+'MSS.Link.cycleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.LinearFit.zeroOrder {n : ℕ} {D : MSS.PL.Report (Fin n)} (r : MSS.Link.LinearFit D) : 0 ∈ MSS.Link.FreeOrders D
+'MSS.Link.LinearFit.zeroOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.balancedZero {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (m : MSS.Link.Balanced D) :
+  0 ∈ MSS.Link.FreeOrders D
+'MSS.Link.balancedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.twoLinear {R : MSS.PL.Report (Fin 2)} (h : MSS.Space.Single R) : MSS.Link.LinearFit R
+'MSS.Link.twoLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentTwo {R : MSS.PL.Report (Fin 2)} (h : MSS.Space.Single R) : 0 ∈ MSS.Link.FreeOrders R
+'MSS.Link.independentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSPolicyLink
+MSS.Link.independentGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.Independent D k α ↔
+    (∀ (j : Fin n), 0 < α j) ∧
+      ∃ L,
+        MSS.Link.Exact D α L ∧
+          ∀ (j : Fin n),
+            MSS.PL.Loss (L j) ∧
+              ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FreeSigns (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.independentGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.fixedGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.FixedGridTest D b k α ↔
+    (∀ (j : Fin n), 0 < α j) ∧
+      ∃ L,
+        MSS.Link.Exact D α L ∧
+          ∀ (j : Fin n),
+            MSS.PL.Loss (L j) ∧
+              ∀ (s : List ℝ),
+                MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.fixedGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (k : ℕ) :
+  (∃ b α, MSS.Link.FixedGridTest D b k α) ↔
+    ∃ b α,
+      (∀ (j : Fin n), 0 < α j) ∧
+        ∃ L,
+          MSS.Link.Exact D α L ∧
+            ∀ (j : Fin n),
+              MSS.PL.Loss (L j) ∧
+                ∀ (s : List ℝ),
+                  MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.commonGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.restrictGrids {n k : ℕ} {D : MSS.PL.Report (Fin n)} {α : Kodd.Row n ℝ} (b : Bool)
+  (h : MSS.Link.FixedGridTest D b k α) : MSS.Link.Pinned D b k α
+'MSS.Link.restrictGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.fixedLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (b : Bool)
+  (u : ∃ α, MSS.Link.Pinned D b (k + 1) α) (v : ¬∃ α, MSS.Link.Pinned D b k α) :
+  k + 3 ≤ n ∧ k + 2 + (k + 3) / 2 ≤ D.support.card
+'MSS.Link.fixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D)
+  (bound : D.support.card ≤ k + 2 + (k + 3) / 2) (u : ∃ b α, MSS.Link.Pinned D b (k + 1) α) :
+  ∃ b α, MSS.Link.Pinned D b k α
+'MSS.Link.commonLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.threeRaw {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (bound : D.support.card ≤ 3) :
+  ∃ b α, MSS.Link.Pinned D b 0 α
+'MSS.Link.threeRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonZero {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (bound : D.support.card ≤ 3)
+  (u : ∃ b α, MSS.Link.Pinned D b 1 α) : ∃ b α, MSS.Link.Pinned D b 0 α
+'MSS.Link.commonZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentHigher {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (p : 0 < k)
+  (m : k + 1 ∈ MSS.Link.FreeOrders D) : k ∈ MSS.Link.FreeOrders D
+'MSS.Link.independentHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (f : k ∈ MSS.Link.FreeOrders D)
+  (z : 0 ∉ MSS.Link.FreeOrders D) : 3 ≤ n ∧ 6 ≤ D.support.card
+'MSS.Link.independentLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSOpenLink
+MSS.Link.open_subset_exact (n K : ℕ) (b : Bool) : MSS.Link.openQuestions n K b ⊆ MSS.Link.costs n K b
+'MSS.Link.open_subset_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.universalBox {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E l u α,
+    E.card = MSS.Singleton.price b K ∧
+      IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+        (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+          (∀ (i : Fin n), 0 < α i) ∧
+            ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+              (∀ (i : ↥E), 0 < a i) ∧
+                (∃ D, MSS.Link.Arcs D E (MSS.Singleton.readThreshold E a)) ∧
+                  ∀ (D : MSS.PL.Report (Fin n)),
+                    MSS.Link.Arcs D E (MSS.Singleton.readThreshold E a) →
+                      D.support.card = E.card ∧
+                        MSS.Link.Pinned D true (K + 1) α ∧
+                          IsLeast (MSS.Link.Orders D b) (K + 1) ∧
+                            IsLeast (MSS.Link.Projected D b) 1 ∧
+                              ∀ (τ : Bool) (β : Kodd.Row n ℝ), b = true ∨ τ = true → ¬MSS.Link.Pinned D τ K β
+'MSS.Link.universalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openSharp {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Link.openQuestions n K b) (MSS.Singleton.price b K)
+'MSS.Link.openSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.openEmpty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) : MSS.Link.openQuestions n K b = ∅
+'MSS.Link.openEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]

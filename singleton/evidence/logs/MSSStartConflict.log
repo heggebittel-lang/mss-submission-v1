@@ -1,0 +1,12 @@
+MSS.Tables.Conflict.impossible (τ : Kodd.Ori) (k : ℕ) :
+  ¬Kodd.singletonFeasible (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price ⋯ τ k
+'MSS.Tables.Conflict.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Conflict.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Conflict.whole) MSS.Tables.Conflict.price ⋯)
+    Kodd.Ori.plus 1 MSS.Tables.Conflict.revised
+'MSS.Tables.Conflict.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Conflict.essential (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price ⋯ P = ∅ ∧
+    IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price P) 1 ∧
+      IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Conflict.whole) MSS.Tables.Conflict.price ⋯ P) 1
+'MSS.Tables.Conflict.essential' depends on axioms: [propext, Classical.choice, Quot.sound]

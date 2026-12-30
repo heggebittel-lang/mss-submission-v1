@@ -1,0 +1,10 @@
+MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Singleton.bound n q b) :
+  ∃ ι x S U E,
+    IsOpen U ∧
+      U.Nonempty ∧
+        E.card ≤ q ∧
+          (∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x) ∧
+            ∀ a ∈ U, ∃ v, ∃ (hv : ∀ x ∈ E, 0 < v x), (∀ (i : ι), v (S.arc i) = a i) ∧ MSS.Singleton.dropAt b E v hv d
+'MSS.Singleton.sharpOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.gapMaximum (n q : ℕ) (b : Bool) : IsGreatest (MSS.Singleton.drops n q b) (MSS.Singleton.bound n q b)
+'MSS.Singleton.gapMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]

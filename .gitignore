@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 /formalization/_build/
 /singleton/_build/
+/bridge/_build/
 *.olean
 *.ilean
 *.aux

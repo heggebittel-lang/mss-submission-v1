@@ -1,6 +1,6 @@
 # Replication
 
-Use Python 3.10 or newer with the standard library. Run the following in this directory with assertions enabled.
+Use Python 3.10 or newer with the standard library. Run `python build.py --replication-only` from the repository root to compare all three outputs with their archived values. To run the scripts separately, use the following commands in this directory with assertions enabled.
 
 ~~~sh
 python finite_checks.py
@@ -15,6 +15,8 @@ The outputs should match the corresponding files in [expected](expected/). The c
 - `finite_checks.py` uses one strictly positive gain per item for the exact additive reports. It checks the completion and six-question examples, budget inversion, graph counts, and the four- and eight-question designs, including all corners of coordinate perturbations of size 1/100.
 - `construction_checks.py` checks selected critical reductions (Appendices E and H), the two-row construction in Appendix F, submodular witnesses, geometric spacing, Figures 1 and 2, and the reporting tolerance.
 - `design_checks.py` imports the homogeneous Fourier–Motzkin solver from `finite_checks.py`. It checks the terminal-slope example, two cycle examples, local retention bounds, the four posted offers and Appendix G. It computes volumes directly from intersections in threshold coordinates, including degenerate cases. The final two searches use integer prices below 16 and 44. These grids contain the optimizers in Table 4. The claim for all real prices follows from the paper's inequality.
+
+For a prescribed start, the first assigned sign applies even when the first difference is zero. The helper `switches` returns `None` when the first nonzero slope change occurs at the first difference and contradicts that assignment. A regression test compares this helper with direct sign assignments in 242 short cases. The separate function `minimum` returns `None` if no fit is found within the searched range.
 
 The binary checks permit either choice at indifference. The alternative patterns use strict additive witnesses. Ordered thresholds are imposed for the coverage calculation only. The reported percentages divide the binary share by the exact share of the same ordered region.
 

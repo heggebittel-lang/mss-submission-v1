@@ -21,6 +21,7 @@ theorem base_iff (D : Dataset n F) (α : Row n F) :
     obtain ⟨k,_,rfl⟩ := List.mem_map.mp hx
     exact hp k.rep
 
+omit [IsStrictOrderedRing F] in
 theorem secantTail_eq (α : Row n F) (b x : F) (ks : List (KnotClass n F)) :
     secantsFrom α b x (ks.map KnotClass.toKnot) = secantTail α b x ks := by
   induction ks generalizing b x with
@@ -28,11 +29,13 @@ theorem secantTail_eq (α : Row n F) (b x : F) (ks : List (KnotClass n F)) :
   | cons k ks ih =>
     simp only [List.map_cons,secantsFrom,KnotClass.toKnot,rowEval_basis,secantTail,ih]
 
+omit [IsStrictOrderedRing F] in
 theorem pos_secants_eq (st : StarSpec n F) (α : Row n F) :
     secantsFrom α 0 0 st.toStar.knots = positiveSecants α st := by
   simp only [StarSpec.toStar,secantTail_eq,positiveSecants]
   cases st.knots <;> simp [secantTail]
 
+omit [IsStrictOrderedRing F] in
 theorem curvature_eq (st : StarSpec n F) (α : Row n F) :
     curvature st.toStar α = curvatureDiffs α st := by
   rw [curvature,pos_secants_eq]
@@ -44,6 +47,7 @@ theorem fixedFits_iff_exists (D : Dataset n F) (τ : Ori) (K : ℕ) :
   simp only [Dataset.FixedFits,fixedAt,base_iff]
   simp only [Dataset.toData,List.forall_mem_map,curvature_eq]
 
+omit [IsStrictOrderedRing F] in
 theorem diff_length (st : StarSpec n F) (α : Row n F) :
     (curvatureDiffs α st).length = st.knots.length := by
   rw [← curvature_eq,curvature_length]

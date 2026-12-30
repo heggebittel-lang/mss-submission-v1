@@ -1,0 +1,9 @@
+MSS.Singleton.pathRealMinimum {n K : ℕ} (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n ℝ true K) (MSS.Singleton.price true K)
+'MSS.Singleton.pathRealMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.pathSubfieldMinimum {n K : ℕ} (B : Subfield ℝ) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.costs n (↥B) true K) (MSS.Singleton.price true K)
+'MSS.Singleton.pathSubfieldMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.pathRealMinimum: project proof dependency checks passed
+MSS.Singleton.pathSubfieldMinimum: project proof dependency checks passed
+MSS.ThreeEdges.unconditional: project proof dependency checks passed

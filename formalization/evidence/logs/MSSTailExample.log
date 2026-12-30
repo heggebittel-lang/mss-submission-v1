@@ -1,0 +1,23 @@
+MSS.Variation.lastSecant {b : Bool} {A d : ℝ} {l : List (ℝ × ℝ)} {p : List ℝ} (a : 0 < A) (h : MSS.PL.Times 0 l)
+  (eq : MSS.Variation.differences 0 0 l = p ++ [d]) (K : ℕ) :
+  (∃ L,
+      MSS.PL.Loss L ∧
+        MSS.PL.Fits L l ∧
+          ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b A K (MSS.Variation.slopes L 0 s)) ↔
+    MSS.PL.strictPoints 0 0 l ∧
+      (∀ z ∈ l, 0 ≤ MSS.Variation.orientation b * (z.2 - A * z.1)) ∧
+        0 < d ∧ MSS.Variation.FixedSigns b A K (p ++ [d, MSS.Variation.terminal (MSS.Variation.orientation b) A d])
+'MSS.Variation.lastSecant' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.oneObserved (K : ℕ) :
+  MSS.Variation.FixedSigns true 1 K (MSS.Variation.differences 0 0 MSS.Variation.twoHeights) ↔ 1 ≤ K
+'MSS.Variation.oneObserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.twoOnHalfLine (K : ℕ) :
+  (∃ L,
+      MSS.PL.Loss L ∧
+        MSS.PL.Fits L MSS.Variation.twoHeights ∧
+          ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns true 1 K (MSS.Variation.slopes L 0 s)) ↔
+    2 ≤ K
+'MSS.Variation.twoOnHalfLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.linearTailFails {L : ℝ → ℝ} (h : MSS.PL.Fits L MSS.Variation.twoHeights)
+  (last : ∀ (t : ℝ), 2 ≤ t → L t = L 2 + (t - 2) / 2) (t : ℝ) : 3 < t → L t < t
+'MSS.Variation.linearTailFails' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,6 +9,7 @@ namespace Kodd.OrderedReport
 
 variable {n : ℕ} {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_outside_depth (D : Dataset n F)
     (st : StarSpec n F) (K : ℕ) (hst : st ∈ D.stars)
     (hdepth : st.knots.length = K+2) (hcount : D.queryCount = fixedBudget K) :
@@ -45,6 +46,7 @@ theorem all_one_of_sum_eq_length (xs : List Nat) (h : ∀ x ∈ xs, 1 ≤ x)
     · exact haeq
     · exact ih (fun y hy => h y (by simp [hy])) hteq x hx
 
+omit [IsStrictOrderedRing F] in
 theorem focal_singletons (st : StarSpec n F)
     (hcount : st.queryCount = st.knots.length) : ∀ k ∈ st.knots, k.sources = {k.rep} := by
   classical
@@ -56,6 +58,7 @@ theorem focal_singletons (st : StarSpec n F)
   have hsub : ({k.rep} : Finset (Fin n)) ⊆ k.sources := Finset.singleton_subset_iff.mpr k.rep_mem
   exact (Finset.eq_of_subset_of_card_le hsub (by simp [hcard])).symm
 
+omit [IsStrictOrderedRing F] in
 theorem reps_nodup (st : StarSpec n F) :
     (st.knots.map KnotClass.rep).Nodup := by
   have hlemma : ∀ ks : List (KnotClass n F),
@@ -89,6 +92,7 @@ theorem pairwise_after {A : Type*} {R : A → A → Prop} (pre xs : List A) (a :
   | nil => exact List.pairwise_cons.mp h
   | cons p ps ih => exact ih (List.pairwise_cons.mp h).2
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_representatives_recorded (D : Dataset n F) :
     ∀ s ∈ (Dataset.toData D).stars, ∀ k ∈ s.knots, k.rep ∈ k.sources := by
   intro s hs k hk
@@ -96,6 +100,7 @@ theorem ordered_representatives_recorded (D : Dataset n F) :
   obtain ⟨q, _, rfl⟩ := List.mem_map.mp hk
   exact List.mem_map.mpr ⟨q.rep, Finset.mem_toList.mpr q.rep_mem, rfl⟩
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_focal_tie_columns (st : StarSpec n F)
     (hcount : st.queryCount = st.knots.length) (i : Fin n) :
     ∀ k ∈ (StarSpec.toStar st).knots, ∀ c ∈ k.sources, c i = k.rep i := by
@@ -106,6 +111,7 @@ theorem ordered_focal_tie_columns (st : StarSpec n F)
   have heq : c = basisRow q.rep := by simpa [KnotClass.toKnot, hsingle] using hc
   exact congrFun heq i
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_focal_target_column (st : StarSpec n F) :
     ∀ k ∈ (StarSpec.toStar st).knots, k.rep st.target = 0 := by
   intro k hk
@@ -113,6 +119,7 @@ theorem ordered_focal_target_column (st : StarSpec n F) :
   have hn := st.nonself q hq q.rep q.rep_mem
   simp [KnotClass.toKnot, basisRow, Ne.symm hn]
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_source_used_outside (D : Dataset n F)
     (st : StarSpec n F) (i : Fin n)
     (h : actualSourceUsedOutside (Dataset.toData D) (StarSpec.toStar st) i) :
@@ -127,6 +134,7 @@ theorem ordered_source_used_outside (D : Dataset n F)
   subst j
   exact ⟨u, hu, fun heq => hne (congrArg StarSpec.toStar heq), k, hk, Finset.mem_toList.mp hj⟩
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_keep_selected (st : StarSpec n F)
     (pre post : List (KnotClass n F)) (k : KnotClass n F)
     (hknots : st.knots = pre ++ k::post) :

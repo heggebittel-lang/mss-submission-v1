@@ -1,0 +1,18 @@
+MSS.PL.additiveTest {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (x σ : ι → ℝ) :
+  MSS.PL.AdditiveFit D x σ ↔ (∀ (i : ι), 0 < x i) ∧ MSS.PL.FiniteFit D (fun S => ∑ i ∈ S, x i) σ
+'MSS.PL.additiveTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.additiveBridge {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (σ : ι → ℝ) :
+  (∃ x, MSS.PL.AdditiveFit D x σ) ↔ ∃ W, MSS.Gain 1 W ∧ MSS.PL.Realized D W σ
+'MSS.PL.additiveBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.theorem1 {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (h : MSS.Space.Single D)
+  (c : MSS.Space.Consistent D) : (∃ x, MSS.PL.AdditiveFit D x fun x => 1) ∧ ∃ x, MSS.PL.AdditiveFit D x fun x => -1
+'MSS.PL.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.PL.inclusionOnly {ι : Type} [DecidableEq ι] [Fintype ι] (D : MSS.PL.Report ι) (c : MSS.Space.Consistent D) (σ : ℝ)
+  (s : σ = 1 ∨ σ = -1) : ∃ W, W ∅ = 0 ∧ MSS.Utility.Inc W ∧ MSS.PL.Realized D W fun x => σ
+'MSS.PL.inclusionOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.curvatureFloor {ι : Type} [DecidableEq ι] [Fintype ι] [Nonempty ι] {W : Finset ι → ℝ} (h : MSS.Gain 0 W) (γ : ℝ) :
+  MSS.Gain γ W ↔ MSS.totalCurvature W ≤ 1 - γ
+'MSS.curvatureFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.curvatureRange {ι : Type} [DecidableEq ι] [Fintype ι] [Nonempty ι] {W : Finset ι → ℝ} (h : MSS.Gain 0 W) :
+  0 ≤ MSS.totalCurvature W ∧ MSS.totalCurvature W < 1
+'MSS.curvatureRange' depends on axioms: [propext, Classical.choice, Quot.sound]

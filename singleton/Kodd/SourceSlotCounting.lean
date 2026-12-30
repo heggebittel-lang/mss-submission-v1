@@ -19,18 +19,20 @@ noncomputable def outsideSources (D : Data n F) (st : Star n F) : Finset (Fin n)
   classical
   exact Finset.univ.filter (fun i => (basisRow i : Row n F) ∈ outsideSourceRows D st)
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem mem_outsideSourceRows (D : Data n F) (st : Star n F) (c : Row n F) :
     c ∈ outsideSourceRows D st ↔
       ∃ s ∈ D.stars, s ≠ st ∧ ∃ k ∈ s.knots, c ∈ k.sources := by
   classical
   simp [outsideSourceRows, outsideStars, and_assoc]
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem outsideSourceRows_length (D : Data n F) (st : Star n F) :
     (outsideSourceRows D st).length = (Data.mk (outsideStars D st)).queryCount := by
-  simp [outsideSourceRows, Data.queryCount, Star.queryCount, List.length_flatMap,
-    List.map_map, Function.comp_def]
+  simp [outsideSourceRows, Data.queryCount, List.length_flatMap]
   rfl
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem outsideSourceRows_length_eq_sub (D : Data n F) (st : Star n F)
     (hnd : D.stars.Nodup) (hst : st ∈ D.stars) :
     (outsideSourceRows D st).length = D.queryCount-st.queryCount := by
@@ -63,6 +65,7 @@ theorem outsideSourceRows_length_eq_sub (D : Data n F) (st : Star n F)
     omega
   omega
 
+omit [IsStrictOrderedRing F] in
 theorem mem_outsideSources (D : Data n F) (st : Star n F) (i : Fin n) :
     i ∈ outsideSources D st ↔ (basisRow i : Row n F) ∈ outsideSourceRows D st := by
   classical

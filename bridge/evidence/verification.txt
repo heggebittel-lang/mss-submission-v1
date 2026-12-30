@@ -1,0 +1,6 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+bridge: 12 local modules, 151 imported parent modules, 65 distinct type and axiom reports, 0 warnings.
+24 printed definitions, 21 fully explicit types.
+Lean checked 131 theorem constants in 11 local modules (private and generated theorems included). The last module runs the audit.
+Kernel replay checked 2674 theorem names across this import closure (2683 occurrences, including 2552 parent occurrences).
+Union of reported axioms: Classical.choice, Quot.sound, propext.

@@ -1,0 +1,15 @@
+MSS.BundleCone.orderReport {ι : Type} {m : ℕ} [DecidableEq ι] [Fintype ι] (J : ι) (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (base : MSS.BundleCone.Attainable S m) (legal : ∀ (i : Fin m), J ∉ S (↑i + 1)) (t : Fin m → ℝ)
+  (p : ∀ (i : Fin m), 0 < MSS.BundleCone.width t i) : ∃ R, MSS.BundleCone.OrderData J S t R ∧ R.support.card = m
+'MSS.BundleCone.orderReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.OrderData.fixed_iff {ι : Type} {m : ℕ} {J : ι} {S : ℕ → Finset ι} {t : Fin m → ℝ} [DecidableEq ι]
+  [Fintype ι] {R : MSS.PL.Report ι} (h : MSS.BundleCone.OrderData J S t R) (σ : ℝ) :
+  MSS.PL.Fixed R 1 σ ↔ MSS.BundleCone.Curve S t σ
+'MSS.BundleCone.OrderData.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.proposition3 {ι : Type} {m : ℕ} [DecidableEq ι] [Fintype ι] (J : ι) (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (base : MSS.BundleCone.Attainable S m) (legal : ∀ (i : Fin m), J ∉ S (↑i + 1)) :
+  (MSS.BundleCone.AlwaysFits J S m 1 ↔ MSS.BundleCone.Fresh S m) ∧
+    (MSS.BundleCone.AlwaysFits J S m (-1) ↔ MSS.BundleCone.Rays (MSS.BundleCone.cone S)) ∧
+      (¬MSS.BundleCone.Fresh S m → MSS.BundleCone.Excludes J S m 1) ∧
+        (¬MSS.BundleCone.Rays (MSS.BundleCone.cone S) → MSS.BundleCone.Excludes J S m (-1))
+'MSS.BundleCone.proposition3' depends on axioms: [propext, Classical.choice, Quot.sound]

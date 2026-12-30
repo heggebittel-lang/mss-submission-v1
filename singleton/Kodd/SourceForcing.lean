@@ -7,6 +7,7 @@ namespace Kodd
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 variable {n : Nat}
 
+omit [IsStrictOrderedRing F] in
 theorem focal_not_lower_of_global_failure (D : Data n F) (st : Star n F)
     (α : Row n F) (τ : Ori) (K : Nat) (hhigh : fixedAt D τ (K+1) α)
     (hnot : ¬∃ β, fixedAt D τ K β)

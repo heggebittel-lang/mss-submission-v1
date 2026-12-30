@@ -1,0 +1,16 @@
+MSS.Link.compatible (x y : ℝ) (s : Kodd.Ori) :
+  Kodd.compatibleEntry (y - x) s ↔ MSS.Variation.compatible (MSS.Link.sign s) x y
+'MSS.Link.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.labels (x : ℝ) (s : List ℝ) (l : List Kodd.Ori) :
+  Kodd.compatibleCompletion (Kodd.differences x s) l ↔ MSS.Variation.assigned x s (List.map MSS.Link.sign l)
+'MSS.Link.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.switches (l : List Kodd.Ori) : Kodd.switchCount l = MSS.Variation.count none (List.map MSS.Link.sign l)
+'MSS.Link.switches' depends on axioms: [propext]
+MSS.Link.pinned (τ : Kodd.Ori) (l : List Kodd.Ori) :
+  Kodd.startsWith τ l ↔ MSS.Variation.starts (MSS.Link.sign τ) (List.map MSS.Link.sign l)
+'MSS.Link.pinned' does not depend on any axioms
+MSS.Link.assignments (τ : Kodd.Ori) (k : ℕ) (x : ℝ) (s : List ℝ) :
+  Kodd.reversalAtMost τ k (Kodd.differences x s) ↔ MSS.Variation.FixedSigns (MSS.Link.sign τ) x k s
+'MSS.Link.assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.lists (x y : ℝ) (ps : List (ℝ × ℝ)) : Kodd.pointSlopes x y ps = MSS.Variation.differences x y ps
+'MSS.Link.lists' depends on axioms: [propext, Classical.choice, Quot.sound]

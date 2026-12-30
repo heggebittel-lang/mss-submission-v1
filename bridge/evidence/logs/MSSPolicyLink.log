@@ -1,0 +1,53 @@
+MSS.Link.independentGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.Independent D k α ↔
+    (∀ (j : Fin n), 0 < α j) ∧
+      ∃ L,
+        MSS.Link.Exact D α L ∧
+          ∀ (j : Fin n),
+            MSS.PL.Loss (L j) ∧
+              ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FreeSigns (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.independentGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.fixedGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.FixedGridTest D b k α ↔
+    (∀ (j : Fin n), 0 < α j) ∧
+      ∃ L,
+        MSS.Link.Exact D α L ∧
+          ∀ (j : Fin n),
+            MSS.PL.Loss (L j) ∧
+              ∀ (s : List ℝ),
+                MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.fixedGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonGrids {n : ℕ} (D : MSS.PL.Report (Fin n)) (k : ℕ) :
+  (∃ b α, MSS.Link.FixedGridTest D b k α) ↔
+    ∃ b α,
+      (∀ (j : Fin n), 0 < α j) ∧
+        ∃ L,
+          MSS.Link.Exact D α L ∧
+            ∀ (j : Fin n),
+              MSS.PL.Loss (L j) ∧
+                ∀ (s : List ℝ),
+                  MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b (α j) k (MSS.Variation.slopes (L j) 0 s)
+'MSS.Link.commonGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.restrictGrids {n k : ℕ} {D : MSS.PL.Report (Fin n)} {α : Kodd.Row n ℝ} (b : Bool)
+  (h : MSS.Link.FixedGridTest D b k α) : MSS.Link.Pinned D b k α
+'MSS.Link.restrictGrids' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.fixedLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (b : Bool)
+  (u : ∃ α, MSS.Link.Pinned D b (k + 1) α) (v : ¬∃ α, MSS.Link.Pinned D b k α) :
+  k + 3 ≤ n ∧ k + 2 + (k + 3) / 2 ≤ D.support.card
+'MSS.Link.fixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D)
+  (bound : D.support.card ≤ k + 2 + (k + 3) / 2) (u : ∃ b α, MSS.Link.Pinned D b (k + 1) α) :
+  ∃ b α, MSS.Link.Pinned D b k α
+'MSS.Link.commonLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.threeRaw {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (bound : D.support.card ≤ 3) :
+  ∃ b α, MSS.Link.Pinned D b 0 α
+'MSS.Link.threeRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.commonZero {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (bound : D.support.card ≤ 3)
+  (u : ∃ b α, MSS.Link.Pinned D b 1 α) : ∃ b α, MSS.Link.Pinned D b 0 α
+'MSS.Link.commonZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentHigher {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (p : 0 < k)
+  (m : k + 1 ∈ MSS.Link.FreeOrders D) : k ∈ MSS.Link.FreeOrders D
+'MSS.Link.independentHigher' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.independentLower {n k : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) (f : k ∈ MSS.Link.FreeOrders D)
+  (z : 0 ∉ MSS.Link.FreeOrders D) : 3 ≤ n ∧ 6 ≤ D.support.card
+'MSS.Link.independentLower' depends on axioms: [propext, Classical.choice, Quot.sound]

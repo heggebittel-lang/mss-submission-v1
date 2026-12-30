@@ -1,0 +1,6 @@
+MSS.Singleton.sameFit {n : ℕ} {ι : Type} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → ℝ)
+  (ha : ∀ (i : ι), 0 < a i) (E : Finset (Kodd.CompensationArc n)) (b : Kodd.CompensationArc n → ℝ)
+  (hb : ∀ x ∈ E, 0 < b x) (im : ∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x)
+  (agree : ∀ (i : ι), b (S.arc i) = a i) (τ : Kodd.Ori) (K : ℕ) (α : Kodd.Row n ℝ) :
+  Kodd.fixedAt (S.normalize a ha).toData τ K α ↔ Kodd.fixedAt (Kodd.singletonData E b hb) τ K α
+'MSS.Singleton.sameFit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+MSS.Five.singletonFree {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
+  (ha : ∀ e ∈ E, 0 < a e) (α : Kodd.Row n ℝ) (h : Kodd.base (Kodd.singletonData E a ha) α) :
+  ∃ g, Kodd.freeAt (Kodd.singletonData E a ha) 1 g
+'MSS.Five.singletonFree' depends on axioms: [propext, Classical.choice, Quot.sound]

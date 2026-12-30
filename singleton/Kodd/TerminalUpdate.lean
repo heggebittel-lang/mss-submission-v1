@@ -7,6 +7,7 @@ namespace Kodd
 variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 variable {n : Nat}
 
+omit [Field F] [IsStrictOrderedRing F] in
 theorem increasingFrom_replace_terminal (start a b x y : F) (pre : List F)
     (hold : increasingFrom start (pre ++ [a,b,x])) (hby : b < y) :
     increasingFrom start (pre ++ [a,b,y]) := by
@@ -95,7 +96,7 @@ theorem terminal_mean_escape (D : Data n F) (st : Star n F) (α : Row n F)
     rw [hak, hpp, hkv]
   have hfrev : reversalAtMost τ K (curvature st β) := by
     cases hcurv : curvature st β with
-    | nil => simpa [hcurv] using hz
+    | nil => simp [hcurv] at hz
     | cons d ds =>
       have hlen := curvature_length st β
       rw [hcurv] at hlen hfhead hz

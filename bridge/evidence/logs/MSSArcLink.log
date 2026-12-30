@@ -1,0 +1,25 @@
+MSS.Link.Arcs.tracks {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) :
+  MSS.Link.Tracks D (Kodd.singletonQueries E v p)
+'MSS.Link.Arcs.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.read {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) {e : Kodd.CompensationArc n} (t : ℝ) :
+  D.asks (Kodd.arcTarget e) {Kodd.arcSource e} t ↔ e ∈ E ∧ v e = t
+'MSS.Link.Arcs.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.size {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) : D.support.card = E.card
+'MSS.Link.Arcs.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.toArcs {n : ℕ} {D : MSS.PL.Report (Fin n)} (h : MSS.Space.Single D) :
+  ∃ E v, (∀ e ∈ E, 0 < v e) ∧ MSS.Link.Arcs D E v
+'MSS.Link.toArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.report_spec {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (v : Kodd.CompensationArc n → ℝ)
+  (p : ∀ e ∈ E, 0 < v e) : MSS.Link.Arcs (MSS.Link.report E v p) E v
+'MSS.Link.report_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.orders {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) (b : Bool) :
+  MSS.Link.Orders D b = MSS.Singleton.localOrders E v p (MSS.Singleton.policy b)
+'MSS.Link.Arcs.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Arcs.free {n : ℕ} {D : MSS.PL.Report (Fin n)} {E : Finset (Kodd.CompensationArc n)}
+  {v : Kodd.CompensationArc n → ℝ} (h : MSS.Link.Arcs D E v) (p : ∀ e ∈ E, 0 < v e) (k : ℕ) :
+  k ∈ MSS.Link.FreeOrders D ↔ ∃ α, Kodd.freeAt (Kodd.singletonData E v p) k α
+'MSS.Link.Arcs.free' depends on axioms: [propext, Classical.choice, Quot.sound]

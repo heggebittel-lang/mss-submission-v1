@@ -1,0 +1,36 @@
+MSS.Link.Tracks.perRow {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} {α : Kodd.Row n ℝ}
+  {Y : Fin n → ℝ → ℝ} (h : MSS.Link.Tracks D B) (o : MSS.Link.Exact D α Y) (j : Fin n) (τ : Kodd.Ori) (k : ℕ) :
+  Kodd.reversalAtMost τ k (Kodd.curvature (Kodd.groupStar B j) α) ↔
+    MSS.Variation.FixedSigns (MSS.Link.sign τ) (α j) k (MSS.Link.recorded D Y j)
+'MSS.Link.Tracks.perRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.fixed {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (τ : Kodd.Ori) (k : ℕ) (α : Kodd.Row n ℝ) :
+  Kodd.fixedAt (Kodd.normalizedBundleData B) τ k α ↔ MSS.Link.Pinned D (MSS.Link.sign τ) k α
+'MSS.Link.Tracks.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.common {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (k : ℕ) (α : Kodd.Row n ℝ) : Kodd.commonAt (Kodd.normalizedBundleData B) k α ↔ ∃ b, MSS.Link.Pinned D b k α
+'MSS.Link.Tracks.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.free {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (k : ℕ) (α : Kodd.Row n ℝ) : Kodd.freeAt (Kodd.normalizedBundleData B) k α ↔ MSS.Link.Independent D k α
+'MSS.Link.Tracks.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.valuation {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (α : Kodd.Row n ℝ) :
+  Kodd.base (Kodd.normalizedBundleData B) α ↔
+    (∀ (i : Fin n), 0 < α i) ∧ MSS.PL.Realized D (MSS.Link.sumGifts α) fun x => 0
+'MSS.Link.Tracks.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.utility {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) : MSS.Link.Pinned D b k α ↔ Kodd.rawBundleCompatible B (MSS.Link.dir b) k α
+'MSS.Link.Tracks.utility' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Tracks.matrix {n : ℕ} {D : MSS.PL.Report (Fin n)} {B : List (Kodd.BundleQuery n)} (h : MSS.Link.Tracks D B)
+  (b : Bool) (k : ℕ) (α : Kodd.Row n ℝ) :
+  MSS.Link.Pinned D b k α ↔
+    ∃ s ∈ Kodd.allowedPatterns (Kodd.normalizedBundleData B) (MSS.Link.dir b) k,
+      Kodd.matrixCell (Kodd.normalizedBundleData B) s α
+'MSS.Link.Tracks.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.rawMatrix {n : ℕ} (D : MSS.PL.Report (Fin n)) (b : Bool) (k : ℕ) :
+  (∃ α, MSS.Link.Pinned D b k α) ↔
+    ∃ s ∈ Kodd.allowedPatterns (Kodd.normalizedBundleData (MSS.Link.queries D)) (MSS.Link.dir b) k,
+      (Kodd.unitCone (Kodd.H (Kodd.normalizedBundleData (MSS.Link.queries D)))
+          (Kodd.M (Kodd.normalizedBundleData (MSS.Link.queries D)))
+          (Kodd.G (Kodd.normalizedBundleData (MSS.Link.queries D)).stars s)).Nonempty
+'MSS.Link.rawMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]

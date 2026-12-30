@@ -2,16 +2,43 @@
 
 Research materials by **Yushang Cheng**.
 
-- [Replication](replication/README.md) contains exact-rational checks, expected outputs, and TikZ figure sources. No participant data were collected.
-- [Formalization](formalization/README.md) contains the Lean 4 project, build instructions, and verification logs.
-- [Singleton reports](singleton/README.md) contains the ordered-field budgets, completion and maximal discrepancy proofs, and results on independent starts.
-- [Theorem concordance](THEOREM_MAP.md) lists the Lean statements and the scope of each formal result.
-- [Copyright and permissions](LICENSE) and [third-party notices](THIRD_PARTY.md) apply to this repository.
+[Theorem concordance](THEOREM_MAP.md) · [Lean proofs](formalization/README.md) · [Singleton reports](singleton/README.md) · [Common report interface](bridge/README.md) · [Replication](replication/README.md)
 
-Manuscript source **Manuscript.tex**, SHA-256 (UTF-8, LF, file bytes)
+The examples use constructed reports. No participant data were collected. The SHA-256 digest below identifies the accompanying version of `Manuscript.tex` in UTF-8 with LF line endings.
 
-`f9b81a78ddf59f9ae1228ce957084a9f018dda7991e03905e80b631cabdc4b73`
+```text
+f9b81a78ddf59f9ae1228ce957084a9f018dda7991e03905e80b631cabdc4b73
+```
 
-Lean checks include the minimum for strict unit comparisons, arbitrary positive one-sided derivative ratios, ordered bundle criteria, all-grid tests, local retention, the fourth-choice cutoff, strict binary witnesses, minimum menu sizes, the finite-menu quantifier, four-dimensional Lebesgue volumes and optimal prices. The [concordance](THEOREM_MAP.md) specifies which results are covered by the Lean evidence.
+## Reproduction
 
-Correspondence and permission requests may be sent to Yushang Cheng at 1302573502@qq.com.
+Use Python 3.10 or later, Lean 4.33.1 and a built mathlib v4.33.1 checkout. The [environment record](ENVIRONMENT.md) lists versions and dependency revisions. From the repository root, supply the path to the mathlib checkout.
+
+```sh
+python build.py --mathlib "/path/to/mathlib4" --force
+```
+
+The driver compiles the three projects, replays their declarations in the Lean kernel, verifies the resulting files and runs the exact-rational examples. It writes local products under each project's `_build/` directory. It reads mathlib without changing it. Use `--lean "/path/to/lean"` to select an executable, or set `LEAN` and `MATHLIB_DIR`. Subsequent builds can omit `--force` to reuse checked local objects.
+
+| Command | What it checks |
+|---|---|
+| `python build.py --published` | Archived source digests, import closures, Lean logs, types, axiom reports and replay records, followed by the replication examples. Requires only Python. |
+| `python build.py --verify-only` | Existing local objects and logs, followed by replication. Run after a local build. |
+| `python build.py --replication-only` | Exact comparisons of the three scripts with their expected output. |
+| `python build.py --mathlib "/path/to/mathlib4" --force --lean-only` | A complete Lean build, kernel replay and evidence check. |
+
+## Reading the evidence
+
+The [concordance](THEOREM_MAP.md) gives statement numbers, Lean declarations and hypotheses. The main project treats additive and submodular gains, losses on the half-line, fixed questionnaires, interval data, binary decisions and volumes. The singleton project treats observed orders, completion and the critical query budgets. The bridge identifies the two report formats, including tied thresholds and initial signs.
+
+The [declaration index](evidence/index.tsv) gives source and output line numbers for 557 declarations. The compiler logs contain their types and `#print axioms` output. The 78 expanded signatures include all declarations whose short output elides proof arguments. The last module of each project checks every local theorem, including private and generated theorems. The permitted dependencies are `propext`, `Classical.choice` and `Quot.sound`. [Kernel replay](Replay.lean) also checks alternative proofs of equation lemmas generated in different files.
+
+| Project | Verification | Types and axioms | Explicit signatures | Definitions | Replay |
+|---|---|---|---|---|---|
+| Main | [Report](formalization/evidence/verification.txt) | [Types](formalization/evidence/types.txt) | [Signatures](formalization/evidence/explicit-types.txt) | [Definitions](formalization/evidence/definitions.txt) | [Log](formalization/evidence/replay.log) |
+| Singleton | [Report](singleton/evidence/verification.txt) | [Types](singleton/evidence/types.txt) | [Signatures](singleton/evidence/explicit-types.txt) | [Definitions](singleton/evidence/definitions.txt) | [Log](singleton/evidence/replay.log) |
+| Bridge | [Report](bridge/evidence/verification.txt) | [Types](bridge/evidence/types.txt) | [Signatures](bridge/evidence/explicit-types.txt) | [Definitions](bridge/evidence/definitions.txt) | [Log](bridge/evidence/replay.log) |
+
+The [full build log](evidence/build.log) records compiler invocations by module and the replication comparisons. [The environment record](ENVIRONMENT.md) explains the counting conventions and the role of the archived files.
+
+The [license](LICENSE) covers the original repository materials. See [third-party notices](THIRD_PARTY.md) for dependencies. Correspondence and permission requests may be sent to Yushang Cheng at 1302573502@qq.com.

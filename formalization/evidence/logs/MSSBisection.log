@@ -1,0 +1,18 @@
+MSS.Interval.bracket {P : ℝ → Prop} (a : P 0) (down : ∀ (x y : ℝ), 0 ≤ x → x ≤ y → y ≤ 1 → P y → P x) (n : ℕ) :
+  have z := MSS.Interval.bisect P n;
+  z.1 ∈ MSS.Interval.rangeOf P ∧ z.2 ≤ 1 ∧ (∀ y ∈ MSS.Interval.rangeOf P, y ≤ z.2) ∧ z.2 - z.1 = (1 / 2) ^ n
+'MSS.Interval.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.retentionBisection {ι E : Type} [DecidableEq ι] [Fintype ι] [Nonempty ι] (D : MSS.Interval.Survey ι E)
+  (P : (ι → ℝ) → Prop) (h : MSS.Interval.Compatible D P 0) :
+  have f := MSS.Interval.Compatible D P;
+  have b := sSup (MSS.Interval.rangeOf f);
+  (∀ (n : ℕ),
+      have z := MSS.Interval.bisect f n;
+      f z.1 ∧ z.1 ≤ b ∧ b ≤ z.2 ∧ 0 ≤ b - z.1 ∧ b - z.1 ≤ (1 / 2) ^ n) ∧
+    Filter.Tendsto (fun n => (MSS.Interval.bisect f n).1) Filter.atTop (nhds b) ∧
+      (∀ x ∈ Set.Icc 0 1, f x ↔ x < b ∨ x = b ∧ f b) ∧ (IsGreatest (MSS.Interval.rangeOf f) b ↔ f b)
+'MSS.Interval.retentionBisection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Interval.oracle {ι E : Type} [DecidableEq ι] [Fintype ι] [Nonempty ι] (D : MSS.Interval.Survey ι E) [Fintype E]
+  (P : (ι → ℝ) → Prop) (γ : ℝ) :
+  MSS.Interval.Compatible D P γ ↔ ∃ σ, P σ ∧ ∃ δ, IsGreatest (MSS.Interval.Program D γ σ) δ ∧ 0 < δ
+'MSS.Interval.oracle' depends on axioms: [propext, Classical.choice, Quot.sound]

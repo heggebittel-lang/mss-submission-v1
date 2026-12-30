@@ -1,4 +1,7 @@
-import MSSFourCurve
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Tactic.Linarith
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Fintype.Sigma
 import Mathlib.Data.Nat.Choose.Basic

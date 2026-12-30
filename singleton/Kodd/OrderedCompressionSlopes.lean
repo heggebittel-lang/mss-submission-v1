@@ -77,6 +77,7 @@ noncomputable def paperCompressSlopesAux
             D α st b₀ β₀ s₀ cs
         (tail.2 :: tail.1, tail.2)
 
+omit [IsStrictOrderedRing F] in
 lemma paperCompressSlopesAux_length
     {n : Nat}
     (D : Dataset n F)
@@ -97,6 +98,7 @@ lemma paperCompressSlopesAux_length
       · simp [paperCompressSlopesAux, externallyProtectedBool, hprot, ih]
       · simp [paperCompressSlopesAux, externallyProtectedBool, hprot, ih]
 
+omit [IsStrictOrderedRing F] in
 lemma paperCompressSlopesAux_cons_shape
     {n : Nat}
     (D : Dataset n F)
@@ -117,6 +119,7 @@ lemma paperCompressSlopesAux_cons_shape
   · simp [paperCompressSlopesAux, externallyProtectedBool, hprot]
   · simp [paperCompressSlopesAux, externallyProtectedBool, hprot]
 
+omit [IsStrictOrderedRing F] in
 private lemma nonzeroSigns_differences_cons_le_succ
     (prev s : F)
     (ss : List F) :
@@ -130,10 +133,11 @@ private lemma nonzeroSigns_differences_cons_le_succ
   simp only [List.filterMap_cons]
   cases h : forcedSign (s - prev) with
   | none =>
-      simp [h]
+      simp
   | some η =>
-      simp [h]
+      simp
 
+omit [IsStrictOrderedRing F] in
 lemma nonzeroSigns_differences_same_cons
     (s : F)
     (ss : List F) :
@@ -144,6 +148,7 @@ lemma nonzeroSigns_differences_same_cons
       (differences s ss)).length := by
   simp [differences, nonzeroSigns, forcedSign]
 
+omit [IsStrictOrderedRing F] in
 /-- Pure combinatorial half of the paper compression count. -/
 lemma paperCompressSlopesAux_combinatorics
     {n : Nat}
@@ -209,7 +214,7 @@ lemma paperCompressSlopesAux_combinatorics
           simp [protectedCountOn, hprot]
         dsimp only
         rw [houtEq, hpEq]
-        simp only [Prod.fst, Prod.snd]
+        simp only
         constructor
         · intro hzero
           omega
@@ -266,7 +271,7 @@ lemma paperCompressSlopesAux_combinatorics
           simp [protectedCountOn, hprot]
         dsimp only
         rw [houtEq, hpEq]
-        simp only [Prod.fst, Prod.snd]
+        simp only
         constructor
         · exact hzero
         · constructor
@@ -308,6 +313,7 @@ def integrateSlopePairs
   | _, _ =>
       []
 
+omit [IsStrictOrderedRing F] in
 lemma integrateSlopePairs_fst
     {n : Nat}
     (b₀ β₀ : F)
@@ -555,7 +561,7 @@ lemma paperCompressSlopesAux_positive
             externallyProtectedBool, hprot, s, tail]
         dsimp only
         rw [houtEq]
-        simp only [Prod.fst, Prod.snd]
+        simp only
         constructor
         · exact hs
         · intro q hq
@@ -596,7 +602,7 @@ lemma paperCompressSlopesAux_positive
             externallyProtectedBool, hprot, tail]
         dsimp only
         rw [houtEq]
-        simp only [Prod.fst, Prod.snd]
+        simp only
         constructor
         · exact htail.1
         · intro q hq
@@ -606,6 +612,7 @@ lemma paperCompressSlopesAux_positive
             exact htail.1
           · exact htail.2 q hq
 
+omit [IsStrictOrderedRing F] in
 /-- Prepending one free knot on the current lead line does not change any
 later integrated ordinate. -/
 lemma integrateSlopePairs_prepend_lead
@@ -702,7 +709,7 @@ lemma paperCompression_retains_protected
   classical
   induction ks generalizing b₀ β₀ s₀ with
   | nil =>
-      simp [paperCompressSlopesAux, integrateSlopePairs]
+      simp [integrateSlopePairs]
   | cons c cs ih =>
       rw [List.pairwise_cons] at hth hgain
       by_cases hprot :
@@ -752,7 +759,7 @@ lemma paperCompression_retains_protected
             externallyProtectedBool, hprot, s, tail]
         dsimp only
         rw [houtEq]
-        simp only [Prod.fst, integrateSlopePairs]
+        simp only [integrateSlopePairs]
         rw [hv]
         intro p hp hpProt
         simp only [List.mem_cons] at hp
@@ -808,7 +815,7 @@ lemma paperCompression_retains_protected
               D α st b₀ β₀ s₀ c cs
         dsimp only
         rw [houtEq]
-        simp only [Prod.fst]
+        simp only
         rw [hpre]
         intro p hp hpProt
         simp only [List.mem_cons] at hp

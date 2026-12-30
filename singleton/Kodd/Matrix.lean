@@ -18,17 +18,21 @@ def basisRow (j : Fin n) : Row n F := fun i => if i = j then 1 else 0
 
 def scaleRow (t : F) (r : Row n F) : Row n F := fun i => t * r i
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_zero (α : Row n F) : rowEval 0 α = 0 := by
   simp [rowEval]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_sub (r s α : Row n F) :
     rowEval (r-s) α = rowEval r α - rowEval s α := by
   simp [rowEval, sub_mul, Finset.sum_sub_distrib]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_basis (j : Fin n) (α : Row n F) :
     rowEval (basisRow j) α = α j := by
   simp [rowEval, basisRow]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_scale (t : F) (r α : Row n F) :
     rowEval (scaleRow t r) α = t * rowEval r α := by
   simp [rowEval, scaleRow, Finset.mul_sum, mul_assoc]
@@ -123,6 +127,7 @@ def matrixCell (D : Data n F) (patterns : List (List Ori)) (α : Row n F) : Prop
 def fixedAt (D : Data n F) (τ : Ori) (K : Nat) (α : Row n F) : Prop :=
   base D α ∧ ∀ st ∈ D.stars, reversalAtMost τ K (curvature st α)
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem eval_secantRowsFrom (α : Row n F) (b : F) (c : Row n F)
     (ks : List (Knot n F)) :
     (secantRowsFrom b c ks).map (fun r => rowEval r α) =
@@ -132,6 +137,7 @@ theorem eval_secantRowsFrom (α : Row n F) (b : F) (c : Row n F)
   | cons k ks ih =>
     simp [secantRowsFrom, secantsFrom, ih, div_eq_mul_inv, mul_comm]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem eval_differenceRows (α : Row n F) (c : Row n F)
     (rs : List (Row n F)) :
     (differenceRows c rs).map (fun r => rowEval r α) =
@@ -140,26 +146,31 @@ theorem eval_differenceRows (α : Row n F) (c : Row n F)
   | nil => rfl
   | cons r rs ih => simp [differenceRows, differences, ih]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem eval_curvatureRows (st : Star n F) (α : Row n F) :
     (curvatureRows st).map (fun r => rowEval r α) = curvature st α := by
   simp [curvatureRows, eval_differenceRows, eval_secantRowsFrom, curvature]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem secantsFrom_length (α : Row n F) (b x : F) (ks : List (Knot n F)) :
     (secantsFrom α b x ks).length = ks.length := by
   induction ks generalizing b x with
   | nil => rfl
   | cons k ks ih => simp [secantsFrom, ih]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem differences_length (x : F) (xs : List F) :
     (differences x xs).length = xs.length := by
   induction xs generalizing x with
   | nil => rfl
   | cons y ys ih => simp [differences, ih]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem curvature_length (st : Star n F) (α : Row n F) :
     (curvature st α).length = st.knots.length := by
   simp [curvature]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem curvatureRows_length (st : Star n F) :
     (curvatureRows st).length = st.knots.length := by
   have h := congrArg List.length (eval_curvatureRows st (0 : Row n F))
@@ -173,6 +184,7 @@ theorem incrementRows_positive_iff (α c : Row n F) (ks : List (Knot n F)) :
   | cons k ks ih =>
     simp [incrementRowsFrom, increasingFrom, ih, sub_pos]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem H_zero_iff (D : Data n F) (α : Row n F) :
     (∀ r ∈ H D, rowEval r α = 0) ↔ ∀ st ∈ D.stars, ties st α := by
   constructor
@@ -222,6 +234,7 @@ theorem signedRows_nonneg_iff (rs : List (Row n F)) (σ : List Ori) (α : Row n 
       simp only [List.length_cons, Nat.add_right_cancel_iff] at hlen
       simp [signedRows, compatibleCompletion, signedRow_nonneg_iff, ih σ hlen]
 
+omit [IsStrictOrderedRing F] in
 theorem G_nonneg_iff (stars : List (Star n F)) (patterns : List (List Ori))
     (α : Row n F) (hlen : stars.length = patterns.length) :
     (∀ r ∈ G stars patterns, 0 ≤ rowEval r α) ↔
@@ -276,7 +289,7 @@ theorem forall₂_and {A B : Type*} (P Q : A → B → Prop) (xs : List A) (ys :
   | cons x xs ih =>
     cases ys with
     | nil => simp
-    | cons y ys => simp [ih, and_assoc, and_left_comm, and_comm]
+    | cons y ys => simp [ih, and_assoc, and_left_comm]
 
 theorem shape_relation_iff (st : Star n F) (σ : List Ori) (τ : Ori) (K : Nat)
     (α : Row n F) :
@@ -348,6 +361,7 @@ def patternWords : List (Star n F) → List (List (List Ori))
   | st :: sts => (signWords st.knots.length).flatMap fun σ =>
       (patternWords sts).map fun σs => σ :: σs
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem mem_patternWords (stars : List (Star n F)) (patterns : List (List Ori)) :
     patterns ∈ patternWords stars ↔
       List.Forall₂ (fun st σ => σ.length = st.knots.length) stars patterns := by
@@ -363,6 +377,7 @@ noncomputable def allowedPatterns (D : Data n F) (τ : Ori) (K : Nat) :
   classical
   exact (patternWords D.stars).filter (admissible τ K D.stars)
 
+omit [Field F] [LinearOrder F] [IsStrictOrderedRing F] in
 theorem mem_allowedPatterns (D : Data n F) (τ : Ori) (K : Nat) (patterns : List (List Ori)) :
     patterns ∈ allowedPatterns D τ K ↔ admissible τ K D.stars patterns := by
   classical

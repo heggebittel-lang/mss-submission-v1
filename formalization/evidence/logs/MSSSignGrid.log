@@ -1,0 +1,29 @@
+MSS.Variation.checked_iff (b : Bool) (A : ℝ) (K : ℕ) (l : List (ℝ × ℝ)) (ha : 0 < A) :
+  MSS.Variation.checkRow (MSS.Variation.orientation b) A K l ↔ MSS.Variation.FiniteAssigned b A K l
+'MSS.Variation.checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.checked_free (A : ℝ) (K : ℕ) (l : List (ℝ × ℝ)) (ha : 0 < A) (ts : MSS.PL.Times 0 l) :
+  MSS.Variation.checkRow 0 A K l ↔ MSS.Variation.FiniteFree A K l
+'MSS.Variation.checked_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.proposition2 {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (pos : ∀ (j : ι), 0 < W {j}) (b : Bool)
+  (K : ℕ) :
+  (∃ Y,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        ∀ (j : ι), MSS.Variation.FiniteAssigned b (W {j}) K (List.map (fun t => (t, Y j t)) (D.nodes j))) ↔
+    ∃ L,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) ∧
+        ∀ (j : ι),
+          MSS.PL.Loss (L j) ∧
+            ∀ (s : List ℝ),
+              MSS.Variation.Grid 0 s → MSS.Variation.FixedSigns b (W {j}) K (MSS.Variation.slopes (L j) 0 s)
+'MSS.Variation.proposition2' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Variation.proposition2Free {ι : Type} (D : MSS.PL.Report ι) (W : Finset ι → ℝ) (pos : ∀ (j : ι), 0 < W {j})
+  (K : ℕ) :
+  (∃ Y,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → Y j t = W S) ∧
+        ∀ (j : ι), MSS.Variation.FiniteFree (W {j}) K (List.map (fun t => (t, Y j t)) (D.nodes j))) ↔
+    ∃ L,
+      (∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) ∧
+        ∀ (j : ι),
+          MSS.PL.Loss (L j) ∧
+            ∀ (s : List ℝ), MSS.Variation.Grid 0 s → MSS.Variation.FreeSigns (W {j}) K (MSS.Variation.slopes (L j) 0 s)
+'MSS.Variation.proposition2Free' depends on axioms: [propext, Classical.choice, Quot.sound]

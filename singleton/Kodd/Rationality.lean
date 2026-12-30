@@ -127,9 +127,9 @@ theorem rational_kernel_approx {m n : Nat} (A : Matrix (Fin m) (Fin n) ℚ)
 theorem isOpen_positive_rows {n : Nat} (rs : List (Row n ℝ)) :
     IsOpen {x : Row n ℝ | ∀ r ∈ rs, 0 < rowEval r x} := by
   induction rs with
-  | nil => simpa using isOpen_univ (α := Row n ℝ)
+  | nil => simp
   | cons r rs ih =>
-    simp only [List.forall_mem_cons, Set.setOf_and]
+    simp only [List.forall_mem_cons, Set.ofPred_and]
     exact (isOpen_lt continuous_const (continuous_rowEval r)).inter ih
 
 /-- Every real point of a rational mixed strict/weak homogeneous cell can be
@@ -156,7 +156,7 @@ theorem rational_strictCone_approx {n : Nat} (hs ms gs : List (Row n ℚ))
     (∀ r ∈ inactive, 0 < rowEval (castVec r) y)}
   have hV : IsOpen V := by
     have hpOpen : IsOpen {y : Row n ℝ | ∀ i, 0 < y i} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       exact isOpen_iInter_of_finite (fun i => isOpen_lt continuous_const (continuous_apply i))
     have hmOpen : IsOpen {y : Row n ℝ | ∀ r ∈ ms, 0 < rowEval (castVec r) y} := by
       simpa only [List.forall_mem_map] using isOpen_positive_rows (ms.map castVec)

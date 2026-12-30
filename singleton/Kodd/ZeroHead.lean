@@ -9,6 +9,7 @@ variable {n : Nat}
 
 def zeroHead (ds : List F) : Prop := ds = [] ∨ ∃ xs, ds = 0::xs
 
+omit [IsStrictOrderedRing F] in
 theorem zeroHead_short (τ : Ori) (K : Nat) (ds : List F)
     (hz : zeroHead ds) (hlen : ds.length ≤ K+1) : reversalAtMost τ K ds := by
   rcases hz with rfl | ⟨xs, rfl⟩
@@ -16,10 +17,11 @@ theorem zeroHead_short (τ : Ori) (K : Nat) (ds : List F)
   · apply (saturated_cons τ K 0 xs (by simpa using hlen)).mpr
     cases τ <;> simp [compatibleEntry]
 
+omit [IsStrictOrderedRing F] in
 /-- A single common direction works for the focal star and every outside
     star. The direction is chosen once, after fixing the same gain vector. -/
 theorem common_zero_heads (D : Data n F) (K : Nat) (α : Row n F)
-    (hK : 1 ≤ K) (hbase : base D α) (focal : Star n F) (hfocal : focal ∈ D.stars)
+    (hK : 1 ≤ K) (hbase : base D α) (focal : Star n F) (_hfocal : focal ∈ D.stars)
     (hfzero : zeroHead (curvature focal α)) (hflen : focal.knots.length ≤ K+2)
     (houtside : ∀ st ∈ D.stars, st ≠ focal → st.knots.length ≤ 2 ∧ zeroHead (curvature st α)) :
     commonAt D K α := by

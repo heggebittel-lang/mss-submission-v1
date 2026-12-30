@@ -10,6 +10,7 @@ variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {n : Nat}
 
 def affineGains (t : F) (α β : Row n F) : Row n F := fun i => affineAt t (α i) (β i)
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem affineGains_ties (st : Star n F) (t : F) (α β : Row n F)
     (ha : ties st α) (hb : ties st β) : ties st (affineGains t α β) := by
   intro k hk r hr
@@ -78,7 +79,7 @@ theorem headCompatible_affine_zero (st : Star n F) (τ : Ori) (t : F) (α β : R
   rw [← heb] at hb
   rw [← heg]
   cases hr : curvatureRows st with
-  | nil => simp [hr, headCompatible]
+  | nil => simp [headCompatible]
   | cons r rs =>
     have hbr : rowEval r β = 0 := by
       rcases hb with hnil | ⟨xs, hxs⟩
@@ -86,7 +87,7 @@ theorem headCompatible_affine_zero (st : Star n F) (τ : Ori) (t : F) (α β : R
       · rw [hr, List.map_cons] at hxs
         exact (List.cons.inj hxs).1
     have har : compatibleEntry (rowEval r α) τ := by simpa [hr, headCompatible] using ha
-    simp only [hr, List.map_cons, headCompatible]
+    simp only [List.map_cons, headCompatible]
     change compatibleEntry (rowEval r (fun i => affineAt t (α i) (β i))) τ
     rw [rowEval_affineAt, hbr]
     have hmult : 0 ≤ 1-t := sub_nonneg.mpr ht1

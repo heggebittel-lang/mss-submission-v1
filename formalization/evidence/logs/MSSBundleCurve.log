@@ -1,0 +1,27 @@
+MSS.BundleCone.curve_iff {ι : Type} {m : ℕ} (S : ℕ → Finset ι) (s : S 0 = ∅) (t : Fin m → ℝ)
+  (p : ∀ (i : Fin m), 0 < MSS.BundleCone.width t i) (σ : ℝ) :
+  MSS.BundleCone.Curve S t σ ↔
+    ∃ a,
+      (∀ (j : ι), 0 < a j) ∧
+        (∀ i < m, 0 < MSS.BundleCone.delta S a i) ∧
+          ∀ (i j : ℕ),
+            i < j →
+              j < m →
+                σ * (MSS.BundleCone.delta S a i / MSS.BundleCone.stretch (MSS.BundleCone.width t) i) ≤
+                  σ * (MSS.BundleCone.delta S a j / MSS.BundleCone.stretch (MSS.BundleCone.width t) j)
+'MSS.BundleCone.curve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.everyConvex {ι : Type} (S : ℕ → Finset ι) (s : S 0 = ∅) (m : ℕ) :
+  (∀ (t : Fin m → ℝ), (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) → MSS.BundleCone.Curve S t 1) ↔
+    MSS.BundleCone.Fresh S m
+'MSS.BundleCone.everyConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.everyConcave {ι : Type} {m : ℕ} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (base : ∃ a, (∀ (j : ι), 0 < a j) ∧ ∀ i < m, 0 < MSS.BundleCone.delta S a i) :
+  (∀ (t : Fin m → ℝ), (∀ (i : Fin m), 0 < MSS.BundleCone.width t i) → MSS.BundleCone.Curve S t (-1)) ↔
+    MSS.BundleCone.Rays (MSS.BundleCone.cone S)
+'MSS.BundleCone.everyConcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.failConvex {ι : Type} {m : ℕ} [DecidableEq ι] (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (fail : ¬MSS.BundleCone.Fresh S m) : MSS.BundleCone.OpenFailure S m 1
+'MSS.BundleCone.failConvex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.BundleCone.failConcave {ι : Type} {m : ℕ} [DecidableEq ι] [Fintype ι] (S : ℕ → Finset ι) (s : S 0 = ∅)
+  (fail : ¬MSS.BundleCone.Rays (MSS.BundleCone.cone S)) : MSS.BundleCone.OpenFailure S m (-1)
+'MSS.BundleCone.failConcave' depends on axioms: [propext, Classical.choice, Quot.sound]

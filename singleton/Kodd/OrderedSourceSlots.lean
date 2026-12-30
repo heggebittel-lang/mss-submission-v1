@@ -22,6 +22,7 @@ theorem ordered_source_used_outside_iff (D : Dataset n F)
       KnotClass.toKnot k, List.mem_map.mpr ⟨k, hk, rfl⟩, basisRow i, ?_, by simp [basisRow]⟩
     exact List.mem_map.mpr ⟨i, Finset.mem_toList.mpr hi, rfl⟩
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_outside_singleton_rows (D : Dataset n F)
     (st : StarSpec n F) :
     ∀ c ∈ outsideSourceRows (Dataset.toData D) (StarSpec.toStar st), ∃ i : Fin n, c = basisRow i := by
@@ -32,17 +33,20 @@ theorem ordered_outside_singleton_rows (D : Dataset n F)
   obtain ⟨i, _, rfl⟩ := List.mem_map.mp hc
   exact ⟨i, rfl⟩
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_stars_nodup (D : Dataset n F) :
     (Dataset.toData D).stars.Nodup := by
   have ht : ((Dataset.toData D).stars.map Star.target).Nodup := by
     simpa [Dataset.toData, StarSpec.toStar, List.map_map, Function.comp_def] using D.targets_nodup
   exact List.Nodup.of_map _ ht
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_star_queryCount (st : StarSpec n F) :
     (StarSpec.toStar st).queryCount = st.queryCount := by
   simp [Star.queryCount, StarSpec.toStar, KnotClass.toKnot, StarSpec.queryCount,
      List.map_map, Function.comp_def]
 
+omit [IsStrictOrderedRing F] in
 theorem ordered_outside_row_count (D : Dataset n F)
     (st : StarSpec n F) (hst : st ∈ D.stars) :
     (outsideSourceRows (Dataset.toData D) (StarSpec.toStar st)).length = D.queryCount-st.queryCount := by

@@ -1,0 +1,19 @@
+MSS.Geometric.ranked {V : Finset ℝ} {x y : ℝ} (m : x ∈ V) (z : 0 ≤ x) (p : x < y) :
+  MSS.Geometric.rank V x < MSS.Geometric.rank V y
+'MSS.Geometric.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.schedule (σ k : ℝ) (n : ℕ) :
+  MSS.Space.scale σ k ↑n = MSS.Space.scale σ k 1 * MSS.Geometric.Z (Real.exp (k * σ)) n
+'MSS.Geometric.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.fitRanks {ι : Type} {L : ι → ℝ → ℝ} {V : Finset ℝ} (D : MSS.PL.Report ι) (z : 0 ∈ V)
+  (m : ∀ (j : ι), MSS.PL.Loss (L j)) (c : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t ∈ V) :
+  ∃ M,
+    (∀ (j : ι), MSS.PL.Loss (M j)) ∧
+      ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → M j t = ↑(MSS.Geometric.rank V (L j t))
+'MSS.Geometric.fitRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.singletonSchedule {ι : Type} {L : ι → ℝ → ℝ} [Fintype ι] [DecidableEq ι] (D : MSS.PL.Report ι)
+  (u : MSS.Space.Single D) {W : Finset ι → ℝ} (z : W ∅ = 0) (i : MSS.Utility.Inc W) (m : ∀ (j : ι), MSS.PL.Loss (L j))
+  (o : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) {σ : ℝ} (s : σ = 1 ∨ σ = -1) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    MSS.PL.AdditiveFit D
+      (fun j => MSS.Geometric.Z (Real.exp (k * σ)) (MSS.Geometric.rank (MSS.Geometric.prizes W) (W {j}))) fun x => σ
+'MSS.Geometric.singletonSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]

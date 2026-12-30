@@ -1,0 +1,34 @@
+MSS.Design.report_ext {ι : Type} {D R : MSS.PL.Report ι}
+  (h : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t ↔ R.asks j S t) : D = R
+'MSS.Design.report_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.uniqueReport {ι : Type} [Fintype ι] [DecidableEq ι] {q : ℕ} {f : Fin q → ι × Finset ι}
+  (i : Function.Injective f) {x : Fin q → ℝ} {D R : MSS.PL.Report ι} (d : MSS.OpenCosts.Presented f x D)
+  (r : MSS.OpenCosts.Presented f x R) : D = R
+'MSS.Design.uniqueReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.universalBox {ι : Type} [Fintype ι] [DecidableEq ι] {γ : ℝ} {q : ℕ} {N : MSS.PL.Report ι → Prop}
+  (h : q ∈ MSS.OpenCosts.costs γ N) :
+  ∃ f c δ,
+    Function.Injective f ∧
+      0 < δ ∧
+        IsOpen (MSS.OpenCosts.Box c δ) ∧
+          (MSS.OpenCosts.Box c δ).Nonempty ∧
+            ∀ x ∈ MSS.OpenCosts.Box c δ,
+              (∀ (i : Fin q), 0 < x i) ∧
+                (∃! D, MSS.OpenCosts.Presented f x D) ∧
+                  ∀ (D : MSS.PL.Report ι),
+                    MSS.OpenCosts.Presented f x D → MSS.Variation.CurveCap D γ 1 ∧ MSS.PL.Implemented D γ False ∧ ¬N D
+'MSS.Design.universalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.sandwich {ι : Type} [Fintype ι] [DecidableEq ι] (γ : ℝ) (N : MSS.PL.Report ι → Prop) :
+  MSS.OpenCosts.costs γ N ⊆ MSS.Design.openQuestions γ N ∧ MSS.Design.openQuestions γ N ⊆ MSS.Design.exactCosts γ N
+'MSS.Design.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.Optimal.openMinimum {ι : Type} [Fintype ι] [DecidableEq ι] {γ : ℝ} {q : ℕ} {N : MSS.PL.Report ι → Prop}
+  (h : MSS.Design.Optimal γ N q) : IsLeast (MSS.Design.openQuestions γ N) q
+'MSS.Design.Optimal.openMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.openEmpty {ι : Type} [Fintype ι] [DecidableEq ι] {γ : ℝ} {N : MSS.PL.Report ι → Prop}
+  (h : MSS.Design.exactCosts γ N = ∅) : MSS.Design.openQuestions γ N = ∅
+'MSS.Design.openEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Design.theorem3and5Open {γ σ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (s : σ = 1 ∨ σ = -1) :
+  (∀ (n : ℕ), 3 ≤ n → IsLeast (MSS.Design.openQuestions γ fun D => MSS.PL.Fixed D γ σ) 3) ∧
+    IsLeast (MSS.Design.openQuestions γ fun D => MSS.PL.Implemented D γ True) 8 ∧
+      ∀ (n : ℕ), 4 ≤ n → IsLeast (MSS.Design.openQuestions γ fun D => MSS.PL.Implemented D γ True) 4
+'MSS.Design.theorem3and5Open' depends on axioms: [propext, Classical.choice, Quot.sound]

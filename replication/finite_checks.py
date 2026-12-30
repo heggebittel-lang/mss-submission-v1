@@ -2,8 +2,8 @@
 
 Run with Python 3.10+ using only the standard library. All inequalities are
 rational, with weak/strict flags. This does not verify every reduction lemma.
-A graph count starts AFTER the necessary structure theorem. We count actual
-labelled edges, not threshold values and not feasible witnesses.
+Graph counts use the source and target restrictions in Appendix H.
+The objects counted are labelled sets of directed edges.
 """
 from collections import Counter, defaultdict
 from fractions import Fraction as F
@@ -340,6 +340,17 @@ def records_audit():
     tied = [(1, 0, 1), (2, 0, 1), ((1,2), 0, 2)]
     check(len(tied) == 3 and len(rows_by_good(3, tied)[1][0][1]) == 2, "ties count as questions")
     check(possible(3, tied, "convex") and possible(3, tied, "concave"), "tied singleton gains")
+    # A tie at one payment axis and strict order at another must conflict.
+    same = [(1, 0, F(1)), (2, 0, F(1))]
+    strict = [(1, 3, F(1)), (2, 3, F(2))]
+    check(possible(4, same, "order") and possible(4, strict, "order"), "individual rows")
+    check(not possible(4, same + strict, "order"), "one shared gain vector")
+    # In Appendix E a four-trade projection has no common start at any cap.
+    partial = [(1, 0, 1), (2, 0, 2), (2, 1, F(1, 2)), (1, 2, 2)]
+    whole = partial + [(0, 1, F(1, 4)), (0, 2, F(1, 4))]
+    check(possible(3, partial, "order") and not possible(3, partial, "common", 1),
+          "opposite first signs")
+    check(minimum(3, whole, "plus", 1) == 1, "start after completion")
     print("Three-question fixed directions and exact ties passed.")
     bundle4 = [(1, 0, 2), ((1, 2), 0, 3), ((1, 3), 0, 4), ((2, 3), 0, 6)]
     bundle8 = [(1, 0, 1), (2, 0, 2), ((1, 2), 0, 3), (0, 1, 1),

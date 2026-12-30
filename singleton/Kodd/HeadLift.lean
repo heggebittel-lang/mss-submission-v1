@@ -38,18 +38,21 @@ theorem headLift_positive (S : Finset (Fin n)) (first J head : Fin n) (b : F)
   · exact hv _
   · exact ha i
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem headLift_first (S : Finset (Fin n)) (first J head : Fin n) (b : F)
     (α : Row n F) (ν : {i // i ∈ S} → F) (hh : head ∈ S) :
     headLift S first J head b α ν hh first = headFactor b first head * ν ⟨head, hh⟩ := by
   classical
   simp [headLift]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem headLift_J (S : Finset (Fin n)) (first J head : Fin n) (b : F)
     (α : Row n F) (ν : {i // i ∈ S} → F) (hh : head ∈ S) (hne : first ≠ J) :
     headLift S first J head b α ν hh J = (headFactor b first head/b) * ν ⟨head, hh⟩ := by
   classical
   simp [headLift, Ne.symm hne]
 
+omit [IsStrictOrderedRing F] in
 theorem headLift_source (S : Finset (Fin n)) (first J head : Fin n) (b : F)
     (α : Row n F) (ν : {i // i ∈ S} → F) (hh : head ∈ S)
     (hb : 0 < b) (hne : first ≠ J)
@@ -68,6 +71,7 @@ theorem headLift_source (S : Finset (Fin n)) (first J head : Fin n) (b : F)
       simp [headFactor, hhead, Ne.symm hne, hb.ne']
     · simp [headLift, hi, hiJ, i.property]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem headLift_fixed (S : Finset (Fin n)) (first J head : Fin n) (b : F)
     (α : Row n F) (ν : {i // i ∈ S} → F) (hh : head ∈ S)
     (i : Fin n) (hfirst : i ≠ first) (hJ : i ≠ J) (hS : i ∉ S) :

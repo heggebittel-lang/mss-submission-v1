@@ -20,7 +20,7 @@ theorem basisRow_injective : Function.Injective (basisRow (n := n) (F := F)) := 
   intro i j h
   by_contra hne
   have hi := congrFun h i
-  simpa [basisRow, hne] using hi
+  simp [basisRow, hne] at hi
 
 noncomputable def singletonDictionary (j : Fin n) : Finset (Row n F) := by
   classical

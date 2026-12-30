@@ -101,7 +101,7 @@ private theorem internal_chord_untouched (D : Data n F) (st : Star n F) (α : Ro
     rw [hak, hck, hkv]
   have hfrev : reversalAtMost τ K (curvature st β) := by
     cases hcurv : curvature st β with
-    | nil => simpa [hcurv] using hz
+    | nil => simp [hcurv] at hz
     | cons d ds =>
       have hlen := curvature_length st β
       rw [hcurv] at hlen hfhead hz
@@ -170,7 +170,7 @@ private theorem terminal_mean_untouched (D : Data n F) (st : Star n F) (α : Row
     rw [hak, hpp, hkv]
   have hfrev : reversalAtMost τ K (curvature st β) := by
     cases hcurv : curvature st β with
-    | nil => simpa [hcurv] using hz
+    | nil => simp [hcurv] at hz
     | cons d ds =>
       have hlen := curvature_length st β
       rw [hcurv] at hlen hfhead hz

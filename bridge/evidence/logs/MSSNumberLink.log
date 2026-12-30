@@ -1,0 +1,13 @@
+MSS.Link.Numbering.labels.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] {D : Kodd.OrderedReport.Dataset n F}
+  {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (i : Fin n), f i < n) ∧
+        f N.focal.target = 0 ∧
+          f N.first.rep = 1 ∧
+            List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+              List.map f (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther N.tail)) =
+                  List.range' 3 ((K + 1) / 2) 2 ∧
+                List.map f (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther (N.second :: N.tail))) =
+                  List.range' 2 ((K + 2) / 2) 2
+'MSS.Link.Numbering.labels' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -58,13 +58,26 @@ run_cmd do
   for root in [``MSS.Singleton.pathRealMinimum, ``MSS.Singleton.pathSubfieldMinimum] do
     let seen := ((visit env root).run {}).2
     for x in [``Kodd.OrderedReport.path_common_lower, ``Kodd.OrderedReport.ordered_normal_form_exists,
-        ``Kodd.OrderedReport.common_zero_lower, ``Kodd.directHead, ``Kodd.stoppedFit,
+        ``MSS.ThreeEdges.unconditional, ``MSS.ThreeEdges.atMostThree,
+        ``Kodd.directHead, ``Kodd.stoppedFit,
         ``MSS.Critical.firstZero, ``MSS.Critical.endpoint, ``MSS.Critical.feedback,
         ``Kodd.OrderedReport.assigned_outside_star] do
       unless seen.contains x do throwError "Missing dependency {x} for {root}"
     for x in [``Kodd.OrderedReport.common_lower, ``Kodd.OrderedReport.common_budget_lower,
+        ``Kodd.OrderedReport.common_zero_lower,
         ``Kodd.OrderedReport.critical_common_escape, ``Kodd.affine_neutral_escape,
         ``Kodd.head_network_endpoint, ``MSS.Singleton.realMinimum, ``MSS.Singleton.subfieldMinimum] do
       if seen.contains x then throwError "Unexpected dependency {x} for {root}"
     logInfo m!"{root}: project proof dependency checks passed"
+  let root := ``MSS.ThreeEdges.unconditional
+  let seen := ((visit env root).run {}).2
+  for x in [``MSS.ThreeEdges.atMostThree, ``MSS.ThreeEdges.count,
+      ``MSS.ThreeEdges.unique, ``MSS.ThreeEdges.fromLines] do
+    unless seen.contains x do throwError "Missing dependency {x} for {root}"
+  for x in [``Kodd.OrderedReport.common_lower, ``Kodd.OrderedReport.path_common_lower,
+      ``Kodd.OrderedReport.common_zero_lower, ``MSS.Singleton.realMinimum,
+      ``MSS.Singleton.subfieldMinimum, ``MSS.Singleton.pathRealMinimum,
+      ``MSS.Singleton.pathSubfieldMinimum] do
+    if seen.contains x then throwError "Unexpected dependency {x} for {root}"
+  logInfo m!"{root}: project proof dependency checks passed"
 end MSS.Route

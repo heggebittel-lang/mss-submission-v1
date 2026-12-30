@@ -82,7 +82,7 @@ theorem joint_head_escape_explicit (D : Data n F) (st : Star n F) (α : Row n F)
   have hcurv : curvature st γ = (T-H) :: 0 ::
       differences ((rowEval s.rep α-U)/(s.threshold-f.threshold))
         (secantsFrom γ s.threshold (rowEval s.rep α) ks) := by
-    simp only [curvature, hknots, secantsFrom, rowEval_zero, sub_zero, differences,
+    simp only [curvature, hknots, secantsFrom, sub_zero, differences,
       hfγ, hsγ, hγJ]
     rw [hsec.1, hsec.2]
   have hrevγ : reversalAtMost τ K (curvature st γ) := by

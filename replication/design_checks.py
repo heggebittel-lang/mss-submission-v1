@@ -25,6 +25,14 @@ def monotone(slopes, sign):
 
 
 def switches(slopes, first):
+    """Least count with an assigned first sign, or None for an incompatible start.
+
+    The initial entry is the unit gain. Zero differences accept either sign.
+    """
+    if first not in (-1, 1):
+        raise ValueError("A prescribed sign must be +1 or -1")
+    if len(slopes) >= 2 and first * (slopes[1] - slopes[0]) < 0:
+        return None
     seq = [first]
     for a, b in zip(slopes, slopes[1:]):
         if a != b:
@@ -40,8 +48,23 @@ def grid_examples():
         assert all(start * (y - t*a) >= 0 for t, y in enumerate(heights, 1))
         assert switches([a, *s], start) == 1
         assert switches([a, *s, a], start) == 2
+        assert switches([a], start) == 0
+        assert switches([a, a, a], start) == 0
+        assert switches([a, a-start*Q(1, 2)], start) is None
         # The first difference may be zero even under a prescribed sign.
         assert switches([a, a, a-start*Q(1, 2)], start) == 1
+    # Check the shortcut against the assigned-sign definition on short lists.
+    for size in range(5):
+        for rest in product((Q(1, 2), Q(1), Q(3, 2)), repeat=size):
+            sequence = (Q(1), *rest)
+            differences = tuple(b-a for a, b in zip(sequence, sequence[1:]))
+            for first in (-1, 1):
+                valid = (labels for labels in product((-1, 1), repeat=size)
+                         if (not labels or labels[0] == first)
+                         and all(x*s >= 0 for x, s in zip(differences, labels)))
+                minimum = min((sum(p != q for p, q in zip(z, z[1:])) for z in valid),
+                              default=None)
+                assert switches(sequence, first) == minimum
     # Two payment rows sharing two heights, once consistent and once inconsistent.
     for ratio in (2, 3):
         labels = ((1, 2), (3, 3*ratio))

@@ -12,8 +12,8 @@ theorem Support.grid_points (S : Support n ι) (a : ι → ℝ) (ha : ∀ e, 0 <
     (ho : increasingFrom 0 (es.map a)) (α : Row n ℝ) :
     (S.star a ha j).toStar.points α = es.map (fun e => (a e,α (S.source e))) := by
   let r (x y : ℝ × ℝ) := x.1 < y.1
-  letI : Std.Antisymm r := ⟨fun _ _ h₁ h₂ => (lt_asymm h₁ h₂).elim⟩
-  letI : Std.Irrefl r := ⟨fun _ => lt_irrefl _⟩
+  let : Std.Antisymm r := ⟨fun _ _ h₁ h₂ => (lt_asymm h₁ h₂).elim⟩
+  let : Std.Irrefl r := ⟨fun _ => lt_irrefl _⟩
   have hl : ((S.star a ha j).toStar.points α).Pairwise r := by
     simpa only [Star.points,StarSpec.toStar,List.map_map,Function.comp_def,KnotClass.toKnot,
       List.pairwise_map,r] using (S.star a ha j).threshold_strict

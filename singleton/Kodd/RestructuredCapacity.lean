@@ -15,13 +15,16 @@ noncomputable def capacityUpdate (τ : Ori) (A w : F) : F := by
   classical
   exact if directionNonnegative τ (w-A) then w else A
 
+omit [IsStrictOrderedRing F] in
 theorem capacityUpdate_closed (τ : Ori) (A : F) : capacityUpdate τ A A = A := by
   simp [capacityUpdate]
 
+omit [IsStrictOrderedRing F] in
 theorem capacityUpdate_smooth (τ : Ori) {A w : F}
     (h : directionNonnegative τ (w-A)) : capacityUpdate τ A w = w := by
   simp only [capacityUpdate,if_pos h]
 
+omit [IsStrictOrderedRing F] in
 theorem capacityUpdate_blocked (τ : Ori) {A w : F}
     (h : ¬directionNonnegative τ (w-A)) :
     capacityUpdate τ A w = A ∧ A ≠ w := by
@@ -58,10 +61,12 @@ theorem capacity_step (τ : Ori) (x A w : F)
     · rw [sub_self]
       cases τ <;> exact le_rfl
 
+omit [IsStrictOrderedRing F] in
 theorem CapacityStep.strict_left {τ : Ori} {x A w y l : F}
     (step : CapacityStep τ x A w y) (hx : l < x) (hw : l < w) : l < y :=
   (lt_min hx hw).trans_le step.between.1
 
+omit [IsStrictOrderedRing F] in
 theorem CapacityStep.strict_right {τ : Ori} {x A w y r : F}
     (step : CapacityStep τ x A w y) (hx : x < r) (hw : w < r) : y < r :=
   step.between.2.trans_lt (max_lt hx hw)
@@ -134,6 +139,7 @@ theorem short_star_first_capacity (st : Star n F) (α : Row n F) (τ : Ori) (K :
     change (_ - _ ≤ 0 ↔ _ - _ ≤ 0)
     rw [sub_nonpos,sub_nonpos,div_le_iff₀ hp,mul_comm (α st.target)]
 
+omit [IsStrictOrderedRing F] in
 theorem short_star_zero_first (st : Star n F) (α : Row n F) (f : Knot n F)
     (fs : List (Knot n F)) (hk : st.knots = f::fs) (hp : 0 < f.threshold)
     (he : rowEval f.rep α = f.threshold*α st.target) :
@@ -185,7 +191,7 @@ theorem setGroup_base_between (D : Data n F) (α : Row n F) (ids : Finset (Fin n
       by_cases hi : i ∈ ids
       · simp only [affineGains,setGroup,if_pos hi,hx i hi,affineAt,t]
         field_simp [sub_ne_zero.mpr he]
-        <;> ring
+        ring
       · simp only [affineGains,setGroup,if_neg hi,affineAt]
         ring
     rw [← hr]

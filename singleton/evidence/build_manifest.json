@@ -1,1699 +1,2091 @@
 {
+  "schema": 3,
+  "project": "singleton",
   "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_manifest_sha256": "74b7b9144d7309cb231d21593bd1a267010f6da4a532f565c2c67fd8996e04bc",
+  "mathlib_config_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+  "parent_modules": {},
   "modules": {
     "Kodd.Sign": {
-      "source_sha256": "96f7982e4d8ac34fd0cd44f63e826b9708c7777a2ee569290f2899ffe42bc95e",
-      "dependencies": {},
-      "olean_sha256": "51f3d504547d6a9cc34a4a735122ade5377f7cbe275665a4cc44d7437c198cf3",
-      "seconds": 8.02,
-      "warnings": 4,
+      "source_sha256": "7d8be958aa325f1ebb07a76de2f0dcdfb12e2fa76dd1fe9cea78e8083eb480d2",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/Sign.olean",
         "Kodd/Sign.lean"
-      ]
+      ],
+      "dependencies": {},
+      "olean_sha256": "9c61709ddb2631fb36c173388d6cb37bb647af3ed2b79778a9fcbae17a4e1e99",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.55,
+      "warnings": 0
     },
     "Kodd.Matrix": {
-      "source_sha256": "7eb54b83c2a44b217023e80f8e05103df58f9934643a54480cd9030add04ab97",
-      "dependencies": {
-        "Kodd.Sign": "51f3d504547d6a9cc34a4a735122ade5377f7cbe275665a4cc44d7437c198cf3"
-      },
-      "olean_sha256": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d",
-      "seconds": 8.12,
-      "warnings": 9,
+      "source_sha256": "ae3502c464a150e65598645321024f080af0bad6b4cb871b0539a6e121f1d3fa",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/Matrix.olean",
         "Kodd/Matrix.lean"
-      ]
+      ],
+      "dependencies": {
+        "Kodd.Sign": "9c61709ddb2631fb36c173388d6cb37bb647af3ed2b79778a9fcbae17a4e1e99"
+      },
+      "olean_sha256": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.33,
+      "warnings": 0
     },
     "Kodd.LinearCells": {
-      "source_sha256": "49b7589ac94abec286125ddcef52fe7f0aa51e9baa49aaeb1b3882774e36f3a3",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d"
-      },
-      "olean_sha256": "00612b042777c42333bb3543c1a7c01393adeade5f6fd14188af56eb6ed413e6",
-      "seconds": 7.8,
-      "warnings": 5,
+      "source_sha256": "0b12764a4ac3b25a8c2e0369976fe3b5da49a70d767e77231c439d31f56d8d69",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/LinearCells.olean",
         "Kodd/LinearCells.lean"
-      ]
+      ],
+      "dependencies": {
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22"
+      },
+      "olean_sha256": "6a7b73fd5c10660d9cc51be7cd715edcd2b69fd802619dc3f2f12e72411015a0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.67,
+      "warnings": 0
     },
     "Kodd.Closure": {
-      "source_sha256": "197e82ba52216a9111083a0025a09e9ce830c81e4fa3b3cb5e35163b81a6b7b6",
-      "dependencies": {
-        "Kodd.LinearCells": "00612b042777c42333bb3543c1a7c01393adeade5f6fd14188af56eb6ed413e6"
-      },
-      "olean_sha256": "e1188c8a797adb05a7f8f994bbc7efc3edafa3383a044870f0648a563f440459",
-      "seconds": 8.56,
-      "warnings": 2,
+      "source_sha256": "a3bbb0a067945d4bc534ad958ed817db11d5b3aa48f6cc3681e469cafe930950",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/Closure.olean",
         "Kodd/Closure.lean"
-      ]
-    },
-    "Kodd.Interpolation": {
-      "source_sha256": "720340622fff70be9805a4f3cb5b111790f52e913ebfc7f530c2007204dd0a11",
+      ],
       "dependencies": {
-        "Kodd.Closure": "e1188c8a797adb05a7f8f994bbc7efc3edafa3383a044870f0648a563f440459"
+        "Kodd.LinearCells": "6a7b73fd5c10660d9cc51be7cd715edcd2b69fd802619dc3f2f12e72411015a0"
       },
-      "olean_sha256": "6bc7311b7ce6a1f5fe91dfe13fcd701903dab349b22b38b144408dc14878894d",
-      "seconds": 8.86,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/Interpolation.olean",
-        "Kodd/Interpolation.lean"
-      ]
-    },
-    "Kodd.Saturation": {
-      "source_sha256": "c7460620c8fba652a2a33544cb0c57f48312310c640af5cebd32fdad9b26d543",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d"
-      },
-      "olean_sha256": "424651b1f830b096d0d74a950e56f4bf02d6f2f70cbe2df9a5131511defae1b2",
-      "seconds": 8.91,
-      "warnings": 4,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/Saturation.olean",
-        "Kodd/Saturation.lean"
-      ]
-    },
-    "Kodd.DictionaryDimension": {
-      "source_sha256": "14527cdcf554d8fac66e6495ed4598818794ffb10df4044e78a5033b82e8e065",
-      "dependencies": {
-        "Kodd.Saturation": "424651b1f830b096d0d74a950e56f4bf02d6f2f70cbe2df9a5131511defae1b2"
-      },
-      "olean_sha256": "df7790e6b82f2f20bfc5c0ec2924a5f7f23e90b30fd31b6a5e9bf87bcbe8afc5",
-      "seconds": 7.66,
-      "warnings": 3,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/DictionaryDimension.olean",
-        "Kodd/DictionaryDimension.lean"
-      ]
-    },
-    "Kodd.Utility": {
-      "source_sha256": "985c04fe1b78e86f40b00874ad59615479e1740f8502cd2b5efd144ce5aa3fd3",
-      "dependencies": {
-        "Kodd.Interpolation": "6bc7311b7ce6a1f5fe91dfe13fcd701903dab349b22b38b144408dc14878894d",
-        "Kodd.DictionaryDimension": "df7790e6b82f2f20bfc5c0ec2924a5f7f23e90b30fd31b6a5e9bf87bcbe8afc5"
-      },
-      "olean_sha256": "2080fce91dc5b999023b2e108226e82c1b6fc82dfcf7f788c19c1d3eb378dae4",
-      "seconds": 10.39,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/Utility.olean",
-        "Kodd/Utility.lean"
-      ]
-    },
-    "Kodd.Bundles": {
-      "source_sha256": "3502dba0feabe6d8200ada40aa41aca1ef82717f5756e75b469f0c34cde0defd",
-      "dependencies": {
-        "Kodd.Utility": "2080fce91dc5b999023b2e108226e82c1b6fc82dfcf7f788c19c1d3eb378dae4"
-      },
-      "olean_sha256": "3eafa7457feb03c500c7aa649b64e745dd6b1be21d55ddebc8e349a13422fcad",
-      "seconds": 10.5,
-      "warnings": 5,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/Bundles.olean",
-        "Kodd/Bundles.lean"
-      ]
-    },
-    "Kodd.DictionaryCounting": {
-      "source_sha256": "dbf1d23d745c4eb2da13430107dfa287beaf44afb1360feddff540cee97c86a4",
-      "dependencies": {
-        "Kodd.Bundles": "3eafa7457feb03c500c7aa649b64e745dd6b1be21d55ddebc8e349a13422fcad"
-      },
-      "olean_sha256": "3fc7e36f1117832c760648ee5c9496bbc88c0f1ddd1d303ede02b0fc4743a34a",
-      "seconds": 10.09,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/DictionaryCounting.olean",
-        "Kodd/DictionaryCounting.lean"
-      ]
-    },
-    "Kodd.OrderedGains": {
-      "source_sha256": "5dc5343c925cd007752810e0a4573afb6af4c4217b730367e474df10db1d4fe2",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d"
-      },
-      "olean_sha256": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d",
-      "seconds": 7.22,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedGains.olean",
-        "Kodd/OrderedGains.lean"
-      ]
-    },
-    "Kodd.OrderedReport": {
-      "source_sha256": "1e01372e57e29770d1792f6f79ccf238fa7b80cad8531e47df4f440e34c93a1b",
-      "dependencies": {
-        "Kodd.DictionaryCounting": "3fc7e36f1117832c760648ee5c9496bbc88c0f1ddd1d303ede02b0fc4743a34a",
-        "Kodd.Saturation": "424651b1f830b096d0d74a950e56f4bf02d6f2f70cbe2df9a5131511defae1b2",
-        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
-      },
-      "olean_sha256": "b32c0c83557a7d271bfde7db4824325c596810dbc9fff0c81344d385c15e29bf",
-      "seconds": 17.06,
-      "warnings": 3,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedReport.olean",
-        "Kodd/OrderedReport.lean"
-      ]
-    },
-    "Kodd.ReversalGeometry": {
-      "source_sha256": "6f06bdc1c4555350ce2403ff52fa4d239ee192483ccf9ee9ec8e369beb473cd0",
-      "dependencies": {
-        "Kodd.Saturation": "424651b1f830b096d0d74a950e56f4bf02d6f2f70cbe2df9a5131511defae1b2",
-        "Kodd.LinearCells": "00612b042777c42333bb3543c1a7c01393adeade5f6fd14188af56eb6ed413e6"
-      },
-      "olean_sha256": "1e241bd961b4f2d32cadebed0038fd103d216fe3f34c9d39ca7e320e4595cb38",
-      "seconds": 7.89,
-      "warnings": 4,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/ReversalGeometry.olean",
-        "Kodd/ReversalGeometry.lean"
-      ]
-    },
-    "Kodd.PatternCounting": {
-      "source_sha256": "c993ebd937a5cdbf7bbc5ae9f862ad1e55f51da34f3c17cc30a2eb792d4239dc",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d"
-      },
-      "olean_sha256": "7a822a9df0ad30215e4c1b7ccb41ae803fa6486d28bcb940bea73a5509f18010",
-      "seconds": 7.8,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/PatternCounting.olean",
-        "Kodd/PatternCounting.lean"
-      ]
-    },
-    "Kodd.SharpSigns": {
-      "source_sha256": "4e26170cd5e256089f9041d47e2772bd2fcec184d787f973f46b4b8866c647d2",
-      "dependencies": {
-        "Kodd.ReversalGeometry": "1e241bd961b4f2d32cadebed0038fd103d216fe3f34c9d39ca7e320e4595cb38",
-        "Kodd.PatternCounting": "7a822a9df0ad30215e4c1b7ccb41ae803fa6486d28bcb940bea73a5509f18010"
-      },
-      "olean_sha256": "281ed5c36668d59fb3443ad02eccce46b676338d8d6371c6ed4ac320a2e31fed",
-      "seconds": 7.88,
-      "warnings": 5,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SharpSigns.olean",
-        "Kodd/SharpSigns.lean"
-      ]
-    },
-    "Kodd.OrderedCompressionSlopes": {
-      "source_sha256": "99daf2d1bef18e23bce18023c92f040c8155e5a74bcc748203420fa9d9f85e8d",
-      "dependencies": {
-        "Kodd.OrderedReport": "b32c0c83557a7d271bfde7db4824325c596810dbc9fff0c81344d385c15e29bf",
-        "Kodd.SharpSigns": "281ed5c36668d59fb3443ad02eccce46b676338d8d6371c6ed4ac320a2e31fed"
-      },
-      "olean_sha256": "57b403102deb6fd4b48fb6dcfe377c6170eb21891a600ecd9ed82b8ce5b5b269",
-      "seconds": 19.38,
-      "warnings": 18,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedCompressionSlopes.olean",
-        "Kodd/OrderedCompressionSlopes.lean"
-      ]
-    },
-    "Kodd.OrderedCompression": {
-      "source_sha256": "1de28a5af64a1f0d1222d062b053866a8b0550e6d066a9393908eeba04ad31fd",
-      "dependencies": {
-        "Kodd.OrderedCompressionSlopes": "57b403102deb6fd4b48fb6dcfe377c6170eb21891a600ecd9ed82b8ce5b5b269"
-      },
-      "olean_sha256": "f637a4347b5781084b2f3fdc2e1583fa14e6f35c1d0c56a7c1246e86d154adee",
-      "seconds": 17.05,
-      "warnings": 9,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedCompression.olean",
-        "Kodd/OrderedCompression.lean"
-      ]
-    },
-    "Kodd.OrderedEndpointCount": {
-      "source_sha256": "4878d598dac8bb4060422c937b89577c301754d736869ae9b96f3217e60bfeb8",
-      "dependencies": {
-        "Kodd.OrderedCompressionSlopes": "57b403102deb6fd4b48fb6dcfe377c6170eb21891a600ecd9ed82b8ce5b5b269"
-      },
-      "olean_sha256": "b5a215a7db2c36bc809775e9976dabcdea55b2687ebf3618a002da31c91f82a2",
-      "seconds": 18.62,
-      "warnings": 7,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedEndpointCount.olean",
-        "Kodd/OrderedEndpointCount.lean"
-      ]
-    },
-    "Kodd.OrderedLower": {
-      "source_sha256": "a4486d453607d53bfebb3a999e3599c98075fdbc87c19003f817d8414c1e211e",
-      "dependencies": {
-        "Kodd.OrderedCompression": "f637a4347b5781084b2f3fdc2e1583fa14e6f35c1d0c56a7c1246e86d154adee",
-        "Kodd.OrderedEndpointCount": "b5a215a7db2c36bc809775e9976dabcdea55b2687ebf3618a002da31c91f82a2"
-      },
-      "olean_sha256": "9e4acdb690688a6251cbac2c30596c153c1f4fe32864ac6e9807dd8d6670f1dc",
-      "seconds": 15.41,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedLower.olean",
-        "Kodd/OrderedLower.lean"
-      ]
-    },
-    "Kodd.OrderedZeroLower": {
-      "source_sha256": "6b95569246723375b4f991ca407aeec676b9cb7c6eb7345fe1f290cb3a519417",
-      "dependencies": {
-        "Kodd.OrderedLower": "9e4acdb690688a6251cbac2c30596c153c1f4fe32864ac6e9807dd8d6670f1dc"
-      },
-      "olean_sha256": "607a1f28b30dceb244c843d34c9d44df3fd478653743d1950a2c8e3d1bc83636",
-      "seconds": 15.75,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedZeroLower.olean",
-        "Kodd/OrderedZeroLower.lean"
-      ]
-    },
-    "Kodd.SourceUpdate": {
-      "source_sha256": "75ee3bbacd4adfdb6219c7453f6e6d0644554fb42f3a13c34106043393175343",
-      "dependencies": {
-        "Kodd.ReversalGeometry": "1e241bd961b4f2d32cadebed0038fd103d216fe3f34c9d39ca7e320e4595cb38"
-      },
-      "olean_sha256": "9fe0012f7209f8ff215f067a525725146c44f834edc500cbde8614530543d619",
-      "seconds": 7.66,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SourceUpdate.olean",
-        "Kodd/SourceUpdate.lean"
-      ]
-    },
-    "Kodd.Smoothing": {
-      "source_sha256": "bdb346bca31d2eb26265778e19dafed045dbbeaa9cb39f9e448c5d830dc56ebd",
-      "dependencies": {
-        "Kodd.ReversalGeometry": "1e241bd961b4f2d32cadebed0038fd103d216fe3f34c9d39ca7e320e4595cb38"
-      },
-      "olean_sha256": "7e51a79736a2cdf9b78bc1613907ef8d5a76e3f8e1778868981e128ab0298378",
-      "seconds": 9.39,
-      "warnings": 7,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/Smoothing.olean",
-        "Kodd/Smoothing.lean"
-      ]
-    },
-    "Kodd.ChordUpdate": {
-      "source_sha256": "ce450d0c497450f73e390d6d4b6a24cebbb50eb72e703fe25ed70bf54f877845",
-      "dependencies": {
-        "Kodd.SourceUpdate": "9fe0012f7209f8ff215f067a525725146c44f834edc500cbde8614530543d619",
-        "Kodd.Smoothing": "7e51a79736a2cdf9b78bc1613907ef8d5a76e3f8e1778868981e128ab0298378",
-        "Kodd.DictionaryDimension": "df7790e6b82f2f20bfc5c0ec2924a5f7f23e90b30fd31b6a5e9bf87bcbe8afc5"
-      },
-      "olean_sha256": "9adac5551de1258c3a294702855913d08e3e97e6939f91db2ca22ea6ffcb23fd",
-      "seconds": 8.67,
-      "warnings": 5,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/ChordUpdate.olean",
-        "Kodd/ChordUpdate.lean"
-      ]
-    },
-    "Kodd.TerminalUpdate": {
-      "source_sha256": "7ef5cb31677c50d72c0a52bbe082297a009f4710442480ce5cacfbf197d49f6f",
-      "dependencies": {
-        "Kodd.ChordUpdate": "9adac5551de1258c3a294702855913d08e3e97e6939f91db2ca22ea6ffcb23fd"
-      },
-      "olean_sha256": "0b108c98049ccfa4f2220ea868e1a26d649849ce7930332c098483ecb6a26909",
-      "seconds": 8.44,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/TerminalUpdate.olean",
-        "Kodd/TerminalUpdate.lean"
-      ]
-    },
-    "Kodd.SharpSmoothing": {
-      "source_sha256": "3b6f220ba831d608bbe9567c0297bc13293e704ec29edfd448c57de5e55f71fc",
-      "dependencies": {
-        "Kodd.SharpSigns": "281ed5c36668d59fb3443ad02eccce46b676338d8d6371c6ed4ac320a2e31fed",
-        "Kodd.TerminalUpdate": "0b108c98049ccfa4f2220ea868e1a26d649849ce7930332c098483ecb6a26909"
-      },
-      "olean_sha256": "1378d0a9c072714ef73d0cf716d0359698e486cd8497b02b64890a6c669a00e2",
-      "seconds": 8.69,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SharpSmoothing.olean",
-        "Kodd/SharpSmoothing.lean"
-      ]
-    },
-    "Kodd.SourceForcing": {
-      "source_sha256": "89aeae74cf237f0a03de74a717a01a777b329167b7aa6cb2686e83cce57fa63d",
-      "dependencies": {
-        "Kodd.SharpSmoothing": "1378d0a9c072714ef73d0cf716d0359698e486cd8497b02b64890a6c669a00e2"
-      },
-      "olean_sha256": "ef344fd008f71a9679ed5953637fb19adc23bf2afea664bbf33913fc0b3d8c9d",
-      "seconds": 7.47,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SourceForcing.olean",
-        "Kodd/SourceForcing.lean"
-      ]
-    },
-    "Kodd.HeadUpdate": {
-      "source_sha256": "3ba60eedd14cc11c8576f557e3679ff3a0da80e3e96c7337188dd8e66c990eab",
-      "dependencies": {
-        "Kodd.SourceForcing": "ef344fd008f71a9679ed5953637fb19adc23bf2afea664bbf33913fc0b3d8c9d"
-      },
-      "olean_sha256": "c333bb12dd6499cd9c2e622e54d8bb35bb7785ade701c51c43284ef0c4218810",
-      "seconds": 8.05,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/HeadUpdate.olean",
-        "Kodd/HeadUpdate.lean"
-      ]
-    },
-    "Kodd.SourceLists": {
-      "source_sha256": "c70a4a7455cc33d817e089ffadf871d2aa3ab915ee9d73e7127ffac463d34f4e",
-      "dependencies": {},
-      "olean_sha256": "3d5b8348592785b8577bf0c87f453f7dde4e7dd559e70da20bbc9e7ed4ad3049",
-      "seconds": 6.03,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SourceLists.olean",
-        "Kodd/SourceLists.lean"
-      ]
-    },
-    "Kodd.OrderedSourceForcing": {
-      "source_sha256": "bc5d0e6e65b132c2b6d5ab793cf3e177abb4c385d55c92d255e6cf03a0618af0",
-      "dependencies": {
-        "Kodd.OrderedLower": "9e4acdb690688a6251cbac2c30596c153c1f4fe32864ac6e9807dd8d6670f1dc",
-        "Kodd.SourceForcing": "ef344fd008f71a9679ed5953637fb19adc23bf2afea664bbf33913fc0b3d8c9d",
-        "Kodd.HeadUpdate": "c333bb12dd6499cd9c2e622e54d8bb35bb7785ade701c51c43284ef0c4218810",
-        "Kodd.SourceLists": "3d5b8348592785b8577bf0c87f453f7dde4e7dd559e70da20bbc9e7ed4ad3049"
-      },
-      "olean_sha256": "1c75a7186aea4d4b2024ee5d0a236fb2aa82efef5b781324abdf6ccca371f91f",
-      "seconds": 15.53,
-      "warnings": 5,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedSourceForcing.olean",
-        "Kodd/OrderedSourceForcing.lean"
-      ]
-    },
-    "Kodd.SourceSlotCounting": {
-      "source_sha256": "fe0d1e5ea44434a4c4e1220f37363ff651259d87f2757ef309e4fe4f9d8b907f",
-      "dependencies": {
-        "Kodd.HeadUpdate": "c333bb12dd6499cd9c2e622e54d8bb35bb7785ade701c51c43284ef0c4218810",
-        "Kodd.DictionaryCounting": "3fc7e36f1117832c760648ee5c9496bbc88c0f1ddd1d303ede02b0fc4743a34a"
-      },
-      "olean_sha256": "19b629da0befeabb1672bdc65acc9aa17c84192491c74965faab39229d55c9e4",
-      "seconds": 8.84,
-      "warnings": 6,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/SourceSlotCounting.olean",
-        "Kodd/SourceSlotCounting.lean"
-      ]
-    },
-    "Kodd.OrderedSourceSlots": {
-      "source_sha256": "67d90370a3599c13c7318e28f2a22118d1a4910eee962f9721e68107e20ed7b0",
-      "dependencies": {
-        "Kodd.OrderedSourceForcing": "1c75a7186aea4d4b2024ee5d0a236fb2aa82efef5b781324abdf6ccca371f91f",
-        "Kodd.SourceSlotCounting": "19b629da0befeabb1672bdc65acc9aa17c84192491c74965faab39229d55c9e4"
-      },
-      "olean_sha256": "ee90a751dfc7548c8fd1a49a565f10302b0e73a8d644a3ea3f54e81fad48e71c",
-      "seconds": 15.2,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedSourceSlots.olean",
-        "Kodd/OrderedSourceSlots.lean"
-      ]
-    },
-    "Kodd.OrderedUntouched": {
-      "source_sha256": "2df3ecd1efee272b9b25929b42db051cadaac28c37739c32a1c2cc9bcd18bab5",
-      "dependencies": {
-        "Kodd.OrderedSourceSlots": "ee90a751dfc7548c8fd1a49a565f10302b0e73a8d644a3ea3f54e81fad48e71c",
-        "Kodd.TerminalUpdate": "0b108c98049ccfa4f2220ea868e1a26d649849ce7930332c098483ecb6a26909"
-      },
-      "olean_sha256": "2eb5835e687d4c79e51d8192ba3859f09c8e5885d1c2e21946916c440a7dacbd",
-      "seconds": 19.75,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedUntouched.olean",
-        "Kodd/OrderedUntouched.lean"
-      ]
-    },
-    "Kodd.AffineBoundary": {
-      "source_sha256": "333d1b264baa2f481ee90c9e359a76bb41f2e9c278f8941104c2d0c1b2ab39de",
-      "dependencies": {
-        "Kodd.Smoothing": "7e51a79736a2cdf9b78bc1613907ef8d5a76e3f8e1778868981e128ab0298378"
-      },
-      "olean_sha256": "96e21211e22ac4c8ed66c255fa461af9294c1d92060551b986e1b569d0861477",
-      "seconds": 9.3,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/AffineBoundary.olean",
-        "Kodd/AffineBoundary.lean"
-      ]
-    },
-    "Kodd.AlternatingOrder": {
-      "source_sha256": "8ddae7770156fca6effd34a986e6fa50403ae6f3f32f26010eada47c93606c0a",
-      "dependencies": {
-        "Kodd.AffineBoundary": "96e21211e22ac4c8ed66c255fa461af9294c1d92060551b986e1b569d0861477",
-        "Kodd.SharpSigns": "281ed5c36668d59fb3443ad02eccce46b676338d8d6371c6ed4ac320a2e31fed"
-      },
-      "olean_sha256": "969c30d7221048a6a413a6c9203fdb3bcb0aa12e361f7c6780066c51de57af53",
-      "seconds": 9.64,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/AlternatingOrder.olean",
-        "Kodd/AlternatingOrder.lean"
-      ]
-    },
-    "Kodd.AlternatingClosed": {
-      "source_sha256": "0b27c6ceba074459f1c8a4f126b8541746ce18d87ee215233c3c8aa9c91d1f13",
-      "dependencies": {
-        "Kodd.AlternatingOrder": "969c30d7221048a6a413a6c9203fdb3bcb0aa12e361f7c6780066c51de57af53"
-      },
-      "olean_sha256": "2d90699734cf2dfcb2d81631644d7cc1264678552eb34b40b4f3bd797c87a08a",
-      "seconds": 8.61,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/AlternatingClosed.olean",
-        "Kodd/AlternatingClosed.lean"
-      ]
-    },
-    "Kodd.ZeroHead": {
-      "source_sha256": "a54ceca4c7ed5da29af7326ba2dedee49ee7af668d61d749dcd0a1e3bf390b65",
-      "dependencies": {
-        "Kodd.ReversalGeometry": "1e241bd961b4f2d32cadebed0038fd103d216fe3f34c9d39ca7e320e4595cb38"
-      },
-      "olean_sha256": "467f1b2b0d2ef8df0ce373e3967d5f3439b3b61809171a274fafa5e50d836c88",
-      "seconds": 7.52,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/ZeroHead.olean",
-        "Kodd/ZeroHead.lean"
-      ]
-    },
-    "Kodd.AffineData": {
-      "source_sha256": "931b61a73e0c7753e4f3310f61182ee8151e72e954e3fae5c8a6b90383805832",
-      "dependencies": {
-        "Kodd.AlternatingClosed": "2d90699734cf2dfcb2d81631644d7cc1264678552eb34b40b4f3bd797c87a08a",
-        "Kodd.ZeroHead": "467f1b2b0d2ef8df0ce373e3967d5f3439b3b61809171a274fafa5e50d836c88",
-        "Kodd.ChordUpdate": "9adac5551de1258c3a294702855913d08e3e97e6939f91db2ca22ea6ffcb23fd"
-      },
-      "olean_sha256": "0ad0fd04871b2c526b39d41b1663aaaf80af25fd340f7a19f09d4e18ee9f3100",
-      "seconds": 9.28,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/AffineData.olean",
-        "Kodd/AffineData.lean"
-      ]
-    },
-    "Kodd.AffineEscape": {
-      "source_sha256": "22bc6b3d0d06cba5f9d017bb99e136494d009d34afe608ea44bf4077d61a3417",
-      "dependencies": {
-        "Kodd.AffineData": "0ad0fd04871b2c526b39d41b1663aaaf80af25fd340f7a19f09d4e18ee9f3100"
-      },
-      "olean_sha256": "4bc2b651ec20553c14c6ce5375b431216bb02f25e77d0d646615fcf19e2cbedf",
-      "seconds": 8.75,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/AffineEscape.olean",
-        "Kodd/AffineEscape.lean"
-      ]
-    },
-    "Kodd.NeutralNetwork": {
-      "source_sha256": "f50b89e1bc8630c604b0432bcdf43a21054f7753e9489c2d13491f8d205e5a69",
-      "dependencies": {
-        "Kodd.AffineData": "0ad0fd04871b2c526b39d41b1663aaaf80af25fd340f7a19f09d4e18ee9f3100"
-      },
-      "olean_sha256": "90d8b3c8a0cc59a208b4b0a69b4cf54fea0a75446c543921645921f557ea4c3f",
-      "seconds": 7.52,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/NeutralNetwork.olean",
-        "Kodd/NeutralNetwork.lean"
-      ]
-    },
-    "Kodd.HeadLift": {
-      "source_sha256": "5fa586481fdb0545024dd28f25a2e402b2bacfc2d67cfe4ebbb9f4b14b560522",
-      "dependencies": {
-        "Kodd.NeutralNetwork": "90d8b3c8a0cc59a208b4b0a69b4cf54fea0a75446c543921645921f557ea4c3f"
-      },
-      "olean_sha256": "053296bfa709ea809117be98fef132020d26d3450f5319022b0f038e15e154fa",
-      "seconds": 7.84,
-      "warnings": 3,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/HeadLift.olean",
-        "Kodd/HeadLift.lean"
-      ]
-    },
-    "Kodd.HeadNetwork": {
-      "source_sha256": "60e31152047c166f0174910a240f4c2afac2fc1d17ccaba00fecc210fff8cc97",
-      "dependencies": {
-        "Kodd.HeadLift": "053296bfa709ea809117be98fef132020d26d3450f5319022b0f038e15e154fa"
-      },
-      "olean_sha256": "3b9736e1a6343de5b92df349628605230d6b1b709f5c1fcf4d1f5f6fc310a149",
-      "seconds": 8.31,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/HeadNetwork.olean",
-        "Kodd/HeadNetwork.lean"
-      ]
-    },
-    "Kodd.HeadSmoothingExplicit": {
-      "source_sha256": "44eeefd350a130b8208646cadec8f2f1ca6e206e8e2ab2500fa72446f2ea555f",
-      "dependencies": {
-        "Kodd.HeadUpdate": "c333bb12dd6499cd9c2e622e54d8bb35bb7785ade701c51c43284ef0c4218810"
-      },
-      "olean_sha256": "29c26f24f0c83165b1682fb3c11ec7bbc453c007f068767a2f9c6e43076b93f9",
-      "seconds": 7.58,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/HeadSmoothingExplicit.olean",
-        "Kodd/HeadSmoothingExplicit.lean"
-      ]
-    },
-    "Kodd.BehaviorGaps": {
-      "source_sha256": "5123acac564a317c65c40bbc00da80dfb8868e932a38e4f0e2346bf5864489b8",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d"
-      },
-      "olean_sha256": "fe9fe5de536aab60754307a7f560563d332b662bb50f8dd5a8a5978f8e7715e9",
-      "seconds": 12.12,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorGaps.olean",
-        "Kodd/BehaviorGaps.lean"
-      ]
-    },
-    "Kodd.BehaviorLevels": {
-      "source_sha256": "29f5f57e8b3fe207a930f4eea52a634130e5def0fc898a687334493779c55d18",
-      "dependencies": {
-        "Kodd.BehaviorGaps": "fe9fe5de536aab60754307a7f560563d332b662bb50f8dd5a8a5978f8e7715e9"
-      },
-      "olean_sha256": "7111ad5e0f9b2ff77130c44247f2c65370c4f59d9b3c1e839bb7791ed072eb94",
-      "seconds": 13.02,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorLevels.olean",
-        "Kodd/BehaviorLevels.lean"
-      ]
-    },
-    "Kodd.BehaviorSaturation": {
-      "source_sha256": "3ea743437b599ecf2c6daa54665dbbf6c8ba7bc7ed39376e656fc0b53f702850",
-      "dependencies": {
-        "Kodd.BehaviorLevels": "7111ad5e0f9b2ff77130c44247f2c65370c4f59d9b3c1e839bb7791ed072eb94",
-        "Kodd.Utility": "2080fce91dc5b999023b2e108226e82c1b6fc82dfcf7f788c19c1d3eb378dae4",
-        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
-      },
-      "olean_sha256": "f883581359e1d5b5c41b1e0ed15d5978bb11be438818c1b5fb425561c4665742",
-      "seconds": 13.97,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorSaturation.olean",
-        "Kodd/BehaviorSaturation.lean"
-      ]
-    },
-    "Kodd.FinitePartition": {
-      "source_sha256": "a6907f0aad0dbb9f56cc170523bc5146304ebc284b178c2d830310133f792789",
-      "dependencies": {},
-      "olean_sha256": "1a1c20f7e0911b358a8b88fb28486f245edebba390e2bd2e1187170ffb84ef0f",
-      "seconds": 5.86,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/FinitePartition.olean",
-        "Kodd/FinitePartition.lean"
-      ]
-    },
-    "Kodd.BundleNormalization": {
-      "source_sha256": "5ff839c6c754a9be0bc6722f6f90254d48cdb8c1e4bb5f2f17d8b4439d23efee",
-      "dependencies": {
-        "Kodd.Bundles": "3eafa7457feb03c500c7aa649b64e745dd6b1be21d55ddebc8e349a13422fcad",
-        "Kodd.FinitePartition": "1a1c20f7e0911b358a8b88fb28486f245edebba390e2bd2e1187170ffb84ef0f",
-        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
-      },
-      "olean_sha256": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f",
-      "seconds": 8.78,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BundleNormalization.olean",
-        "Kodd/BundleNormalization.lean"
-      ]
-    },
-    "Kodd.BundleRepresentation": {
-      "source_sha256": "31580b6e2d1279458921e7a72c739d4023def240967d61e74b7fd6415f41ac77",
-      "dependencies": {
-        "Kodd.BundleNormalization": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f",
-        "Kodd.LinearCells": "00612b042777c42333bb3543c1a7c01393adeade5f6fd14188af56eb6ed413e6"
-      },
-      "olean_sha256": "73dc9a8b02fa241b44f4abdb050a520f355b26d3ceb8f069f55fc8ad4621af28",
-      "seconds": 9.89,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BundleRepresentation.olean",
-        "Kodd/BundleRepresentation.lean"
-      ]
-    },
-    "Kodd.BehaviorReports": {
-      "source_sha256": "7a9292ff6f4f5afcc2a5f10e4115edfb250fc46e7e62404f913bf2c2fcfd6f94",
-      "dependencies": {
-        "Kodd.BehaviorSaturation": "f883581359e1d5b5c41b1e0ed15d5978bb11be438818c1b5fb425561c4665742",
-        "Kodd.BundleRepresentation": "73dc9a8b02fa241b44f4abdb050a520f355b26d3ceb8f069f55fc8ad4621af28",
-        "Kodd.BundleNormalization": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f"
-      },
-      "olean_sha256": "847f0e72b302b852d9e12f564d1df2e21b68ce748599f8ed777dd1bbc157fd34",
-      "seconds": 12.77,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorReports.olean",
-        "Kodd/BehaviorReports.lean"
-      ]
-    },
-    "Kodd.OrderedSupport": {
-      "source_sha256": "e64968c67fdeea956f2c0cb00fe350f929dd6a951b7409970f231785c1cf9879",
-      "dependencies": {
-        "Kodd.OrderedReport": "b32c0c83557a7d271bfde7db4824325c596810dbc9fff0c81344d385c15e29bf",
-        "Kodd.BehaviorReports": "847f0e72b302b852d9e12f564d1df2e21b68ce748599f8ed777dd1bbc157fd34"
-      },
-      "olean_sha256": "f7d17d0e93ff372306f4d02449d827ae3ff56964588a96d82d1b3a5aeadc69ea",
-      "seconds": 15.86,
-      "warnings": 3,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedSupport.olean",
-        "Kodd/OrderedSupport.lean"
-      ]
-    },
-    "Kodd.BehaviorSubdivision": {
-      "source_sha256": "470df9527a74f449d03a6e877573cd5151b1a4718acef03d95395cddfda22e55",
-      "dependencies": {
-        "Kodd.Utility": "2080fce91dc5b999023b2e108226e82c1b6fc82dfcf7f788c19c1d3eb378dae4",
-        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
-      },
-      "olean_sha256": "159973cf25044d05f68982ccb6672ed74c0a8b94f81ac86a138ec8fe3a2738f7",
-      "seconds": 9.88,
-      "warnings": 4,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorSubdivision.olean",
-        "Kodd/BehaviorSubdivision.lean"
-      ]
-    },
-    "Kodd.BehaviorCompletion": {
-      "source_sha256": "aff82b66321388999ca11487ea21b601d144c8e8c317dceae184f098520fd575",
-      "dependencies": {
-        "Kodd.BehaviorReports": "847f0e72b302b852d9e12f564d1df2e21b68ce748599f8ed777dd1bbc157fd34",
-        "Kodd.BehaviorSubdivision": "159973cf25044d05f68982ccb6672ed74c0a8b94f81ac86a138ec8fe3a2738f7"
-      },
-      "olean_sha256": "5312d93480587a51639f85ddb6cbf559a462c13f70111c658f2f14343d930628",
-      "seconds": 13.28,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorCompletion.olean",
-        "Kodd/BehaviorCompletion.lean"
-      ]
-    },
-    "Kodd.ZeroBudget": {
-      "source_sha256": "851de151bcf1e1e273786a8a17ceeb1a9cde24fddcc44e53214d9fa3c492444c",
-      "dependencies": {
-        "Kodd.Matrix": "95ec7381a74abafed05ecf343ba881f37a5a10aec06966a76041537a88de987d",
-        "Kodd.DictionaryDimension": "df7790e6b82f2f20bfc5c0ec2924a5f7f23e90b30fd31b6a5e9bf87bcbe8afc5"
-      },
-      "olean_sha256": "d28ef1d7cdd7f1a50be4c19223d15a40f47f4f35250daf3e3465b315c5f9aae9",
-      "seconds": 7.66,
-      "warnings": 3,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/ZeroBudget.olean",
-        "Kodd/ZeroBudget.lean"
-      ]
-    },
-    "JetLegacy.FinitePrecision": {
-      "source_sha256": "b54bbb671343d2260e3f3b613749cdd229eb7a13322ac3dba0321afb08597259",
-      "dependencies": {},
-      "olean_sha256": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5",
-      "seconds": 164.3,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/JetLegacy/FinitePrecision.olean",
-        "JetLegacy/FinitePrecision.lean"
-      ]
-    },
-    "JetLegacy.LocalGeometry": {
-      "source_sha256": "28f2b45045503e572c5f2508a1f3e11a5c081c29087dba2eabdcb4b3fe47ee0f",
-      "dependencies": {
-        "JetLegacy.FinitePrecision": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5"
-      },
-      "olean_sha256": "325025448f3df9ec2b4d493fa2d9651ce15d79e84fd49389fd3187c33a0736c1",
-      "seconds": 11.39,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/JetLegacy/LocalGeometry.olean",
-        "JetLegacy/LocalGeometry.lean"
-      ]
-    },
-    "JetLegacy.WeakInterpolation": {
-      "source_sha256": "93b261df12b0f504fee7323f06d2876268311f2117d06a75e192e44c05ed4bba",
-      "dependencies": {
-        "JetLegacy.LocalGeometry": "325025448f3df9ec2b4d493fa2d9651ce15d79e84fd49389fd3187c33a0736c1"
-      },
-      "olean_sha256": "91bed9aad532ca28e56bfa280a0c6273b099e221c99dc8688539d87584d3dd01",
-      "seconds": 10.88,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/JetLegacy/WeakInterpolation.olean",
-        "JetLegacy/WeakInterpolation.lean"
-      ]
-    },
-    "JetLegacy.Examples": {
-      "source_sha256": "194c36cef4ee409936aaf795a3bc892dcf40c70590bb593ff1dd4002b0993148",
-      "dependencies": {
-        "JetLegacy.FinitePrecision": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5"
-      },
-      "olean_sha256": "ffd7b4091781052d08a9830f2b7301998bdf865befa73ce71644b0757de38576",
-      "seconds": 11.61,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/JetLegacy/Examples.olean",
-        "JetLegacy/Examples.lean"
-      ]
-    },
-    "JetLegacy.EndpointEquivalence": {
-      "source_sha256": "f126bcc2447c97f8af9d9754a1cbf8bc8b71235fed3bec83b5987cc46760d0a3",
-      "dependencies": {
-        "JetLegacy.WeakInterpolation": "91bed9aad532ca28e56bfa280a0c6273b099e221c99dc8688539d87584d3dd01",
-        "JetLegacy.Examples": "ffd7b4091781052d08a9830f2b7301998bdf865befa73ce71644b0757de38576"
-      },
-      "olean_sha256": "5ef720c9a3f9fb9a8ad53dfd1b91d58d4f01944b762bb7dc7e64fa704a89d9d3",
-      "seconds": 9.53,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/JetLegacy/EndpointEquivalence.olean",
-        "JetLegacy/EndpointEquivalence.lean"
-      ]
-    },
-    "Kodd.BehaviorZero": {
-      "source_sha256": "25cb2f65becf61055c7d66ca96f98860f9768d091a1907b4fa45898acf766730",
-      "dependencies": {
-        "Kodd.BehaviorCompletion": "5312d93480587a51639f85ddb6cbf559a462c13f70111c658f2f14343d930628",
-        "Kodd.ZeroBudget": "d28ef1d7cdd7f1a50be4c19223d15a40f47f4f35250daf3e3465b315c5f9aae9",
-        "JetLegacy.EndpointEquivalence": "5ef720c9a3f9fb9a8ad53dfd1b91d58d4f01944b762bb7dc7e64fa704a89d9d3"
-      },
-      "olean_sha256": "066a2ff3de736f5f4e6ded5667e69db008eff9db3a3668630ea1b007bdb9bc08",
-      "seconds": 13.27,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorZero.olean",
-        "Kodd/BehaviorZero.lean"
-      ]
-    },
-    "Kodd.BehaviorStarGrids": {
-      "source_sha256": "20b4da2da204a87e3f67ca69b318472d96e1c2165e61b3334a3c3564b8a46d0a",
-      "dependencies": {
-        "Kodd.BehaviorZero": "066a2ff3de736f5f4e6ded5667e69db008eff9db3a3668630ea1b007bdb9bc08",
-        "Kodd.Saturation": "424651b1f830b096d0d74a950e56f4bf02d6f2f70cbe2df9a5131511defae1b2"
-      },
-      "olean_sha256": "0a75d76bfcd6e26a6e7dc9f0bcf8537771975545fdae9fa708294f8e42ab4d77",
-      "seconds": 12.62,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorStarGrids.olean",
-        "Kodd/BehaviorStarGrids.lean"
-      ]
-    },
-    "Kodd.OrderedSupportGrid": {
-      "source_sha256": "8dd7fb7e97344b075515eb93a29037de5aea97fd3c426dbeb473b8d2c7e8f4c9",
-      "dependencies": {
-        "Kodd.OrderedSupport": "f7d17d0e93ff372306f4d02449d827ae3ff56964588a96d82d1b3a5aeadc69ea",
-        "Kodd.BehaviorStarGrids": "0a75d76bfcd6e26a6e7dc9f0bcf8537771975545fdae9fa708294f8e42ab4d77"
-      },
-      "olean_sha256": "c31990ec7aa7f63fcbe07f6967141c81734129bf32daf366fb8e2f18d4850c71",
-      "seconds": 14.95,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedSupportGrid.olean",
-        "Kodd/OrderedSupportGrid.lean"
-      ]
-    },
-    "Kodd.OpenDesignSupport": {
-      "source_sha256": "fb2f844cb18693d1555efaa097649d99cec9b93a88fc659f9b1e3d802e4fb96b",
-      "dependencies": {
-        "Kodd.OrderedSupportGrid": "c31990ec7aa7f63fcbe07f6967141c81734129bf32daf366fb8e2f18d4850c71"
-      },
-      "olean_sha256": "bfea29e9893d0500755af4065df40756702d60a1a65945e5e718f733ff519bd3",
-      "seconds": 17.61,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenDesignSupport.olean",
-        "Kodd/OpenDesignSupport.lean"
-      ]
-    },
-    "Kodd.BehaviorSmallSupports": {
-      "source_sha256": "7872fca4e45486202336b22c9b3ca0c362e94148f7cf779eb8819f0c9f46aa5d",
-      "dependencies": {
-        "Kodd.BehaviorZero": "066a2ff3de736f5f4e6ded5667e69db008eff9db3a3668630ea1b007bdb9bc08"
-      },
-      "olean_sha256": "26116d6e8e80efa3e70917521970ea3884f92c3e803aefc93309ee132993ac3a",
-      "seconds": 13.39,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorSmallSupports.olean",
-        "Kodd/BehaviorSmallSupports.lean"
-      ]
-    },
-    "Kodd.BehaviorBudgetWitnesses": {
-      "source_sha256": "3abf436442a816438ae211494f8844c7c3d1fc0c4e8be1e05529573a3e66687f",
-      "dependencies": {
-        "Kodd.BehaviorStarGrids": "0a75d76bfcd6e26a6e7dc9f0bcf8537771975545fdae9fa708294f8e42ab4d77",
-        "Kodd.BehaviorSmallSupports": "26116d6e8e80efa3e70917521970ea3884f92c3e803aefc93309ee132993ac3a"
-      },
-      "olean_sha256": "b956787c7f06f8106e6ed787d9ece9ccaee351fc9c73417fdbba69a0c743f148",
-      "seconds": 15.83,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/BehaviorBudgetWitnesses.olean",
-        "Kodd/BehaviorBudgetWitnesses.lean"
-      ]
-    },
-    "Kodd.RestructuredOpenSam": {
-      "source_sha256": "39bc73780f1e0c7bebf001db4aba4abb4d19ebd253dee4291b90fc30b08237f7",
-      "dependencies": {
-        "Kodd.BehaviorBudgetWitnesses": "b956787c7f06f8106e6ed787d9ece9ccaee351fc9c73417fdbba69a0c743f148"
-      },
-      "olean_sha256": "1bcd08e5e8f584618f87b09123b7cc4dc817a7c7d021416ca83a76bae5189ef4",
-      "seconds": 14.84,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/RestructuredOpenSam.olean",
-        "Kodd/RestructuredOpenSam.lean"
-      ]
-    },
-    "Kodd.TerminalEarlyExit": {
-      "source_sha256": "95114101e44470ee24e8a2fea29bf4924165ac1ca0d6010a9dfb137e57ba9060",
-      "dependencies": {
-        "Kodd.SharpSmoothing": "1378d0a9c072714ef73d0cf716d0359698e486cd8497b02b64890a6c669a00e2"
-      },
-      "olean_sha256": "734e0c4cf85d84f428764e7b7ffe248ff6d5acbe409ebb70a6ea154bc4f210d0",
-      "seconds": 8.92,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/TerminalEarlyExit.olean",
-        "Kodd/TerminalEarlyExit.lean"
-      ]
-    },
-    "Kodd.RestructuredCapacity": {
-      "source_sha256": "f637337d3147ef889b51485f71d3dde21c7d13f12b2ae0593790ed84fb9fac8a",
-      "dependencies": {
-        "Kodd.AffineData": "0ad0fd04871b2c526b39d41b1663aaaf80af25fd340f7a19f09d4e18ee9f3100",
-        "Kodd.TerminalEarlyExit": "734e0c4cf85d84f428764e7b7ffe248ff6d5acbe409ebb70a6ea154bc4f210d0",
-        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
-      },
-      "olean_sha256": "af74b728bb5808bebad6325e3b079b8618150f5685ef6a98b9b4d2f30b750509",
-      "seconds": 12.02,
-      "warnings": 7,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/RestructuredCapacity.olean",
-        "Kodd/RestructuredCapacity.lean"
-      ]
-    },
-    "Kodd.RestructuredAttainmentArithmetic": {
-      "source_sha256": "45a04254c1daee831554168fe111397dcd3cbbd83f42bc01c4bb700df5d2be73",
-      "dependencies": {
-        "Kodd.RestructuredCapacity": "af74b728bb5808bebad6325e3b079b8618150f5685ef6a98b9b4d2f30b750509"
-      },
-      "olean_sha256": "f2787076360d45aa91fc6912830dc05aa72e49571f5ce5e2bc637e44f54c23cf",
-      "seconds": 11.86,
-      "warnings": 2,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/RestructuredAttainmentArithmetic.olean",
-        "Kodd/RestructuredAttainmentArithmetic.lean"
-      ]
-    },
-    "Kodd.RestructuredAttainmentExclusion": {
-      "source_sha256": "139f5f5b7a42a88dc6b0758586d2d6561346196bdb65f9ca0fb9a31a9eb1f6d1",
-      "dependencies": {
-        "Kodd.RestructuredAttainmentArithmetic": "f2787076360d45aa91fc6912830dc05aa72e49571f5ce5e2bc637e44f54c23cf",
-        "Kodd.SharpSigns": "281ed5c36668d59fb3443ad02eccce46b676338d8d6371c6ed4ac320a2e31fed"
-      },
-      "olean_sha256": "aa317db4dbf0fd800b8cf95048590f9bc99a2527086253dd1210067301085c79",
-      "seconds": 12.7,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/RestructuredAttainmentExclusion.olean",
-        "Kodd/RestructuredAttainmentExclusion.lean"
-      ]
-    },
-    "Kodd.RestructuredOpenGaps": {
-      "source_sha256": "60046829f5860b5ee4a5c609d2d986500a97ed8a1478d5ae4d29685e8657143c",
-      "dependencies": {
-        "Kodd.RestructuredOpenSam": "1bcd08e5e8f584618f87b09123b7cc4dc817a7c7d021416ca83a76bae5189ef4",
-        "Kodd.RestructuredAttainmentExclusion": "aa317db4dbf0fd800b8cf95048590f9bc99a2527086253dd1210067301085c79"
-      },
-      "olean_sha256": "f98aace909433fa06fa4a88a01a8ae5b436389b4fb5037a3ab44dbedaeb9140a",
-      "seconds": 12.67,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/RestructuredOpenGaps.olean",
-        "Kodd/RestructuredOpenGaps.lean"
-      ]
-    },
-    "Kodd.OpenDesignHeights": {
-      "source_sha256": "03f923287e14b741cd72f95402df7ff79e3355e3b9548fe783ae2e11b9d417a6",
-      "dependencies": {
-        "Kodd.RestructuredOpenGaps": "f98aace909433fa06fa4a88a01a8ae5b436389b4fb5037a3ab44dbedaeb9140a"
-      },
-      "olean_sha256": "966469090d2cadfb0a05a6857c9be36a578b7115230084c6d0f470538fdbf124",
-      "seconds": 17.86,
-      "warnings": 1,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenDesignHeights.olean",
-        "Kodd/OpenDesignHeights.lean"
-      ]
-    },
-    "Kodd.OpenDesignBox": {
-      "source_sha256": "f8e2393d9c8b910c16d3e278b31ad08b148db106cc86c8c654806215bcef8484",
-      "dependencies": {
-        "Kodd.OpenDesignSupport": "bfea29e9893d0500755af4065df40756702d60a1a65945e5e718f733ff519bd3",
-        "Kodd.OpenDesignHeights": "966469090d2cadfb0a05a6857c9be36a578b7115230084c6d0f470538fdbf124"
-      },
-      "olean_sha256": "82eedb7aae3bdca2e4e6342ab005490ed1ca8bdc8217920bf24aa8b34f0bdcff",
-      "seconds": 17.53,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenDesignBox.olean",
-        "Kodd/OpenDesignBox.lean"
-      ]
-    },
-    "Kodd.OpenDesignGrid": {
-      "source_sha256": "c88a903a489b98294127bc20a8e0d7504aca999173920944e689b54894ebb0e1",
-      "dependencies": {
-        "Kodd.OpenDesignBox": "82eedb7aae3bdca2e4e6342ab005490ed1ca8bdc8217920bf24aa8b34f0bdcff"
-      },
-      "olean_sha256": "3884244e4b36f3f571ae5924a68d1121d5b5bf5943262378d3793ccdac32dfac",
-      "seconds": 14.41,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenDesignGrid.olean",
-        "Kodd/OpenDesignGrid.lean"
-      ]
-    },
-    "Kodd.OpenDesignFit": {
-      "source_sha256": "352023f35f4cfac9c6d99f51ad7c782eb025e243399ae7e8dd10a004a9174146",
-      "dependencies": {
-        "Kodd.OpenDesignGrid": "3884244e4b36f3f571ae5924a68d1121d5b5bf5943262378d3793ccdac32dfac"
-      },
-      "olean_sha256": "ac29e5bf72594bcf34dc0d15526b6cb2d3ebe3a0a2b3d6cbf3761aab91a96dc7",
-      "seconds": 16.98,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenDesignFit.olean",
-        "Kodd/OpenDesignFit.lean"
-      ]
-    },
-    "Kodd.OpenAttainment": {
-      "source_sha256": "f610bd6e15f1da1a2a4169da3ba3cedac8294aef4d377dd747b4caaca3552a2a",
-      "dependencies": {
-        "Kodd.OpenDesignFit": "ac29e5bf72594bcf34dc0d15526b6cb2d3ebe3a0a2b3d6cbf3761aab91a96dc7"
-      },
-      "olean_sha256": "f73fea9053b42410f95c3d6d95dbfe5ac2aca314c910f80e32caa5e13e67ecd5",
-      "seconds": 15.25,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OpenAttainment.olean",
-        "Kodd/OpenAttainment.lean"
-      ]
+      "olean_sha256": "7cd8a288b5e6557c8d06cecac6a3c37c124426d2479e8a5deee63ceebae1c127",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.16,
+      "warnings": 0
     },
     "Kodd.Rationality": {
-      "source_sha256": "8673f9056fc3b77a6dd04b6e78b2bacf193bdd8586080604c0141bf2fa71bb21",
-      "dependencies": {
-        "Kodd.Closure": "e1188c8a797adb05a7f8f994bbc7efc3edafa3383a044870f0648a563f440459"
-      },
-      "olean_sha256": "fb863bfb2f635707305ef588514ccc1f90488fe25e405a59b331acefabef20e3",
-      "seconds": 9.38,
-      "warnings": 3,
+      "source_sha256": "072b29e02abfad00206f997c2c61d826baa575e3baf0ac9ea76be6332d27c457",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/Rationality.olean",
         "Kodd/Rationality.lean"
-      ]
+      ],
+      "dependencies": {
+        "Kodd.Closure": "7cd8a288b5e6557c8d06cecac6a3c37c124426d2479e8a5deee63ceebae1c127"
+      },
+      "olean_sha256": "409b2a39603b4f6ab8ac880ebac8d5045773fc6b315cdaab913534a955c13e1d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.2,
+      "warnings": 0
     },
     "Kodd.CastData": {
-      "source_sha256": "0a23d60f747334805b390af06e56f8cd37fcd19ff7a8b372cd88c96f01b30465",
-      "dependencies": {
-        "Kodd.Rationality": "fb863bfb2f635707305ef588514ccc1f90488fe25e405a59b331acefabef20e3"
-      },
-      "olean_sha256": "397fab0b64b5b6f0cc3c15bcfe3e9c90d0461455cd634c0e8fe3086e44884e97",
-      "seconds": 9.39,
-      "warnings": 1,
+      "source_sha256": "b474cd2c7f7a21e5f248f518f35e76f2509c64d986cd5fc37d1d323a24060aa0",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/CastData.olean",
         "Kodd/CastData.lean"
-      ]
+      ],
+      "dependencies": {
+        "Kodd.Rationality": "409b2a39603b4f6ab8ac880ebac8d5045773fc6b315cdaab913534a955c13e1d"
+      },
+      "olean_sha256": "49ddedcc4386d728a66727f1c3a3b9bab9925718c807cf8698bc0e26aeab89e0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.31,
+      "warnings": 0
+    },
+    "Kodd.Interpolation": {
+      "source_sha256": "720340622fff70be9805a4f3cb5b111790f52e913ebfc7f530c2007204dd0a11",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/Interpolation.olean",
+        "Kodd/Interpolation.lean"
+      ],
+      "dependencies": {
+        "Kodd.Closure": "7cd8a288b5e6557c8d06cecac6a3c37c124426d2479e8a5deee63ceebae1c127"
+      },
+      "olean_sha256": "c9d75cb127f8a9185f8fc86ed459d1ae0fe8760570c84a7d37f5d3ba97b83a29",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.26,
+      "warnings": 0
+    },
+    "Kodd.Saturation": {
+      "source_sha256": "05fe8b89ee63ebe3c324789bf1bae563f16bc5943300ca3ece6cca6f8e6f8b2a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/Saturation.olean",
+        "Kodd/Saturation.lean"
+      ],
+      "dependencies": {
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22"
+      },
+      "olean_sha256": "7c3e52252e0992ff3b5543f41acdc99303b6e2e91892e916a53497f5862ca843",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.17,
+      "warnings": 0
+    },
+    "Kodd.DictionaryDimension": {
+      "source_sha256": "caabb63f01a1dd273f85a29fcacb36372411f4e7905d5e77c80682135799a2e0",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/DictionaryDimension.olean",
+        "Kodd/DictionaryDimension.lean"
+      ],
+      "dependencies": {
+        "Kodd.Saturation": "7c3e52252e0992ff3b5543f41acdc99303b6e2e91892e916a53497f5862ca843"
+      },
+      "olean_sha256": "0fa318535a73250867f846a91a841714e2afa38e7615d2c63440d7c09cb60590",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.17,
+      "warnings": 0
+    },
+    "Kodd.Utility": {
+      "source_sha256": "985c04fe1b78e86f40b00874ad59615479e1740f8502cd2b5efd144ce5aa3fd3",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/Utility.olean",
+        "Kodd/Utility.lean"
+      ],
+      "dependencies": {
+        "Kodd.Interpolation": "c9d75cb127f8a9185f8fc86ed459d1ae0fe8760570c84a7d37f5d3ba97b83a29",
+        "Kodd.DictionaryDimension": "0fa318535a73250867f846a91a841714e2afa38e7615d2c63440d7c09cb60590"
+      },
+      "olean_sha256": "f8f39e533aff0e375c384906c9b2ed0ef977070ded446029f5bd6c31d1b7873e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.77,
+      "warnings": 0
+    },
+    "Kodd.Bundles": {
+      "source_sha256": "e0933b834896abe763175e4d12d27283c9928ccc63361721d0809ee01973cc19",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/Bundles.olean",
+        "Kodd/Bundles.lean"
+      ],
+      "dependencies": {
+        "Kodd.Utility": "f8f39e533aff0e375c384906c9b2ed0ef977070ded446029f5bd6c31d1b7873e"
+      },
+      "olean_sha256": "c0ee86a1eebde1c46561fd9affc9b04c6be97718b20e60bb89e3aad028b59f9a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.91,
+      "warnings": 0
+    },
+    "Kodd.DictionaryCounting": {
+      "source_sha256": "474a92fc5bffca8e9a4e9230675f0c32b5df2d8f4789703ebfa3a9bcb55d04bd",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/DictionaryCounting.olean",
+        "Kodd/DictionaryCounting.lean"
+      ],
+      "dependencies": {
+        "Kodd.Bundles": "c0ee86a1eebde1c46561fd9affc9b04c6be97718b20e60bb89e3aad028b59f9a"
+      },
+      "olean_sha256": "f15ccdc8126d3ac7071547fd5851f5d482dc77443632962a0402079907ebae4c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.67,
+      "warnings": 0
+    },
+    "Kodd.OrderedGains": {
+      "source_sha256": "5dc5343c925cd007752810e0a4573afb6af4c4217b730367e474df10db1d4fe2",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedGains.olean",
+        "Kodd/OrderedGains.lean"
+      ],
+      "dependencies": {
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22"
+      },
+      "olean_sha256": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.58,
+      "warnings": 0
+    },
+    "Kodd.OrderedReport": {
+      "source_sha256": "4549694e883ca7df0bb4ed69aeac2014e174665a596e37c6dcc02fb460876527",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedReport.olean",
+        "Kodd/OrderedReport.lean"
+      ],
+      "dependencies": {
+        "Kodd.DictionaryCounting": "f15ccdc8126d3ac7071547fd5851f5d482dc77443632962a0402079907ebae4c",
+        "Kodd.Saturation": "7c3e52252e0992ff3b5543f41acdc99303b6e2e91892e916a53497f5862ca843",
+        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
+      },
+      "olean_sha256": "0817b27ef67a1614e38109c7f427aabcb6f7952d2d72bcca7b6e1b14eff30058",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.53,
+      "warnings": 0
+    },
+    "Kodd.BehaviorGaps": {
+      "source_sha256": "5123acac564a317c65c40bbc00da80dfb8868e932a38e4f0e2346bf5864489b8",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorGaps.olean",
+        "Kodd/BehaviorGaps.lean"
+      ],
+      "dependencies": {
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22"
+      },
+      "olean_sha256": "fe9fe5de536aab60754307a7f560563d332b662bb50f8dd5a8a5978f8e7715e9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.7,
+      "warnings": 0
+    },
+    "Kodd.BehaviorLevels": {
+      "source_sha256": "29f5f57e8b3fe207a930f4eea52a634130e5def0fc898a687334493779c55d18",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorLevels.olean",
+        "Kodd/BehaviorLevels.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorGaps": "fe9fe5de536aab60754307a7f560563d332b662bb50f8dd5a8a5978f8e7715e9"
+      },
+      "olean_sha256": "7111ad5e0f9b2ff77130c44247f2c65370c4f59d9b3c1e839bb7791ed072eb94",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.19,
+      "warnings": 0
+    },
+    "Kodd.BehaviorSaturation": {
+      "source_sha256": "3ea743437b599ecf2c6daa54665dbbf6c8ba7bc7ed39376e656fc0b53f702850",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorSaturation.olean",
+        "Kodd/BehaviorSaturation.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorLevels": "7111ad5e0f9b2ff77130c44247f2c65370c4f59d9b3c1e839bb7791ed072eb94",
+        "Kodd.Utility": "f8f39e533aff0e375c384906c9b2ed0ef977070ded446029f5bd6c31d1b7873e",
+        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
+      },
+      "olean_sha256": "04e79e21f258ee28c63b680019232246db84a0bff04a9370bf5523566e28c9bd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.53,
+      "warnings": 0
+    },
+    "Kodd.FinitePartition": {
+      "source_sha256": "c80a631521140405ed7f217a3d628e309723ecbd39f1f7a39956954feced92a5",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/FinitePartition.olean",
+        "Kodd/FinitePartition.lean"
+      ],
+      "dependencies": {},
+      "olean_sha256": "3e60801c85979b651c32e211d62dc9fc0099e352ba03db61539afc52f9c1582d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 7.88,
+      "warnings": 0
+    },
+    "Kodd.BundleNormalization": {
+      "source_sha256": "5ff839c6c754a9be0bc6722f6f90254d48cdb8c1e4bb5f2f17d8b4439d23efee",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BundleNormalization.olean",
+        "Kodd/BundleNormalization.lean"
+      ],
+      "dependencies": {
+        "Kodd.Bundles": "c0ee86a1eebde1c46561fd9affc9b04c6be97718b20e60bb89e3aad028b59f9a",
+        "Kodd.FinitePartition": "3e60801c85979b651c32e211d62dc9fc0099e352ba03db61539afc52f9c1582d",
+        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
+      },
+      "olean_sha256": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.47,
+      "warnings": 0
+    },
+    "Kodd.BundleRepresentation": {
+      "source_sha256": "31580b6e2d1279458921e7a72c739d4023def240967d61e74b7fd6415f41ac77",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BundleRepresentation.olean",
+        "Kodd/BundleRepresentation.lean"
+      ],
+      "dependencies": {
+        "Kodd.BundleNormalization": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f",
+        "Kodd.LinearCells": "6a7b73fd5c10660d9cc51be7cd715edcd2b69fd802619dc3f2f12e72411015a0"
+      },
+      "olean_sha256": "73dc9a8b02fa241b44f4abdb050a520f355b26d3ceb8f069f55fc8ad4621af28",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.49,
+      "warnings": 0
+    },
+    "Kodd.BehaviorReports": {
+      "source_sha256": "7a9292ff6f4f5afcc2a5f10e4115edfb250fc46e7e62404f913bf2c2fcfd6f94",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorReports.olean",
+        "Kodd/BehaviorReports.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorSaturation": "04e79e21f258ee28c63b680019232246db84a0bff04a9370bf5523566e28c9bd",
+        "Kodd.BundleRepresentation": "73dc9a8b02fa241b44f4abdb050a520f355b26d3ceb8f069f55fc8ad4621af28",
+        "Kodd.BundleNormalization": "45d59f2665cfeedddc873d910edf0cd0108f82e1c20d196bb0bee3c7b68ef50f"
+      },
+      "olean_sha256": "72f8aafa40fba813237c93169784189254e79956fb52febb3ca428b56898bf3a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.64,
+      "warnings": 0
+    },
+    "Kodd.OrderedSupport": {
+      "source_sha256": "c490dc36fef3e32f14fd8a52399170ed8e71267c53074a3540043620474ee4a5",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedSupport.olean",
+        "Kodd/OrderedSupport.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedReport": "0817b27ef67a1614e38109c7f427aabcb6f7952d2d72bcca7b6e1b14eff30058",
+        "Kodd.BehaviorReports": "72f8aafa40fba813237c93169784189254e79956fb52febb3ca428b56898bf3a"
+      },
+      "olean_sha256": "215b627eabe7ce1aa130dba6766d483a1362abc929e4fff0a562be48f76777b6",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.3,
+      "warnings": 0
     },
     "Kodd.OrderedSupportCast": {
       "source_sha256": "9b25407434776b5fca6fc7832e708ba86702dcb45d4b058f09762e1beeb36ebf",
-      "dependencies": {
-        "Kodd.OrderedSupport": "f7d17d0e93ff372306f4d02449d827ae3ff56964588a96d82d1b3a5aeadc69ea",
-        "Kodd.CastData": "397fab0b64b5b6f0cc3c15bcfe3e9c90d0461455cd634c0e8fe3086e44884e97"
-      },
-      "olean_sha256": "e1ac2efc4885290d58f5538ff40415dc980bc0ee42ef3500463e81754552d76f",
-      "seconds": 14.34,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/Kodd/OrderedSupportCast.olean",
         "Kodd/OrderedSupportCast.lean"
-      ]
-    },
-    "Kodd.FiniteWeight": {
-      "source_sha256": "d721e4ee6cd1240e8fbb2a758e2210c3e3e26510663b465272585d74aee25bbd",
+      ],
       "dependencies": {
-        "Kodd.OrderedSourceForcing": "1c75a7186aea4d4b2024ee5d0a236fb2aa82efef5b781324abdf6ccca371f91f"
+        "Kodd.OrderedSupport": "215b627eabe7ce1aa130dba6766d483a1362abc929e4fff0a562be48f76777b6",
+        "Kodd.CastData": "49ddedcc4386d728a66727f1c3a3b9bab9925718c807cf8698bc0e26aeab89e0"
       },
-      "olean_sha256": "a8bf5399f1525897df5262182619e40c84fd8a906ef7ac139fdda1122b8b873d",
-      "seconds": 215.84,
-      "warnings": 1,
+      "olean_sha256": "08374bc78ca5ef21f8f9a1efaa16f5247f2834e518cfd768e36ba94ec917562d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.05,
+      "warnings": 0
+    },
+    "Kodd.BehaviorSubdivision": {
+      "source_sha256": "0ef14bf4f88d31bbd51fd0a3c6403e8a307327e34af204a2cf619446fb1d8ccc",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/FiniteWeight.olean",
-        "Kodd/FiniteWeight.lean"
-      ]
-    },
-    "Kodd.OrderedNormalForm": {
-      "source_sha256": "4443530672085c56f795ea1a23c5abfe4463bd7b7130c1d5d5e7e28d3ee0131c",
+        "_build/build/Kodd/BehaviorSubdivision.olean",
+        "Kodd/BehaviorSubdivision.lean"
+      ],
       "dependencies": {
-        "Kodd.OrderedUntouched": "2eb5835e687d4c79e51d8192ba3859f09c8e5885d1c2e21946916c440a7dacbd",
-        "Kodd.FiniteWeight": "a8bf5399f1525897df5262182619e40c84fd8a906ef7ac139fdda1122b8b873d"
+        "Kodd.Utility": "f8f39e533aff0e375c384906c9b2ed0ef977070ded446029f5bd6c31d1b7873e",
+        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
       },
-      "olean_sha256": "3f132fe7e09c279a0142b6cc807258424fbb24a4f220bf901e0681a40e73180e",
-      "seconds": 27.84,
-      "warnings": 5,
+      "olean_sha256": "1e57a67ab7b8cdaf70fe4ae3a14bc0e9f08b415937fc3f4404ca7e026776a793",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.91,
+      "warnings": 0
+    },
+    "Kodd.BehaviorCompletion": {
+      "source_sha256": "aff82b66321388999ca11487ea21b601d144c8e8c317dceae184f098520fd575",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/OrderedNormalForm.olean",
-        "Kodd/OrderedNormalForm.lean"
-      ]
-    },
-    "Kodd.OrderedCriticalRoles": {
-      "source_sha256": "1f0513886f9edd3435f2c916a8312baa63db1e7a66647b5baeb8214ce4287135",
+        "_build/build/Kodd/BehaviorCompletion.olean",
+        "Kodd/BehaviorCompletion.lean"
+      ],
       "dependencies": {
-        "Kodd.OrderedNormalForm": "3f132fe7e09c279a0142b6cc807258424fbb24a4f220bf901e0681a40e73180e"
+        "Kodd.BehaviorReports": "72f8aafa40fba813237c93169784189254e79956fb52febb3ca428b56898bf3a",
+        "Kodd.BehaviorSubdivision": "1e57a67ab7b8cdaf70fe4ae3a14bc0e9f08b415937fc3f4404ca7e026776a793"
       },
-      "olean_sha256": "733e510d10059b0d72e979a666f2fc4f2fcd13e63a8b76d184ab1b82bca8254c",
-      "seconds": 13.02,
-      "warnings": 7,
+      "olean_sha256": "5c1708925c47491c0050f356bd3af490e0beddacb8c776c967775052461dd406",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.91,
+      "warnings": 0
+    },
+    "Kodd.ZeroBudget": {
+      "source_sha256": "444293c1d655f2d8d1a4dd50b3782284434c453782b0a5f4b34ef6939fb7cd5f",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/OrderedCriticalRoles.olean",
-        "Kodd/OrderedCriticalRoles.lean"
-      ]
-    },
-    "Kodd.OrderedWitnessBridge": {
-      "source_sha256": "c00ad0f16ca958ad32cbf7b58d52dabc936eab497dbd001ad5b182e53e635d14",
+        "_build/build/Kodd/ZeroBudget.olean",
+        "Kodd/ZeroBudget.lean"
+      ],
       "dependencies": {
-        "Kodd.OrderedCriticalRoles": "733e510d10059b0d72e979a666f2fc4f2fcd13e63a8b76d184ab1b82bca8254c",
-        "Kodd.AffineEscape": "4bc2b651ec20553c14c6ce5375b431216bb02f25e77d0d646615fcf19e2cbedf"
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22",
+        "Kodd.DictionaryDimension": "0fa318535a73250867f846a91a841714e2afa38e7615d2c63440d7c09cb60590"
       },
-      "olean_sha256": "3aa2b9cbe75b67a66b45dd9c53c4167e0f0f8fa180022f1b8799bda40ff0dc61",
-      "seconds": 12.09,
-      "warnings": 4,
+      "olean_sha256": "9dc66ae596018f7a085e8f934623518f7ab75f4f2fe1faa4120d74046c354b76",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.98,
+      "warnings": 0
+    },
+    "JetLegacy.FinitePrecision": {
+      "source_sha256": "b54bbb671343d2260e3f3b613749cdd229eb7a13322ac3dba0321afb08597259",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/OrderedWitnessBridge.olean",
-        "Kodd/OrderedWitnessBridge.lean"
-      ]
+        "_build/build/JetLegacy/FinitePrecision.olean",
+        "JetLegacy/FinitePrecision.lean"
+      ],
+      "dependencies": {},
+      "olean_sha256": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.19,
+      "warnings": 0
     },
-    "Kodd.OrderedEvenEscape": {
-      "source_sha256": "5cb87b0980fda7bbf30bd398f494b424862c8eba05a6efe388a9ec63eb639b8d",
-      "dependencies": {
-        "Kodd.OrderedWitnessBridge": "3aa2b9cbe75b67a66b45dd9c53c4167e0f0f8fa180022f1b8799bda40ff0dc61",
-        "Kodd.HeadLift": "053296bfa709ea809117be98fef132020d26d3450f5319022b0f038e15e154fa"
-      },
-      "olean_sha256": "52c6c1bacd5afaefd68ec5dacf4ef2ec38fd4e032148157334981dff393ce5ff",
-      "seconds": 13.66,
-      "warnings": 4,
+    "JetLegacy.LocalGeometry": {
+      "source_sha256": "28f2b45045503e572c5f2508a1f3e11a5c081c29087dba2eabdcb4b3fe47ee0f",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/OrderedEvenEscape.olean",
-        "Kodd/OrderedEvenEscape.lean"
-      ]
-    },
-    "Kodd.HeadFeedbackScalar": {
-      "source_sha256": "4a3a7c75339f42794756861e6b2097cb4841f2bd8a6bea9f05fe45a688d3b5a1",
+        "_build/build/JetLegacy/LocalGeometry.olean",
+        "JetLegacy/LocalGeometry.lean"
+      ],
       "dependencies": {
-        "Kodd.OrderedWitnessBridge": "3aa2b9cbe75b67a66b45dd9c53c4167e0f0f8fa180022f1b8799bda40ff0dc61",
-        "Kodd.HeadSmoothingExplicit": "29c26f24f0c83165b1682fb3c11ec7bbc453c007f068767a2f9c6e43076b93f9"
+        "JetLegacy.FinitePrecision": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5"
       },
-      "olean_sha256": "15ae072a2bbb8e289c76f266c7d21aa72b4d5f1bd312fcfe996f75dba6539cb8",
-      "seconds": 13.55,
-      "warnings": 0,
+      "olean_sha256": "325025448f3df9ec2b4d493fa2d9651ce15d79e84fd49389fd3187c33a0736c1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.97,
+      "warnings": 0
+    },
+    "JetLegacy.WeakInterpolation": {
+      "source_sha256": "93b261df12b0f504fee7323f06d2876268311f2117d06a75e192e44c05ed4bba",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/Kodd/HeadFeedbackScalar.olean",
-        "Kodd/HeadFeedbackScalar.lean"
-      ]
-    },
-    "Kodd.OrderedSingletonEscape": {
-      "source_sha256": "f56d65435843c3dd48e15a9aff79c6fec65247bd739a295efab656bf39f5c109",
+        "_build/build/JetLegacy/WeakInterpolation.olean",
+        "JetLegacy/WeakInterpolation.lean"
+      ],
       "dependencies": {
-        "Kodd.OrderedWitnessBridge": "3aa2b9cbe75b67a66b45dd9c53c4167e0f0f8fa180022f1b8799bda40ff0dc61",
-        "Kodd.HeadNetwork": "3b9736e1a6343de5b92df349628605230d6b1b709f5c1fcf4d1f5f6fc310a149",
-        "Kodd.HeadFeedbackScalar": "15ae072a2bbb8e289c76f266c7d21aa72b4d5f1bd312fcfe996f75dba6539cb8"
+        "JetLegacy.LocalGeometry": "325025448f3df9ec2b4d493fa2d9651ce15d79e84fd49389fd3187c33a0736c1"
       },
-      "olean_sha256": "8a573a70a66d1d7340eb9d9c75b1fa87f8f39324f98647ad63ce226e7a872474",
-      "seconds": 11.91,
-      "warnings": 4,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedSingletonEscape.olean",
-        "Kodd/OrderedSingletonEscape.lean"
-      ]
-    },
-    "Kodd.OrderedCommonLower": {
-      "source_sha256": "aa8556d34d5db25ce33343b4c8948aea68ddb856b7bfa1e660a40eaf96e5dbec",
-      "dependencies": {
-        "Kodd.OrderedZeroLower": "607a1f28b30dceb244c843d34c9d44df3fd478653743d1950a2c8e3d1bc83636",
-        "Kodd.OrderedEvenEscape": "52c6c1bacd5afaefd68ec5dacf4ef2ec38fd4e032148157334981dff393ce5ff",
-        "Kodd.OrderedSingletonEscape": "8a573a70a66d1d7340eb9d9c75b1fa87f8f39324f98647ad63ce226e7a872474"
-      },
-      "olean_sha256": "b3c082e55d4a6dc5e0c936cccf486f17c3144875a111e050f4047b66ff399733",
-      "seconds": 10.44,
-      "warnings": 0,
-      "command": [
-        "lean",
-        "-DElab.async=false",
-        "-o",
-        "_build/build/Kodd/OrderedCommonLower.olean",
-        "Kodd/OrderedCommonLower.lean"
-      ]
-    },
-    "MSSCompletion": {
-      "source_sha256": "e19f7b92718518fa82e00197e9058e3b58f7b61bbd638c928abd1f0314a6818c",
-      "dependencies": {
-        "Kodd.BehaviorZero": "066a2ff3de736f5f4e6ded5667e69db008eff9db3a3668630ea1b007bdb9bc08"
-      },
-      "olean_sha256": "dac089e07850ab9c5eee55a495e232fd6fdb45ac10f7c894c8c52f3ed2cc52fd",
+      "olean_sha256": "91bed9aad532ca28e56bfa280a0c6273b099e221c99dc8688539d87584d3dd01",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "seconds": 11.86,
-      "warnings": 0,
+      "warnings": 0
+    },
+    "JetLegacy.Examples": {
+      "source_sha256": "194c36cef4ee409936aaf795a3bc892dcf40c70590bb593ff1dd4002b0993148",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
-        "_build/build/MSSCompletion.olean",
-        "MSSCompletion.lean"
-      ]
+        "_build/build/JetLegacy/Examples.olean",
+        "JetLegacy/Examples.lean"
+      ],
+      "dependencies": {
+        "JetLegacy.FinitePrecision": "1667c6c4bd0a80f960a1100212327146ea60e7186025d92c5dcb4cf97c837af5"
+      },
+      "olean_sha256": "ffd7b4091781052d08a9830f2b7301998bdf865befa73ce71644b0757de38576",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.58,
+      "warnings": 0
+    },
+    "JetLegacy.EndpointEquivalence": {
+      "source_sha256": "f126bcc2447c97f8af9d9754a1cbf8bc8b71235fed3bec83b5987cc46760d0a3",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/JetLegacy/EndpointEquivalence.olean",
+        "JetLegacy/EndpointEquivalence.lean"
+      ],
+      "dependencies": {
+        "JetLegacy.WeakInterpolation": "91bed9aad532ca28e56bfa280a0c6273b099e221c99dc8688539d87584d3dd01",
+        "JetLegacy.Examples": "ffd7b4091781052d08a9830f2b7301998bdf865befa73ce71644b0757de38576"
+      },
+      "olean_sha256": "5ef720c9a3f9fb9a8ad53dfd1b91d58d4f01944b762bb7dc7e64fa704a89d9d3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.56,
+      "warnings": 0
+    },
+    "Kodd.BehaviorZero": {
+      "source_sha256": "25cb2f65becf61055c7d66ca96f98860f9768d091a1907b4fa45898acf766730",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorZero.olean",
+        "Kodd/BehaviorZero.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorCompletion": "5c1708925c47491c0050f356bd3af490e0beddacb8c776c967775052461dd406",
+        "Kodd.ZeroBudget": "9dc66ae596018f7a085e8f934623518f7ab75f4f2fe1faa4120d74046c354b76",
+        "JetLegacy.EndpointEquivalence": "5ef720c9a3f9fb9a8ad53dfd1b91d58d4f01944b762bb7dc7e64fa704a89d9d3"
+      },
+      "olean_sha256": "fc42cb2793ecf3067a2f5e703679c134c9e85e76803e17f2bca963daac223f47",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.75,
+      "warnings": 0
+    },
+    "Kodd.BehaviorStarGrids": {
+      "source_sha256": "2832defe213f63967e47bf495b8e5661e26a22557e42e8f3dc597183cfe9552b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorStarGrids.olean",
+        "Kodd/BehaviorStarGrids.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorZero": "fc42cb2793ecf3067a2f5e703679c134c9e85e76803e17f2bca963daac223f47",
+        "Kodd.Saturation": "7c3e52252e0992ff3b5543f41acdc99303b6e2e91892e916a53497f5862ca843"
+      },
+      "olean_sha256": "bb521cc5f98aca19a18983e7ed7d5c0577d3451461ce1465e3e18932b18b36e7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.38,
+      "warnings": 0
+    },
+    "Kodd.OrderedSupportGrid": {
+      "source_sha256": "a6183247f8cf4152306c8a6c78fbc9590584126db73788cd5611a117b0162d0d",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedSupportGrid.olean",
+        "Kodd/OrderedSupportGrid.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedSupport": "215b627eabe7ce1aa130dba6766d483a1362abc929e4fff0a562be48f76777b6",
+        "Kodd.BehaviorStarGrids": "bb521cc5f98aca19a18983e7ed7d5c0577d3451461ce1465e3e18932b18b36e7"
+      },
+      "olean_sha256": "c32dd2ffa4f94ad6fe84958d1c98082d8731e6a56fd52063503f98b40a9ac91d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.22,
+      "warnings": 0
+    },
+    "Kodd.OpenDesignSupport": {
+      "source_sha256": "fb2f844cb18693d1555efaa097649d99cec9b93a88fc659f9b1e3d802e4fb96b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenDesignSupport.olean",
+        "Kodd/OpenDesignSupport.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedSupportGrid": "c32dd2ffa4f94ad6fe84958d1c98082d8731e6a56fd52063503f98b40a9ac91d"
+      },
+      "olean_sha256": "bfea29e9893d0500755af4065df40756702d60a1a65945e5e718f733ff519bd3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.0,
+      "warnings": 0
+    },
+    "Kodd.BehaviorSmallSupports": {
+      "source_sha256": "7872fca4e45486202336b22c9b3ca0c362e94148f7cf779eb8819f0c9f46aa5d",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorSmallSupports.olean",
+        "Kodd/BehaviorSmallSupports.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorZero": "fc42cb2793ecf3067a2f5e703679c134c9e85e76803e17f2bca963daac223f47"
+      },
+      "olean_sha256": "a3ce4cd9ca94aafa77732a1b0f01687b555e98af26821a8ea05be7f89ffd3d65",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.17,
+      "warnings": 0
+    },
+    "Kodd.BehaviorBudgetWitnesses": {
+      "source_sha256": "3abf436442a816438ae211494f8844c7c3d1fc0c4e8be1e05529573a3e66687f",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/BehaviorBudgetWitnesses.olean",
+        "Kodd/BehaviorBudgetWitnesses.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorStarGrids": "bb521cc5f98aca19a18983e7ed7d5c0577d3451461ce1465e3e18932b18b36e7",
+        "Kodd.BehaviorSmallSupports": "a3ce4cd9ca94aafa77732a1b0f01687b555e98af26821a8ea05be7f89ffd3d65"
+      },
+      "olean_sha256": "23a9c28721159f08716b85d91cb71f43b0944a30eaa2d2b165dd5f1cb931796d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.56,
+      "warnings": 0
+    },
+    "Kodd.RestructuredOpenSam": {
+      "source_sha256": "39bc73780f1e0c7bebf001db4aba4abb4d19ebd253dee4291b90fc30b08237f7",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/RestructuredOpenSam.olean",
+        "Kodd/RestructuredOpenSam.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorBudgetWitnesses": "23a9c28721159f08716b85d91cb71f43b0944a30eaa2d2b165dd5f1cb931796d"
+      },
+      "olean_sha256": "ce2248c31b68fa0a8dc73e02048a960f40081ceb8bc06d168dd4a49aac812ada",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.7,
+      "warnings": 0
+    },
+    "Kodd.ReversalGeometry": {
+      "source_sha256": "b7f59bfdc196c2dd4d91a2c10a783dcbed9bc505f0c3455c39aa2fa389462512",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/ReversalGeometry.olean",
+        "Kodd/ReversalGeometry.lean"
+      ],
+      "dependencies": {
+        "Kodd.Saturation": "7c3e52252e0992ff3b5543f41acdc99303b6e2e91892e916a53497f5862ca843",
+        "Kodd.LinearCells": "6a7b73fd5c10660d9cc51be7cd715edcd2b69fd802619dc3f2f12e72411015a0"
+      },
+      "olean_sha256": "b87ba48771e2516220a6165288f563b08c907024af27889bb917e1eb9d4998c2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.49,
+      "warnings": 0
+    },
+    "Kodd.Smoothing": {
+      "source_sha256": "3d951fca0f8f517c00d0a3a2a950b7d04f83028667456664cc089605944a607b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/Smoothing.olean",
+        "Kodd/Smoothing.lean"
+      ],
+      "dependencies": {
+        "Kodd.ReversalGeometry": "b87ba48771e2516220a6165288f563b08c907024af27889bb917e1eb9d4998c2"
+      },
+      "olean_sha256": "754c79333209fdd96abf607a981e36b478daa5face0dcf32c0a354f01e0fad9b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.09,
+      "warnings": 0
+    },
+    "Kodd.AffineBoundary": {
+      "source_sha256": "376bfedc9e78c4a61d0c860a9171a6bc033f3f1dd6b106eed3371ae7d8674aea",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/AffineBoundary.olean",
+        "Kodd/AffineBoundary.lean"
+      ],
+      "dependencies": {
+        "Kodd.Smoothing": "754c79333209fdd96abf607a981e36b478daa5face0dcf32c0a354f01e0fad9b"
+      },
+      "olean_sha256": "87a3d496490b38a942f5c8ddbfaa06e390d649dae4654d03fc875034abb5316d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.53,
+      "warnings": 0
+    },
+    "Kodd.PatternCounting": {
+      "source_sha256": "e146d5e19735bac2064c93ddb9d8ceec830233039d18c096664b403181917766",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/PatternCounting.olean",
+        "Kodd/PatternCounting.lean"
+      ],
+      "dependencies": {
+        "Kodd.Matrix": "768516d2302c09e7154bf5e4e1bdb9c3fb0075a4651de127189bf92ae7fe5c22"
+      },
+      "olean_sha256": "46d3b2cc9683e2f74efcd1546e5b5fff38a6217cdf09e7d64c75d50f99e8e131",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.41,
+      "warnings": 0
+    },
+    "Kodd.SharpSigns": {
+      "source_sha256": "ea617f2729e5d2e8c15ede47243e02b997f6cc0d1851b77eb6ad5dec80f0c36a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SharpSigns.olean",
+        "Kodd/SharpSigns.lean"
+      ],
+      "dependencies": {
+        "Kodd.ReversalGeometry": "b87ba48771e2516220a6165288f563b08c907024af27889bb917e1eb9d4998c2",
+        "Kodd.PatternCounting": "46d3b2cc9683e2f74efcd1546e5b5fff38a6217cdf09e7d64c75d50f99e8e131"
+      },
+      "olean_sha256": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.75,
+      "warnings": 0
+    },
+    "Kodd.AlternatingOrder": {
+      "source_sha256": "8ddae7770156fca6effd34a986e6fa50403ae6f3f32f26010eada47c93606c0a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/AlternatingOrder.olean",
+        "Kodd/AlternatingOrder.lean"
+      ],
+      "dependencies": {
+        "Kodd.AffineBoundary": "87a3d496490b38a942f5c8ddbfaa06e390d649dae4654d03fc875034abb5316d",
+        "Kodd.SharpSigns": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10"
+      },
+      "olean_sha256": "969c30d7221048a6a413a6c9203fdb3bcb0aa12e361f7c6780066c51de57af53",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.78,
+      "warnings": 0
+    },
+    "Kodd.AlternatingClosed": {
+      "source_sha256": "f097119031f7f9695fe5db95ec13c819d37f5f971a5d6531bfc728ee37e7040d",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/AlternatingClosed.olean",
+        "Kodd/AlternatingClosed.lean"
+      ],
+      "dependencies": {
+        "Kodd.AlternatingOrder": "969c30d7221048a6a413a6c9203fdb3bcb0aa12e361f7c6780066c51de57af53"
+      },
+      "olean_sha256": "32eb57f8a716a2781202e87476efcf580e32782bd6d489586b0e95f9ee855377",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.69,
+      "warnings": 0
+    },
+    "Kodd.ZeroHead": {
+      "source_sha256": "3d9e562df463e2584b0d5b8ef723b8135dc791e35d566a606b35a728f6eedcd1",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/ZeroHead.olean",
+        "Kodd/ZeroHead.lean"
+      ],
+      "dependencies": {
+        "Kodd.ReversalGeometry": "b87ba48771e2516220a6165288f563b08c907024af27889bb917e1eb9d4998c2"
+      },
+      "olean_sha256": "5ccc2a5db75823021606f9da3319f7b3b2babc000d27b4dade65ed110a383e84",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.11,
+      "warnings": 0
+    },
+    "Kodd.SourceUpdate": {
+      "source_sha256": "1204e2f24d1d3f3ed1013fc1d31a249830ca6d5b944c3ae0b3d4648ee7db085b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SourceUpdate.olean",
+        "Kodd/SourceUpdate.lean"
+      ],
+      "dependencies": {
+        "Kodd.ReversalGeometry": "b87ba48771e2516220a6165288f563b08c907024af27889bb917e1eb9d4998c2"
+      },
+      "olean_sha256": "1e46a2cb243dddb4f03a06933e0c5939f8e3cd36705db1261819affa79e6dedb",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.3,
+      "warnings": 0
+    },
+    "Kodd.ChordUpdate": {
+      "source_sha256": "e0d6481bc6b6f6f91dd1e2d3dd9d04342548b7f08a1738d21d07351e5bd605f8",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/ChordUpdate.olean",
+        "Kodd/ChordUpdate.lean"
+      ],
+      "dependencies": {
+        "Kodd.SourceUpdate": "1e46a2cb243dddb4f03a06933e0c5939f8e3cd36705db1261819affa79e6dedb",
+        "Kodd.Smoothing": "754c79333209fdd96abf607a981e36b478daa5face0dcf32c0a354f01e0fad9b",
+        "Kodd.DictionaryDimension": "0fa318535a73250867f846a91a841714e2afa38e7615d2c63440d7c09cb60590"
+      },
+      "olean_sha256": "24a29433e29630495a9e843d7f36cfb56c007ad243bf8e4a63c288c966bd596f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.81,
+      "warnings": 0
+    },
+    "Kodd.AffineData": {
+      "source_sha256": "2ee3a1decd5e142a2cc8d4403a479564827c6f881f42b364e9fb39f73dab0a85",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/AffineData.olean",
+        "Kodd/AffineData.lean"
+      ],
+      "dependencies": {
+        "Kodd.AlternatingClosed": "32eb57f8a716a2781202e87476efcf580e32782bd6d489586b0e95f9ee855377",
+        "Kodd.ZeroHead": "5ccc2a5db75823021606f9da3319f7b3b2babc000d27b4dade65ed110a383e84",
+        "Kodd.ChordUpdate": "24a29433e29630495a9e843d7f36cfb56c007ad243bf8e4a63c288c966bd596f"
+      },
+      "olean_sha256": "8f1a2bca3c57f81972ebc65855ec4322c143a983ec17bca3ba1349fb8ced0bc4",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.88,
+      "warnings": 0
+    },
+    "Kodd.TerminalUpdate": {
+      "source_sha256": "a8f3232ef044f63c55bac9957b4eba73ec6bc7dea44716510fcdcb2ae705569b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/TerminalUpdate.olean",
+        "Kodd/TerminalUpdate.lean"
+      ],
+      "dependencies": {
+        "Kodd.ChordUpdate": "24a29433e29630495a9e843d7f36cfb56c007ad243bf8e4a63c288c966bd596f"
+      },
+      "olean_sha256": "fa5c24add5a0f4e0f6fc96c4241bce919df2841b7af524e77c7accdb2d5cebf4",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.28,
+      "warnings": 0
+    },
+    "Kodd.SharpSmoothing": {
+      "source_sha256": "a188c59be6f89ead26e24f1c74bc76a6acb3e8a0772c1687c359176965c1002a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SharpSmoothing.olean",
+        "Kodd/SharpSmoothing.lean"
+      ],
+      "dependencies": {
+        "Kodd.SharpSigns": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10",
+        "Kodd.TerminalUpdate": "fa5c24add5a0f4e0f6fc96c4241bce919df2841b7af524e77c7accdb2d5cebf4"
+      },
+      "olean_sha256": "49d36374bbed332505c6016620919541405b7f6eb91081feb44ae3972f3b3cd9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.28,
+      "warnings": 0
+    },
+    "Kodd.TerminalEarlyExit": {
+      "source_sha256": "95114101e44470ee24e8a2fea29bf4924165ac1ca0d6010a9dfb137e57ba9060",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/TerminalEarlyExit.olean",
+        "Kodd/TerminalEarlyExit.lean"
+      ],
+      "dependencies": {
+        "Kodd.SharpSmoothing": "49d36374bbed332505c6016620919541405b7f6eb91081feb44ae3972f3b3cd9"
+      },
+      "olean_sha256": "d400f9fdf319ce7b8a469017aee3bc67c0a4d87eec39164a4b01b7d16d51ae6d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.41,
+      "warnings": 0
+    },
+    "Kodd.RestructuredCapacity": {
+      "source_sha256": "912fdea51497fd3cf90dcb9505f4d88467dcb1074d850e23dc42a7a9ac7aad29",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/RestructuredCapacity.olean",
+        "Kodd/RestructuredCapacity.lean"
+      ],
+      "dependencies": {
+        "Kodd.AffineData": "8f1a2bca3c57f81972ebc65855ec4322c143a983ec17bca3ba1349fb8ced0bc4",
+        "Kodd.TerminalEarlyExit": "d400f9fdf319ce7b8a469017aee3bc67c0a4d87eec39164a4b01b7d16d51ae6d",
+        "Kodd.OrderedGains": "f6d7fa2931060cce24e357e35a3d109625c6b0d041c81cb6b67d36bc301be74d"
+      },
+      "olean_sha256": "14cfe7a98a1234434a1364728f13e7ccdb3a2f14f07f1dc14631d369d7eb357c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.64,
+      "warnings": 0
+    },
+    "Kodd.RestructuredAttainmentArithmetic": {
+      "source_sha256": "6078bd3365b2e811a1b538fe8467160dfa408d2cb6642b6bb57f5c1126909ba1",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/RestructuredAttainmentArithmetic.olean",
+        "Kodd/RestructuredAttainmentArithmetic.lean"
+      ],
+      "dependencies": {
+        "Kodd.RestructuredCapacity": "14cfe7a98a1234434a1364728f13e7ccdb3a2f14f07f1dc14631d369d7eb357c"
+      },
+      "olean_sha256": "c7ac369305b4fdfa7b8a72895c41df2a9f67af61ffca397dc94e4fab68f9d86f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.02,
+      "warnings": 0
+    },
+    "Kodd.RestructuredAttainmentExclusion": {
+      "source_sha256": "82f17bbbee92bb50d8b782aa97ec1d438e1f0cf4a04746a74b91277229d780b2",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/RestructuredAttainmentExclusion.olean",
+        "Kodd/RestructuredAttainmentExclusion.lean"
+      ],
+      "dependencies": {
+        "Kodd.RestructuredAttainmentArithmetic": "c7ac369305b4fdfa7b8a72895c41df2a9f67af61ffca397dc94e4fab68f9d86f",
+        "Kodd.SharpSigns": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10"
+      },
+      "olean_sha256": "c3fd62478effd6d86333faac4a4b6d46b06bdf1304f2f3331bec282e2ad10ff4",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.84,
+      "warnings": 0
+    },
+    "Kodd.RestructuredOpenGaps": {
+      "source_sha256": "60046829f5860b5ee4a5c609d2d986500a97ed8a1478d5ae4d29685e8657143c",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/RestructuredOpenGaps.olean",
+        "Kodd/RestructuredOpenGaps.lean"
+      ],
+      "dependencies": {
+        "Kodd.RestructuredOpenSam": "ce2248c31b68fa0a8dc73e02048a960f40081ceb8bc06d168dd4a49aac812ada",
+        "Kodd.RestructuredAttainmentExclusion": "c3fd62478effd6d86333faac4a4b6d46b06bdf1304f2f3331bec282e2ad10ff4"
+      },
+      "olean_sha256": "f98aace909433fa06fa4a88a01a8ae5b436389b4fb5037a3ab44dbedaeb9140a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.83,
+      "warnings": 0
+    },
+    "Kodd.OpenDesignHeights": {
+      "source_sha256": "b7d02a5c8a7aa17161abbdf6f4c6f7090032d95575e6aae9b972a013262d7b27",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenDesignHeights.olean",
+        "Kodd/OpenDesignHeights.lean"
+      ],
+      "dependencies": {
+        "Kodd.RestructuredOpenGaps": "f98aace909433fa06fa4a88a01a8ae5b436389b4fb5037a3ab44dbedaeb9140a"
+      },
+      "olean_sha256": "97ac4089602b520f29418177d8381f3ccbb526aaf2ba01075a89c3bd66fc9507",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.58,
+      "warnings": 0
+    },
+    "Kodd.OpenDesignBox": {
+      "source_sha256": "f8e2393d9c8b910c16d3e278b31ad08b148db106cc86c8c654806215bcef8484",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenDesignBox.olean",
+        "Kodd/OpenDesignBox.lean"
+      ],
+      "dependencies": {
+        "Kodd.OpenDesignSupport": "bfea29e9893d0500755af4065df40756702d60a1a65945e5e718f733ff519bd3",
+        "Kodd.OpenDesignHeights": "97ac4089602b520f29418177d8381f3ccbb526aaf2ba01075a89c3bd66fc9507"
+      },
+      "olean_sha256": "82eedb7aae3bdca2e4e6342ab005490ed1ca8bdc8217920bf24aa8b34f0bdcff",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.19,
+      "warnings": 0
+    },
+    "Kodd.OpenDesignGrid": {
+      "source_sha256": "c88a903a489b98294127bc20a8e0d7504aca999173920944e689b54894ebb0e1",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenDesignGrid.olean",
+        "Kodd/OpenDesignGrid.lean"
+      ],
+      "dependencies": {
+        "Kodd.OpenDesignBox": "82eedb7aae3bdca2e4e6342ab005490ed1ca8bdc8217920bf24aa8b34f0bdcff"
+      },
+      "olean_sha256": "896c9deedab8023058b91d6a4f669770c25f1da18f1e7c31992093a4d7214f3b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.17,
+      "warnings": 0
+    },
+    "Kodd.OpenDesignFit": {
+      "source_sha256": "352023f35f4cfac9c6d99f51ad7c782eb025e243399ae7e8dd10a004a9174146",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenDesignFit.olean",
+        "Kodd/OpenDesignFit.lean"
+      ],
+      "dependencies": {
+        "Kodd.OpenDesignGrid": "896c9deedab8023058b91d6a4f669770c25f1da18f1e7c31992093a4d7214f3b"
+      },
+      "olean_sha256": "a566da34ead7a3e72ec9359bb5741f076c81f43bbf4be8a484f12ef7c76c8cc7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.88,
+      "warnings": 0
+    },
+    "Kodd.OpenAttainment": {
+      "source_sha256": "f610bd6e15f1da1a2a4169da3ba3cedac8294aef4d377dd747b4caaca3552a2a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OpenAttainment.olean",
+        "Kodd/OpenAttainment.lean"
+      ],
+      "dependencies": {
+        "Kodd.OpenDesignFit": "a566da34ead7a3e72ec9359bb5741f076c81f43bbf4be8a484f12ef7c76c8cc7"
+      },
+      "olean_sha256": "7588f9b3a7049f74dc00faa9c5d598e16395bb06306b273145b81164064b2dc1",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.08,
+      "warnings": 0
     },
     "MSSLift": {
-      "source_sha256": "2e5b7a7705de57886972a7c07af28a80ee6d0c3d57f4fc5246194dcc547cb2c9",
-      "dependencies": {
-        "Kodd.CastData": "397fab0b64b5b6f0cc3c15bcfe3e9c90d0461455cd634c0e8fe3086e44884e97",
-        "Kodd.OrderedSupportCast": "e1ac2efc4885290d58f5538ff40415dc980bc0ee42ef3500463e81754552d76f",
-        "Kodd.OpenAttainment": "f73fea9053b42410f95c3d6d95dbfe5ac2aca314c910f80e32caa5e13e67ecd5"
-      },
-      "olean_sha256": "b30bc0a4693452aa9182df8272f0df5d100fe40ba8f305a1ecb681df67f205b9",
-      "seconds": 12.81,
-      "warnings": 5,
+      "source_sha256": "06cc0ecd8686f4dc1ccdcc048ea59224efd2bbfcbc0f099f7791f6079095b339",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSLift.olean",
         "MSSLift.lean"
-      ]
+      ],
+      "dependencies": {
+        "Kodd.CastData": "49ddedcc4386d728a66727f1c3a3b9bab9925718c807cf8698bc0e26aeab89e0",
+        "Kodd.OrderedSupportCast": "08374bc78ca5ef21f8f9a1efaa16f5247f2834e518cfd768e36ba94ec917562d",
+        "Kodd.OpenAttainment": "7588f9b3a7049f74dc00faa9c5d598e16395bb06306b273145b81164064b2dc1"
+      },
+      "olean_sha256": "771c95b1a549462470e3dd7af3739ba98e623d23d74657f3b3c2b909c9d94f40",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.86,
+      "warnings": 0
+    },
+    "Kodd.OrderedCompressionSlopes": {
+      "source_sha256": "7bda9da777ea48e60a58369f75bb9734bb36f76e354db6dabe4ce9188d910b2f",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedCompressionSlopes.olean",
+        "Kodd/OrderedCompressionSlopes.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedReport": "0817b27ef67a1614e38109c7f427aabcb6f7952d2d72bcca7b6e1b14eff30058",
+        "Kodd.SharpSigns": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10"
+      },
+      "olean_sha256": "efd2cfb65fdf7a879890102c59b3edb179c8c1ddc375f16fce0952a0db4c545b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.34,
+      "warnings": 0
+    },
+    "Kodd.OrderedCompression": {
+      "source_sha256": "47ede6d8e74ac61731c0b2d2521f218800f552ca31c90172536e1430f59ee5ca",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedCompression.olean",
+        "Kodd/OrderedCompression.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedCompressionSlopes": "efd2cfb65fdf7a879890102c59b3edb179c8c1ddc375f16fce0952a0db4c545b"
+      },
+      "olean_sha256": "a366922eee841ce9c9337b132b6be7c16e4a43e0ab7ae2322c620993eb9d438e",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.38,
+      "warnings": 0
+    },
+    "Kodd.OrderedEndpointCount": {
+      "source_sha256": "9b52073ac60f3ecdc23826493289b473dbc9ab7772bfa530f6c58d6d4de1de5c",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedEndpointCount.olean",
+        "Kodd/OrderedEndpointCount.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedCompressionSlopes": "efd2cfb65fdf7a879890102c59b3edb179c8c1ddc375f16fce0952a0db4c545b"
+      },
+      "olean_sha256": "40ca10d44a678d405abddc266b119f120ddb805a11f0fd108a84ba591362b501",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.81,
+      "warnings": 0
+    },
+    "Kodd.OrderedLower": {
+      "source_sha256": "650f5aa9963758070e02c85df419ab1a97d27c0edbde937287afc4f3c11dbbc1",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedLower.olean",
+        "Kodd/OrderedLower.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedCompression": "a366922eee841ce9c9337b132b6be7c16e4a43e0ab7ae2322c620993eb9d438e",
+        "Kodd.OrderedEndpointCount": "40ca10d44a678d405abddc266b119f120ddb805a11f0fd108a84ba591362b501"
+      },
+      "olean_sha256": "841caddf5381bd09accae63384ff801a54b1569bff59ee00f43d2beab439e34a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.19,
+      "warnings": 0
+    },
+    "Kodd.OrderedZeroLower": {
+      "source_sha256": "4f2d5ec2a41948fb272e45e5df1fe6bf7ec5c448fb9160527d8074478d904409",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedZeroLower.olean",
+        "Kodd/OrderedZeroLower.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedLower": "841caddf5381bd09accae63384ff801a54b1569bff59ee00f43d2beab439e34a"
+      },
+      "olean_sha256": "10c6cd4e03262b889dd88851e651d230d3f6d613cca749a2f33af7d8d7d30dc2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.08,
+      "warnings": 0
+    },
+    "Kodd.SourceForcing": {
+      "source_sha256": "cf2916d5695c246c11899480ec98ddb1629f167d0913ca7271bac7def8e17deb",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SourceForcing.olean",
+        "Kodd/SourceForcing.lean"
+      ],
+      "dependencies": {
+        "Kodd.SharpSmoothing": "49d36374bbed332505c6016620919541405b7f6eb91081feb44ae3972f3b3cd9"
+      },
+      "olean_sha256": "2f0b065bd73b51fc1cd10924e63db1d5fef3c2a8e9de5967aaa011892e420ae0",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.36,
+      "warnings": 0
+    },
+    "Kodd.HeadUpdate": {
+      "source_sha256": "d0aa2c0016353d909312bf69e6758c2655b1aed21ba07372af25c966e0920c5f",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/HeadUpdate.olean",
+        "Kodd/HeadUpdate.lean"
+      ],
+      "dependencies": {
+        "Kodd.SourceForcing": "2f0b065bd73b51fc1cd10924e63db1d5fef3c2a8e9de5967aaa011892e420ae0"
+      },
+      "olean_sha256": "e517318985834d0e83336bd3e5c2f493c3e1dfe2e197a6c596a4698658d5eb53",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 9.98,
+      "warnings": 0
+    },
+    "Kodd.SourceLists": {
+      "source_sha256": "c70a4a7455cc33d817e089ffadf871d2aa3ab915ee9d73e7127ffac463d34f4e",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SourceLists.olean",
+        "Kodd/SourceLists.lean"
+      ],
+      "dependencies": {},
+      "olean_sha256": "3d5b8348592785b8577bf0c87f453f7dde4e7dd559e70da20bbc9e7ed4ad3049",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 7.48,
+      "warnings": 0
+    },
+    "Kodd.OrderedSourceForcing": {
+      "source_sha256": "d071ef06892fd0e3c665a82501bceba7d79bbbc2e5baa2707365a43ae318a59a",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedSourceForcing.olean",
+        "Kodd/OrderedSourceForcing.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedLower": "841caddf5381bd09accae63384ff801a54b1569bff59ee00f43d2beab439e34a",
+        "Kodd.SourceForcing": "2f0b065bd73b51fc1cd10924e63db1d5fef3c2a8e9de5967aaa011892e420ae0",
+        "Kodd.HeadUpdate": "e517318985834d0e83336bd3e5c2f493c3e1dfe2e197a6c596a4698658d5eb53",
+        "Kodd.SourceLists": "3d5b8348592785b8577bf0c87f453f7dde4e7dd559e70da20bbc9e7ed4ad3049"
+      },
+      "olean_sha256": "b06e03db884804041089a8e2263abe08312a04d570981c74559b52b3d5c4099d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.11,
+      "warnings": 0
+    },
+    "Kodd.SourceSlotCounting": {
+      "source_sha256": "f762c80544d94da7a0e28552fc75f2eedc3af467ffc360095b67c3fdc5a3490d",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/SourceSlotCounting.olean",
+        "Kodd/SourceSlotCounting.lean"
+      ],
+      "dependencies": {
+        "Kodd.HeadUpdate": "e517318985834d0e83336bd3e5c2f493c3e1dfe2e197a6c596a4698658d5eb53",
+        "Kodd.DictionaryCounting": "f15ccdc8126d3ac7071547fd5851f5d482dc77443632962a0402079907ebae4c"
+      },
+      "olean_sha256": "1fc747f1fb2489eadb21c4494d2425debf58c8fcee81beffea0589f163744dd3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.09,
+      "warnings": 0
+    },
+    "Kodd.OrderedSourceSlots": {
+      "source_sha256": "2679149d98d58fa8d0bf7b6df5c2f8a4cea3cb36cbbd5f76a95a36245a48e9e5",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedSourceSlots.olean",
+        "Kodd/OrderedSourceSlots.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedSourceForcing": "b06e03db884804041089a8e2263abe08312a04d570981c74559b52b3d5c4099d",
+        "Kodd.SourceSlotCounting": "1fc747f1fb2489eadb21c4494d2425debf58c8fcee81beffea0589f163744dd3"
+      },
+      "olean_sha256": "9c7acff78fd0c2160a81f65f61f69f92dd4921a7719aea09a199b9f9c571e476",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.99,
+      "warnings": 0
+    },
+    "Kodd.OrderedUntouched": {
+      "source_sha256": "6088c8ff57e080da5f1e5514f3173eefc4d994b9dba281dc0f6999eefc81e009",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedUntouched.olean",
+        "Kodd/OrderedUntouched.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedSourceSlots": "9c7acff78fd0c2160a81f65f61f69f92dd4921a7719aea09a199b9f9c571e476",
+        "Kodd.TerminalUpdate": "fa5c24add5a0f4e0f6fc96c4241bce919df2841b7af524e77c7accdb2d5cebf4"
+      },
+      "olean_sha256": "617a0991031b59e0e39fff85ca142c0e1c096f2a209674050f042a0bca927bb2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.83,
+      "warnings": 0
+    },
+    "Kodd.FiniteWeight": {
+      "source_sha256": "a27008f9cbcb0266fb33fa0228cd6a86c870e8ae249d0393ec3df0436794c6b8",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/FiniteWeight.olean",
+        "Kodd/FiniteWeight.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedSourceForcing": "b06e03db884804041089a8e2263abe08312a04d570981c74559b52b3d5c4099d"
+      },
+      "olean_sha256": "d1776fc462c33d4e216ebeeca2278e94841821d7505e0f8adfb847a9da87e4df",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.64,
+      "warnings": 0
+    },
+    "Kodd.OrderedNormalForm": {
+      "source_sha256": "3868570c814c36ec628d076403310080a00a5d95bbbe20400c558ff254c36343",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedNormalForm.olean",
+        "Kodd/OrderedNormalForm.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedUntouched": "617a0991031b59e0e39fff85ca142c0e1c096f2a209674050f042a0bca927bb2",
+        "Kodd.FiniteWeight": "d1776fc462c33d4e216ebeeca2278e94841821d7505e0f8adfb847a9da87e4df"
+      },
+      "olean_sha256": "a23e0f8932d13f28f54a97ce78f2a9daf95fca8b6b04028552ab874883f445b8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.67,
+      "warnings": 0
+    },
+    "Kodd.OrderedCriticalRoles": {
+      "source_sha256": "5bff317e6487f2e6094371848ca20b1eae94503b06e09909fa9cc765a2020fcc",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedCriticalRoles.olean",
+        "Kodd/OrderedCriticalRoles.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedNormalForm": "a23e0f8932d13f28f54a97ce78f2a9daf95fca8b6b04028552ab874883f445b8"
+      },
+      "olean_sha256": "1c379e21056ac233d107d1269355753a86b82f92753b39482c65a70f7240383b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.59,
+      "warnings": 0
+    },
+    "Kodd.AffineEscape": {
+      "source_sha256": "22bc6b3d0d06cba5f9d017bb99e136494d009d34afe608ea44bf4077d61a3417",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/AffineEscape.olean",
+        "Kodd/AffineEscape.lean"
+      ],
+      "dependencies": {
+        "Kodd.AffineData": "8f1a2bca3c57f81972ebc65855ec4322c143a983ec17bca3ba1349fb8ced0bc4"
+      },
+      "olean_sha256": "e611b91cd45d5df4e030d4cbc1c077a7309f8d5070907a26fc769d6dc1ff8e88",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 10.55,
+      "warnings": 0
+    },
+    "Kodd.OrderedWitnessBridge": {
+      "source_sha256": "8fccfcb7da9de67522daa288f7498e2d31574afe553b911d476f6158a6775da6",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedWitnessBridge.olean",
+        "Kodd/OrderedWitnessBridge.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedCriticalRoles": "1c379e21056ac233d107d1269355753a86b82f92753b39482c65a70f7240383b",
+        "Kodd.AffineEscape": "e611b91cd45d5df4e030d4cbc1c077a7309f8d5070907a26fc769d6dc1ff8e88"
+      },
+      "olean_sha256": "73308587916280a21151bf899c36f9b097a4fdba622652e9385f55513b7e42d4",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.14,
+      "warnings": 0
+    },
+    "Kodd.NeutralNetwork": {
+      "source_sha256": "f50b89e1bc8630c604b0432bcdf43a21054f7753e9489c2d13491f8d205e5a69",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/NeutralNetwork.olean",
+        "Kodd/NeutralNetwork.lean"
+      ],
+      "dependencies": {
+        "Kodd.AffineData": "8f1a2bca3c57f81972ebc65855ec4322c143a983ec17bca3ba1349fb8ced0bc4"
+      },
+      "olean_sha256": "90d8b3c8a0cc59a208b4b0a69b4cf54fea0a75446c543921645921f557ea4c3f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.55,
+      "warnings": 0
+    },
+    "Kodd.HeadLift": {
+      "source_sha256": "10325efb190cab37734a692affea10f725e98dedf7602d9d6713c8cceea8fdba",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/HeadLift.olean",
+        "Kodd/HeadLift.lean"
+      ],
+      "dependencies": {
+        "Kodd.NeutralNetwork": "90d8b3c8a0cc59a208b4b0a69b4cf54fea0a75446c543921645921f557ea4c3f"
+      },
+      "olean_sha256": "4f724e0a3d5272db6bb946834b7b5ecb70756c3ac7f82c29f58067f29714928c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 13.45,
+      "warnings": 0
+    },
+    "Kodd.OrderedEvenEscape": {
+      "source_sha256": "56e1d283168776743fa3efcdc8b65251aec571b5ffa42d07b42dfa91b8f1b031",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedEvenEscape.olean",
+        "Kodd/OrderedEvenEscape.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedWitnessBridge": "73308587916280a21151bf899c36f9b097a4fdba622652e9385f55513b7e42d4",
+        "Kodd.HeadLift": "4f724e0a3d5272db6bb946834b7b5ecb70756c3ac7f82c29f58067f29714928c"
+      },
+      "olean_sha256": "b2e1e9afb0d260cb4327495655d867bdd4db1287014f6955172d959e04eb35e9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.34,
+      "warnings": 0
+    },
+    "Kodd.HeadNetwork": {
+      "source_sha256": "60e31152047c166f0174910a240f4c2afac2fc1d17ccaba00fecc210fff8cc97",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/HeadNetwork.olean",
+        "Kodd/HeadNetwork.lean"
+      ],
+      "dependencies": {
+        "Kodd.HeadLift": "4f724e0a3d5272db6bb946834b7b5ecb70756c3ac7f82c29f58067f29714928c"
+      },
+      "olean_sha256": "a3179166b6b1e07a4560478eaaa8be1ee7383a2ec1172d0449427dc762736e03",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.8,
+      "warnings": 0
+    },
+    "Kodd.HeadSmoothingExplicit": {
+      "source_sha256": "aefefcc23f936c4e79a452771abe2b74cba5a0ab37c2872f05fad0b13052cb42",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/HeadSmoothingExplicit.olean",
+        "Kodd/HeadSmoothingExplicit.lean"
+      ],
+      "dependencies": {
+        "Kodd.HeadUpdate": "e517318985834d0e83336bd3e5c2f493c3e1dfe2e197a6c596a4698658d5eb53"
+      },
+      "olean_sha256": "5c79e51034eff6ae857264ac66e1125eaf18be18419f86a444e8892b48d361fd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 11.52,
+      "warnings": 0
+    },
+    "Kodd.HeadFeedbackScalar": {
+      "source_sha256": "4a3a7c75339f42794756861e6b2097cb4841f2bd8a6bea9f05fe45a688d3b5a1",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/HeadFeedbackScalar.olean",
+        "Kodd/HeadFeedbackScalar.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedWitnessBridge": "73308587916280a21151bf899c36f9b097a4fdba622652e9385f55513b7e42d4",
+        "Kodd.HeadSmoothingExplicit": "5c79e51034eff6ae857264ac66e1125eaf18be18419f86a444e8892b48d361fd"
+      },
+      "olean_sha256": "15ae072a2bbb8e289c76f266c7d21aa72b4d5f1bd312fcfe996f75dba6539cb8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.47,
+      "warnings": 0
+    },
+    "Kodd.OrderedSingletonEscape": {
+      "source_sha256": "f823c6f05beea0145536a006b4f1f6885f13a42a46f0d8f5f5b5a1e80d9a8b2b",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedSingletonEscape.olean",
+        "Kodd/OrderedSingletonEscape.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedWitnessBridge": "73308587916280a21151bf899c36f9b097a4fdba622652e9385f55513b7e42d4",
+        "Kodd.HeadNetwork": "a3179166b6b1e07a4560478eaaa8be1ee7383a2ec1172d0449427dc762736e03",
+        "Kodd.HeadFeedbackScalar": "15ae072a2bbb8e289c76f266c7d21aa72b4d5f1bd312fcfe996f75dba6539cb8"
+      },
+      "olean_sha256": "83fe7253d727f51957ae4ffc0eab1dbb73afd919046229dab4d4e13a8a18499a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 14.05,
+      "warnings": 0
+    },
+    "Kodd.OrderedCommonLower": {
+      "source_sha256": "aa8556d34d5db25ce33343b4c8948aea68ddb856b7bfa1e660a40eaf96e5dbec",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/Kodd/OrderedCommonLower.olean",
+        "Kodd/OrderedCommonLower.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedZeroLower": "10c6cd4e03262b889dd88851e651d230d3f6d613cca749a2f33af7d8d7d30dc2",
+        "Kodd.OrderedEvenEscape": "b2e1e9afb0d260cb4327495655d867bdd4db1287014f6955172d959e04eb35e9",
+        "Kodd.OrderedSingletonEscape": "83fe7253d727f51957ae4ffc0eab1dbb73afd919046229dab4d4e13a8a18499a"
+      },
+      "olean_sha256": "5584f55da41f1d7d6fa701f31a4e5119a3c077a54ffcb0cd8b295d4adfb94706",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.73,
+      "warnings": 0
     },
     "MSSBudget": {
       "source_sha256": "67a03d3c466407df6a5d897c02392b1429d80da6b84f4d256f6840b476e17e98",
-      "dependencies": {
-        "MSSLift": "b30bc0a4693452aa9182df8272f0df5d100fe40ba8f305a1ecb681df67f205b9",
-        "Kodd.OrderedCommonLower": "b3c082e55d4a6dc5e0c936cccf486f17c3144875a111e050f4047b66ff399733"
-      },
-      "olean_sha256": "bc44d876de706d00239f56b937d60abb3f85e657ad3d62f696522ca8e8a848a0",
-      "seconds": 12.47,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSBudget.olean",
         "MSSBudget.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSLift": "771c95b1a549462470e3dd7af3739ba98e623d23d74657f3b3c2b909c9d94f40",
+        "Kodd.OrderedCommonLower": "5584f55da41f1d7d6fa701f31a4e5119a3c077a54ffcb0cd8b295d4adfb94706"
+      },
+      "olean_sha256": "ea76b00572f2c4df7b6511777a9a5081270debd43e5ea9489251840f2f9a795e",
+      "log_sha256": "7fa6b96da10216ae36487db8323ba1da6212148ecb50eb06e1a31c5e44ddf4ad",
+      "seconds": 11.94,
+      "warnings": 0
+    },
+    "MSSCompletion": {
+      "source_sha256": "e19f7b92718518fa82e00197e9058e3b58f7b61bbd638c928abd1f0314a6818c",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSCompletion.olean",
+        "MSSCompletion.lean"
+      ],
+      "dependencies": {
+        "Kodd.BehaviorZero": "fc42cb2793ecf3067a2f5e703679c134c9e85e76803e17f2bca963daac223f47"
+      },
+      "olean_sha256": "dac089e07850ab9c5eee55a495e232fd6fdb45ac10f7c894c8c52f3ed2cc52fd",
+      "log_sha256": "7e1ff5f0a4162a85bcaee14da3940d4ec8375d6b3d98eeedd2e4701956e7406e",
+      "seconds": 11.09,
+      "warnings": 0
     },
     "MSSBridge": {
       "source_sha256": "30edf603545a8df236780e9375824c7f21c844020e40de8e2ba58cb4887239b6",
-      "dependencies": {
-        "MSSBudget": "bc44d876de706d00239f56b937d60abb3f85e657ad3d62f696522ca8e8a848a0",
-        "MSSCompletion": "dac089e07850ab9c5eee55a495e232fd6fdb45ac10f7c894c8c52f3ed2cc52fd"
-      },
-      "olean_sha256": "594cb3f821f48033b510c8f2e951a8fca6de3e1a5013780fbb6330a5288f0007",
-      "seconds": 12.14,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSBridge.olean",
         "MSSBridge.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSBudget": "ea76b00572f2c4df7b6511777a9a5081270debd43e5ea9489251840f2f9a795e",
+        "MSSCompletion": "dac089e07850ab9c5eee55a495e232fd6fdb45ac10f7c894c8c52f3ed2cc52fd"
+      },
+      "olean_sha256": "249b641eb15b2178e595c11da4d8ca049a6f9237b3f1d0a03c412e8bea189f90",
+      "log_sha256": "8a33e8afc7f973762b04183e0da5e5025fcfb5dc2528d2212707c9c0eee46ad3",
+      "seconds": 11.11,
+      "warnings": 0
     },
     "MSSGap": {
       "source_sha256": "5fbcf3d9ed2890c09539a4e3106b99b66304024a0e368dd2731a023ed29909eb",
-      "dependencies": {
-        "MSSBridge": "594cb3f821f48033b510c8f2e951a8fca6de3e1a5013780fbb6330a5288f0007"
-      },
-      "olean_sha256": "46639968dc86e9451b5551a6c1cf1d2558008462c5edb43ff1caca76712e752f",
-      "seconds": 14.84,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSGap.olean",
         "MSSGap.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSBridge": "249b641eb15b2178e595c11da4d8ca049a6f9237b3f1d0a03c412e8bea189f90"
+      },
+      "olean_sha256": "3a8bd6b88b28a4d8fad9d1dbac0bd526e698281b327f842f22d4ac327b48dfc7",
+      "log_sha256": "b030490a38c9644741e7c3f28abf6f0299b425b25882720de961e0468398b36d",
+      "seconds": 14.39,
+      "warnings": 0
     },
     "MSSCycles": {
       "source_sha256": "38a89c1b55f272804c1aabeb68c310192fbdc4d1fe61ece0201a47c289bf96d7",
-      "dependencies": {
-        "MSSGap": "46639968dc86e9451b5551a6c1cf1d2558008462c5edb43ff1caca76712e752f"
-      },
-      "olean_sha256": "57d3c3ca6b7d0251879dc5441605cd5c2601b4a746609b005666c7997815d863",
-      "seconds": 12.23,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSCycles.olean",
         "MSSCycles.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSGap": "3a8bd6b88b28a4d8fad9d1dbac0bd526e698281b327f842f22d4ac327b48dfc7"
+      },
+      "olean_sha256": "7fd3834dce3ae1c638b8d38d27ed1c06c1efedb474b1c28a124d0eead32ee47b",
+      "log_sha256": "eb31d5136461865f15b27c2b27b68441240410e2447596d5cf9f13a704f794b5",
+      "seconds": 12.17,
+      "warnings": 0
     },
     "MSSSingleton": {
       "source_sha256": "74ad7992922bdc5e65ea6ec5da64c36d313895b723a1a4cb42e538d0a155616c",
-      "dependencies": {
-        "MSSCycles": "57d3c3ca6b7d0251879dc5441605cd5c2601b4a746609b005666c7997815d863"
-      },
-      "olean_sha256": "e382856ccb9ef59bef1b8409902925138e55c441e74115ee1c738686b7ae464d",
-      "seconds": 11.92,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSSingleton.olean",
         "MSSSingleton.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSCycles": "7fd3834dce3ae1c638b8d38d27ed1c06c1efedb474b1c28a124d0eead32ee47b"
+      },
+      "olean_sha256": "e382856ccb9ef59bef1b8409902925138e55c441e74115ee1c738686b7ae464d",
+      "log_sha256": "29cea8d7aac88ab8e8a1b12db7aca2d7f27a116b15a43c6d448aea309496335a",
+      "seconds": 11.22,
+      "warnings": 0
     },
     "MSSBend": {
       "source_sha256": "9b817f5a7f919d9409d6deaa96f2bd35c9294ff147af24c24ba9cf6d27379fd7",
-      "dependencies": {
-        "MSSSingleton": "e382856ccb9ef59bef1b8409902925138e55c441e74115ee1c738686b7ae464d"
-      },
-      "olean_sha256": "354f5b1ffc1aded857aebd0de8b051d4f0661579aecb09e5691dabfeb3c63364",
-      "seconds": 14.66,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSBend.olean",
         "MSSBend.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSSingleton": "e382856ccb9ef59bef1b8409902925138e55c441e74115ee1c738686b7ae464d"
+      },
+      "olean_sha256": "afadbbce4e74f9e82b7b947bd18d154486a3be142b70c18ba45f51fe23ac31f9",
+      "log_sha256": "7d8514ea8790f53aab03599f612ce5e1ca8e98b46a40b887b891beaee0a3ec60",
+      "seconds": 13.8,
+      "warnings": 0
     },
     "MSSPath": {
       "source_sha256": "2114036c7a236af8675b4131fc54e7d4bcca4bde5488acee35bfe450d8565ec2",
-      "dependencies": {
-        "MSSBend": "354f5b1ffc1aded857aebd0de8b051d4f0661579aecb09e5691dabfeb3c63364"
-      },
-      "olean_sha256": "1b6b60d40dd20a5b162dfba760000fb399d0d85825483835f71eba774e8c1ffc",
-      "seconds": 14.03,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSPath.olean",
         "MSSPath.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSBend": "afadbbce4e74f9e82b7b947bd18d154486a3be142b70c18ba45f51fe23ac31f9"
+      },
+      "olean_sha256": "cbab9e4d68bbe0f3a71481e5abb9b1cdffd8a9a1d4319654d81535cd589e08fc",
+      "log_sha256": "690e1e09ea207427ca6be82deba1c9796f0f1c03934ac1f04663cb54e5d9f212",
+      "seconds": 12.83,
+      "warnings": 0
     },
     "MSSEndpoint": {
       "source_sha256": "87de6282b5d8d58b3682bbb33fba8a24965b3be0573de7d87557106869da29ba",
-      "dependencies": {
-        "MSSPath": "1b6b60d40dd20a5b162dfba760000fb399d0d85825483835f71eba774e8c1ffc"
-      },
-      "olean_sha256": "054145e6860db4901f5a95374d0c91d69951aa6a5d0d6a00fd703a41d553565d",
-      "seconds": 14.27,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSEndpoint.olean",
         "MSSEndpoint.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSPath": "cbab9e4d68bbe0f3a71481e5abb9b1cdffd8a9a1d4319654d81535cd589e08fc"
+      },
+      "olean_sha256": "054145e6860db4901f5a95374d0c91d69951aa6a5d0d6a00fd703a41d553565d",
+      "log_sha256": "d5f78e4265fbdeb1092a6c3aecbfc2927a6104054cbc1845c1ebb27acd00684e",
+      "seconds": 13.24,
+      "warnings": 0
     },
     "MSSGraph": {
       "source_sha256": "d3c0b091cc0657b5a164e90c1bc7c3cf92ea1ee8e3cf53b6205c7da85e0a9aee",
-      "dependencies": {
-        "MSSEndpoint": "054145e6860db4901f5a95374d0c91d69951aa6a5d0d6a00fd703a41d553565d"
-      },
-      "olean_sha256": "96a50901b21469303599012a4a0e2801b0d8528b87d2330437d285e0b1c0ebf4",
-      "seconds": 13.55,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSGraph.olean",
         "MSSGraph.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSEndpoint": "054145e6860db4901f5a95374d0c91d69951aa6a5d0d6a00fd703a41d553565d"
+      },
+      "olean_sha256": "96a50901b21469303599012a4a0e2801b0d8528b87d2330437d285e0b1c0ebf4",
+      "log_sha256": "7d59890e0a2895859a429fd626c5cc1c2a65fdae69536cc1ef003be60ab89c2f",
+      "seconds": 12.44,
+      "warnings": 0
     },
     "MSSRanked": {
       "source_sha256": "47e136509e620bb069f11a338356b581db83415e7e46cffbfc3dec0fbd33322f",
-      "dependencies": {
-        "MSSGraph": "96a50901b21469303599012a4a0e2801b0d8528b87d2330437d285e0b1c0ebf4"
-      },
-      "olean_sha256": "0afe831cf777acc1d035493177d490e2ec4993df5b5c97391102e09e9893218f",
-      "seconds": 14.36,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSRanked.olean",
         "MSSRanked.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSGraph": "96a50901b21469303599012a4a0e2801b0d8528b87d2330437d285e0b1c0ebf4"
+      },
+      "olean_sha256": "89d5e35ef54c3d2f155f1ec4a011c221c444af457c90f2e27bb3d624340f4fde",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.3,
+      "warnings": 0
     },
     "MSSStopped": {
       "source_sha256": "d1837d789390cafc4696a83ab7f9a082c3b2f05034af9d77c466a600550e3231",
-      "dependencies": {
-        "MSSRanked": "0afe831cf777acc1d035493177d490e2ec4993df5b5c97391102e09e9893218f"
-      },
-      "olean_sha256": "653d6fcee7bac04aabb8f590ccf1704b0249e67dceded85a76a847f601991c1b",
-      "seconds": 13.62,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSStopped.olean",
         "MSSStopped.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSRanked": "89d5e35ef54c3d2f155f1ec4a011c221c444af457c90f2e27bb3d624340f4fde"
+      },
+      "olean_sha256": "ad507bef9b7156e2c007e9d6f22ea5be5128e2606bc19a679a91d12c3efcbc7f",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 12.09,
+      "warnings": 0
+    },
+    "MSSFieldThree": {
+      "source_sha256": "d19d7a33d0819205a3b158dfd7fc55294b4ca8a00683099b4e34c9afa32d838d",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSFieldThree.olean",
+        "MSSFieldThree.lean"
+      ],
+      "dependencies": {
+        "Kodd.OrderedLower": "841caddf5381bd09accae63384ff801a54b1569bff59ee00f43d2beab439e34a",
+        "Kodd.ZeroBudget": "9dc66ae596018f7a085e8f934623518f7ab75f4f2fe1faa4120d74046c354b76"
+      },
+      "olean_sha256": "05a18989a6b701068b3af79e10cf2727e3eed0b182d3792ca508d010a962da74",
+      "log_sha256": "f0dfd5a8e0ea2f47a6f86defb8ec78c59dea9f05b5291e04060854b435d1a1ff",
+      "seconds": 11.56,
+      "warnings": 0
+    },
+    "MSSUnconditional": {
+      "source_sha256": "65a7e680d48b68de2ec8f55c75b7c7d0f8c7e9559bdea7d07619bcd35e04823f",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSUnconditional.olean",
+        "MSSUnconditional.lean"
+      ],
+      "dependencies": {
+        "MSSFieldThree": "05a18989a6b701068b3af79e10cf2727e3eed0b182d3792ca508d010a962da74",
+        "Kodd.OrderedWitnessBridge": "73308587916280a21151bf899c36f9b097a4fdba622652e9385f55513b7e42d4"
+      },
+      "olean_sha256": "200e99fc492c187a43d6985a1ce2421f4e2af36c7051fd1d413568e7f744fb25",
+      "log_sha256": "c8f8b351f7d275702730f8d30e22c98f4f07482511873a9d6a0bfdf016ad484c",
+      "seconds": 11.31,
+      "warnings": 0
     },
     "MSSIntegrated": {
-      "source_sha256": "2c9311e2f671db072adcb75e774215057f20c4f90ba697f9d8c8e323a20ea3b4",
-      "dependencies": {
-        "MSSStopped": "653d6fcee7bac04aabb8f590ccf1704b0249e67dceded85a76a847f601991c1b"
-      },
-      "olean_sha256": "b4205b9913f5d7371b409c4a051b0048e2a9697faf4e9a8cda4850a5781dd635",
-      "seconds": 18.36,
-      "warnings": 0,
+      "source_sha256": "82be13294c7b683f2a77f11b1b0fd5f012e0be5f0438caeb4f50bbf79016d52a",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSIntegrated.olean",
         "MSSIntegrated.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSStopped": "ad507bef9b7156e2c007e9d6f22ea5be5128e2606bc19a679a91d12c3efcbc7f",
+        "MSSUnconditional": "200e99fc492c187a43d6985a1ce2421f4e2af36c7051fd1d413568e7f744fb25"
+      },
+      "olean_sha256": "55338860531158ed67c98fa40e86c4c2746d2b44aff4fa7f76e77d0df2c28cd7",
+      "log_sha256": "3a4a39ad8570ff2b595f161b09de840df7776f073419aa3dd21661169a7ff0c6",
+      "seconds": 16.61,
+      "warnings": 0
     },
     "MSSRoute": {
-      "source_sha256": "35bb79b1dd759e0741e469df88b1513eec1fa253bee6ccf2ed35af5184b35a04",
-      "dependencies": {
-        "MSSIntegrated": "b4205b9913f5d7371b409c4a051b0048e2a9697faf4e9a8cda4850a5781dd635"
-      },
-      "olean_sha256": "2c438036435e0b7f3aa4e4f3281ae250f610586071579e2155dba62fe9da45ab",
-      "seconds": 13.75,
-      "warnings": 0,
+      "source_sha256": "3b6523f492ae5a9aa1808088e2837f17732fe4063d3160ef6f3ec357ca32808f",
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSRoute.olean",
         "MSSRoute.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSIntegrated": "55338860531158ed67c98fa40e86c4c2746d2b44aff4fa7f76e77d0df2c28cd7"
+      },
+      "olean_sha256": "60ab0b6c034a2635e02353d5a128cd14b846c67b18dffa9a23bb016867283e19",
+      "log_sha256": "6b1dba4eb28100eee63c163e7288821400872694e62f1fbfc8f2c077be0045f7",
+      "seconds": 13.77,
+      "warnings": 0
+    },
+    "MSSPhysical": {
+      "source_sha256": "6ad19ad1a12f11908e5b0a00ac1cb4b85ea3cd207142b1eff50f54efed39c8f6",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSPhysical.olean",
+        "MSSPhysical.lean"
+      ],
+      "dependencies": {
+        "MSSGap": "3a8bd6b88b28a4d8fad9d1dbac0bd526e698281b327f842f22d4ac327b48dfc7",
+        "MSSRoute": "60ab0b6c034a2635e02353d5a128cd14b846c67b18dffa9a23bb016867283e19"
+      },
+      "olean_sha256": "1f1541a4c5c7bf697de01de069058466ef86443f05699d7e93512de49553db6d",
+      "log_sha256": "90aaaeaa11816b86591d6099a90f97aab44a88975ac76a17bcbf787e52d09ee3",
+      "seconds": 10.72,
+      "warnings": 0
+    },
+    "MSSOrderedCosts": {
+      "source_sha256": "7d019c32c377b586c26f7c9623a5414593288f5c08df8777087db5e96a3275ed",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSOrderedCosts.olean",
+        "MSSOrderedCosts.lean"
+      ],
+      "dependencies": {
+        "MSSPhysical": "1f1541a4c5c7bf697de01de069058466ef86443f05699d7e93512de49553db6d"
+      },
+      "olean_sha256": "88ee017240b3674108a2dfe99d6ca09b1e5b322d66aaaf7ff5701e6330355b07",
+      "log_sha256": "1b29aea1e614bd902b7ea6b4a3d8e6359a7a3996fda5811210b201ea094bf184",
+      "seconds": 12.72,
+      "warnings": 0
     },
     "MSSRawSix": {
       "source_sha256": "6d6611cb2612d8f2da5656ce31183154a3e3341a40b7eb86231da84171028cc4",
-      "dependencies": {
-        "MSSRoute": "2c438036435e0b7f3aa4e4f3281ae250f610586071579e2155dba62fe9da45ab"
-      },
-      "olean_sha256": "85c2a057ba48bf9621b7731ed9d142e9c3025bad435f05d76b242ac24c3d1b37",
-      "seconds": 15.7,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSRawSix.olean",
         "MSSRawSix.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSRoute": "60ab0b6c034a2635e02353d5a128cd14b846c67b18dffa9a23bb016867283e19"
+      },
+      "olean_sha256": "299a448cdaa17451d413b30ce67f6f64082581ba0f33c8845e50819d64d28884",
+      "log_sha256": "a6d8bcf5aca0b73ccbe241d664fa369006da23e6889f0142b39bfa9d492824df",
+      "seconds": 15.52,
+      "warnings": 0
     },
     "MSSFreeOne": {
       "source_sha256": "001c05e913fa1e20e50d2ca46dbceec14e1edda49a326d43fc090ce9fdf1f1ac",
-      "dependencies": {
-        "MSSRawSix": "85c2a057ba48bf9621b7731ed9d142e9c3025bad435f05d76b242ac24c3d1b37"
-      },
-      "olean_sha256": "68cc531464d2ef9d50032d2e17bfc2905a55d16ff50b8ab7cc55ec70659bcf70",
-      "seconds": 13.41,
-      "warnings": 0,
       "command": [
         "lean",
         "-DElab.async=false",
         "-o",
         "_build/build/MSSFreeOne.olean",
         "MSSFreeOne.lean"
-      ]
+      ],
+      "dependencies": {
+        "MSSRawSix": "299a448cdaa17451d413b30ce67f6f64082581ba0f33c8845e50819d64d28884"
+      },
+      "olean_sha256": "24a1e700382d22b90e1badb7f1b22ded10dbaeef2f965232ac65f7858cf09ac3",
+      "log_sha256": "13e94be6b5df0b1b120c382a122f079b4b2124a5a053281b439746b1913c5043",
+      "seconds": 13.05,
+      "warnings": 0
+    },
+    "MSSColumns": {
+      "source_sha256": "4da5b3a934b91421aef9ef2df40de1a5d405a6ccde08c9f8de53dbdeed6baeca",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSColumns.olean",
+        "MSSColumns.lean"
+      ],
+      "dependencies": {
+        "MSSFreeOne": "24a1e700382d22b90e1badb7f1b22ded10dbaeef2f965232ac65f7858cf09ac3",
+        "Kodd.SharpSigns": "62d4fdf60e770ac8b592db36ed1cabbea93903dbdac20a4a8cfc8f963eb78d10"
+      },
+      "olean_sha256": "61d326563798f2b017f51c022906934ca615bdaeb9e3c81d5c7ea796d5fa011c",
+      "log_sha256": "4f1372f9573c8a4ce0e3b29317a08b594a8041839a20862c65a09f284758be47",
+      "seconds": 12.8,
+      "warnings": 0
+    },
+    "MSSStartConflict": {
+      "source_sha256": "017500930bba85b060338f08ffa10157bb21387e2a6c429a0a5d1c4b503f8ce9",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSStartConflict.olean",
+        "MSSStartConflict.lean"
+      ],
+      "dependencies": {
+        "MSSColumns": "61d326563798f2b017f51c022906934ca615bdaeb9e3c81d5c7ea796d5fa011c"
+      },
+      "olean_sha256": "2269378bd7a238cf440da19e670cce543e9c7c599f7f94e7e7c0116103d36acc",
+      "log_sha256": "f82f6c4f5c572c8a0315b1126b044fd9ea50cf69a846860cf9134f5a178eadde",
+      "seconds": 14.53,
+      "warnings": 0
+    },
+    "MSSTableNine": {
+      "source_sha256": "5b2fe3fea7e036c668c257057bda286ad366da410bdd6809186a41cea5aedeac",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSTableNine.olean",
+        "MSSTableNine.lean"
+      ],
+      "dependencies": {
+        "MSSColumns": "61d326563798f2b017f51c022906934ca615bdaeb9e3c81d5c7ea796d5fa011c"
+      },
+      "olean_sha256": "35d5a72ff9a9dc67ad8aa5b453ef5d49ac2d10397340d53bc228da9263bb9666",
+      "log_sha256": "917cdfd99b450be954fdf5ad71d361f9ad9a810dd93c439168dbebb09d504411",
+      "seconds": 21.91,
+      "warnings": 0
+    },
+    "MSSTableSix": {
+      "source_sha256": "debc2d149b601bf1a0896b1b0702d8abe6ef18ca3f74b3ceacea5f5e7b6fa322",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSTableSix.olean",
+        "MSSTableSix.lean"
+      ],
+      "dependencies": {
+        "MSSColumns": "61d326563798f2b017f51c022906934ca615bdaeb9e3c81d5c7ea796d5fa011c"
+      },
+      "olean_sha256": "a2c2b1e6d16e8164380ecf7e520f45aa9a880ed93671f7258d23d7b283433b9e",
+      "log_sha256": "1f7dac984deef80593166740c1cd707673a49a81e7dfab414ce86e92bb639348",
+      "seconds": 17.27,
+      "warnings": 0
+    },
+    "MSSSingletonAudit": {
+      "source_sha256": "7141a8257df16bdbb3a52a9468e3b2da794d85d01715579497508f162c6df0da",
+      "command": [
+        "lean",
+        "-DElab.async=false",
+        "-o",
+        "_build/build/MSSSingletonAudit.olean",
+        "MSSSingletonAudit.lean"
+      ],
+      "dependencies": {
+        "MSSOrderedCosts": "88ee017240b3674108a2dfe99d6ca09b1e5b322d66aaaf7ff5701e6330355b07",
+        "MSSStartConflict": "2269378bd7a238cf440da19e670cce543e9c7c599f7f94e7e7c0116103d36acc",
+        "MSSTableNine": "35d5a72ff9a9dc67ad8aa5b453ef5d49ac2d10397340d53bc228da9263bb9666",
+        "MSSTableSix": "a2c2b1e6d16e8164380ecf7e520f45aa9a880ed93671f7258d23d7b283433b9e"
+      },
+      "olean_sha256": "3b3711d372f7b3b8c345a47a99a18bf957d9eccf87489b4a56dba81384aea3dc",
+      "log_sha256": "60103223950bb2692663b2fc87bc0ee425ec4f1c286494cb1378af10e88a9389",
+      "seconds": 12.23,
+      "warnings": 0
     }
+  },
+  "replay": {
+    "script_sha256": "a2df0a311b496e38a2e08532647b38ad5eba771b04469a9dc2ff5382b35b9afd",
+    "objects_sha256": "a680d360c3669d8ab1332a5f9ef26393005e0dd438a8615787c34cf25e5244fd",
+    "command": [
+      "lean",
+      "--run",
+      "../Replay.lean",
+      "JetLegacy.EndpointEquivalence",
+      "JetLegacy.Examples",
+      "JetLegacy.FinitePrecision",
+      "JetLegacy.LocalGeometry",
+      "JetLegacy.WeakInterpolation",
+      "Kodd.AffineBoundary",
+      "Kodd.AffineData",
+      "Kodd.AffineEscape",
+      "Kodd.AlternatingClosed",
+      "Kodd.AlternatingOrder",
+      "Kodd.BehaviorBudgetWitnesses",
+      "Kodd.BehaviorCompletion",
+      "Kodd.BehaviorGaps",
+      "Kodd.BehaviorLevels",
+      "Kodd.BehaviorReports",
+      "Kodd.BehaviorSaturation",
+      "Kodd.BehaviorSmallSupports",
+      "Kodd.BehaviorStarGrids",
+      "Kodd.BehaviorSubdivision",
+      "Kodd.BehaviorZero",
+      "Kodd.BundleNormalization",
+      "Kodd.BundleRepresentation",
+      "Kodd.Bundles",
+      "Kodd.CastData",
+      "Kodd.ChordUpdate",
+      "Kodd.Closure",
+      "Kodd.DictionaryCounting",
+      "Kodd.DictionaryDimension",
+      "Kodd.FinitePartition",
+      "Kodd.FiniteWeight",
+      "Kodd.HeadFeedbackScalar",
+      "Kodd.HeadLift",
+      "Kodd.HeadNetwork",
+      "Kodd.HeadSmoothingExplicit",
+      "Kodd.HeadUpdate",
+      "Kodd.Interpolation",
+      "Kodd.LinearCells",
+      "Kodd.Matrix",
+      "Kodd.NeutralNetwork",
+      "Kodd.OpenAttainment",
+      "Kodd.OpenDesignBox",
+      "Kodd.OpenDesignFit",
+      "Kodd.OpenDesignGrid",
+      "Kodd.OpenDesignHeights",
+      "Kodd.OpenDesignSupport",
+      "Kodd.OrderedCommonLower",
+      "Kodd.OrderedCompression",
+      "Kodd.OrderedCompressionSlopes",
+      "Kodd.OrderedCriticalRoles",
+      "Kodd.OrderedEndpointCount",
+      "Kodd.OrderedEvenEscape",
+      "Kodd.OrderedGains",
+      "Kodd.OrderedLower",
+      "Kodd.OrderedNormalForm",
+      "Kodd.OrderedReport",
+      "Kodd.OrderedSingletonEscape",
+      "Kodd.OrderedSourceForcing",
+      "Kodd.OrderedSourceSlots",
+      "Kodd.OrderedSupport",
+      "Kodd.OrderedSupportCast",
+      "Kodd.OrderedSupportGrid",
+      "Kodd.OrderedUntouched",
+      "Kodd.OrderedWitnessBridge",
+      "Kodd.OrderedZeroLower",
+      "Kodd.PatternCounting",
+      "Kodd.Rationality",
+      "Kodd.RestructuredAttainmentArithmetic",
+      "Kodd.RestructuredAttainmentExclusion",
+      "Kodd.RestructuredCapacity",
+      "Kodd.RestructuredOpenGaps",
+      "Kodd.RestructuredOpenSam",
+      "Kodd.ReversalGeometry",
+      "Kodd.Saturation",
+      "Kodd.SharpSigns",
+      "Kodd.SharpSmoothing",
+      "Kodd.Sign",
+      "Kodd.Smoothing",
+      "Kodd.SourceForcing",
+      "Kodd.SourceLists",
+      "Kodd.SourceSlotCounting",
+      "Kodd.SourceUpdate",
+      "Kodd.TerminalEarlyExit",
+      "Kodd.TerminalUpdate",
+      "Kodd.Utility",
+      "Kodd.ZeroBudget",
+      "Kodd.ZeroHead",
+      "MSSBend",
+      "MSSBridge",
+      "MSSBudget",
+      "MSSColumns",
+      "MSSCompletion",
+      "MSSCycles",
+      "MSSEndpoint",
+      "MSSFieldThree",
+      "MSSFreeOne",
+      "MSSGap",
+      "MSSGraph",
+      "MSSIntegrated",
+      "MSSLift",
+      "MSSOrderedCosts",
+      "MSSPath",
+      "MSSPhysical",
+      "MSSRanked",
+      "MSSRawSix",
+      "MSSRoute",
+      "MSSSingleton",
+      "MSSSingletonAudit",
+      "MSSStartConflict",
+      "MSSStopped",
+      "MSSTableNine",
+      "MSSTableSix",
+      "MSSUnconditional"
+    ],
+    "log_sha256": "2decd20116eeb3202b63b9f50a212de13ad6aaf41b908a4d12a716c34ecf0eef"
   }
 }

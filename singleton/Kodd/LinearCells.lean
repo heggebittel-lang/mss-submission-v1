@@ -19,10 +19,12 @@ def unitCone (hs ms gs : List (Row n F)) : Set (Row n F) :=
   {α | (∀ i, 1 ≤ α i) ∧ (∀ r ∈ hs, rowEval r α = 0) ∧
     (∀ r ∈ ms, 1 ≤ rowEval r α) ∧ (∀ r ∈ gs, 0 ≤ rowEval r α)}
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_scale_assignment (r α : Row n F) (t : F) :
     rowEval r (fun i => t * α i) = t * rowEval r α := by
   simp [rowEval, Finset.mul_sum, mul_left_comm]
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 @[simp] theorem rowEval_add_assignment (r α β : Row n F) :
     rowEval r (fun i => α i + β i) = rowEval r α + rowEval r β := by
   simp [rowEval, mul_add, Finset.sum_add_distrib]
@@ -78,10 +80,11 @@ theorem strictCone_nonempty_iff_unitCone (hs ms gs : List (Row n F)) :
   · rintro ⟨α, hα⟩
     exact ⟨α, unitCone_subset_strictCone hs ms gs hα⟩
 
+omit [IsStrictOrderedRing F] in
 theorem matrixCell_iff_strictCone (D : Data n F) (patterns : List (List Ori)) (α : Row n F) :
     matrixCell D patterns α ↔
       patterns.length = D.stars.length ∧ α ∈ strictCone (H D) (M D) (G D.stars patterns) := by
-  simp only [matrixCell, strictCone, Set.mem_setOf_eq]
+  simp only [matrixCell, strictCone, Set.mem_ofPred_eq]
   tauto
 
 theorem matrixCell_nonempty_iff_unit (D : Data n F) (patterns : List (List Ori)) :
@@ -105,6 +108,7 @@ theorem finite_unit_LP_representation (D : Data n F) (τ : Ori) (K : Nat) :
     obtain ⟨α, hc⟩ := (matrixCell_nonempty_iff_unit D patterns).mpr ⟨hlen, hu⟩
     exact ⟨α, (finite_matrix_representation D τ K α).mpr ⟨patterns, hp, hc⟩⟩
 
+omit [IsStrictOrderedRing F] in
 theorem strictCone_subset_weakCone (hs ms gs : List (Row n F)) :
     strictCone hs ms gs ⊆ weakCone hs ms gs := by
   rintro α ⟨hp, hH, hM, hG⟩

@@ -1,0 +1,27 @@
+MSS.Link.Numbering.inFamily.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) :
+  ∃ f,
+    Function.Injective f ∧
+      (∀ (i : Fin n), f i < n) ∧
+        f N.focal.target = 0 ∧
+          List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+            MSS.Incidence.Critical ((K + 1) / 2) ((K + 2) / 2) (n - 1) (MSS.Link.Numbering.outside N f)
+'MSS.Link.Numbering.inFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.classified.{u_1} {n K : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (k : 1 ≤ K) (p : D.FixedFits τ (K + 1)) (q : ¬D.FixedFits τ K)
+  (b : D.queryCount ≤ Kodd.OrderedReport.fixedBudget K) :
+  D.queryCount = Kodd.OrderedReport.fixedBudget K ∧
+    ∃ N f E,
+      Function.Injective f ∧
+        (∀ (i : Fin n), f i < n) ∧
+          f N.focal.target = 0 ∧
+            List.map f (List.map Kodd.OrderedReport.KnotClass.rep N.focal.knots) = List.range' 1 (K + 2) ∧
+              (∀ (i j : Fin n), (f i, f j) ∈ ↑E ↔ MSS.Link.Numbering.Raw N i j) ∧
+                Finset.card ↑E = D.queryCount - N.focal.queryCount
+'MSS.Link.Numbering.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Link.Numbering.familyCount (n K : ℕ) (hn : K + 3 ≤ n) :
+  have t := (K + 1) / 2;
+  have ell := n - K - 3;
+  Nat.card (MSS.Link.Numbering.Family n K) =
+    if K % 2 = 0 then 2 * (t + 1).factorial else (3 * t ^ 2 + 3 * t + 1 + 2 * ell * (t + 1)) * t.factorial
+'MSS.Link.Numbering.familyCount' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+MSS.Binary.weakImpossible {ι : Type} [DecidableEq ι] {γ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (y : Bool) :
+  ¬MSS.Binary.Direct (MSS.Binary.threeMenu G γ y) γ false (MSS.Binary.signed (if y = true then -1 else 1))
+'MSS.Binary.weakImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.appendixG3 {ι : Type} [DecidableEq ι] {γ δ : ℝ} (G : MSS.PL.Gifts ι) (hg : 0 < γ) (hu : γ ≤ 1) (a : 0 < δ)
+  (b : δ < γ / 4) (y : Bool) :
+  MSS.Gain γ MSS.Binary.unitGifts ∧
+    (∃ L,
+        MSS.PL.Loss L ∧
+          L (MSS.Binary.shiftedSingle δ y) = 1 ∧
+            L (MSS.Binary.shiftedPair γ δ y) = 2 ∧
+              MSS.Binary.Quoted (MSS.Binary.threeMenu G γ y) true MSS.Binary.unitGifts fun x => L) ∧
+      ¬MSS.Binary.Direct (MSS.Binary.threeMenu G γ y) γ false (MSS.Binary.signed (if y = true then -1 else 1))
+'MSS.Binary.appendixG3' depends on axioms: [propext, Classical.choice, Quot.sound]

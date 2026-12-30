@@ -41,6 +41,7 @@ theorem sharp_terminal_direction (τ : Ori) (a b x h k : F) (hh : 0 < h) (hk : 0
     dsimp [directionNonnegative]
     linarith
 
+omit [LinearOrder F] [IsStrictOrderedRing F] in
 theorem curvature_get_chord (α : Row n F) (start b x : F)
     (pre post : List (Knot n F)) (a k c : Knot n F) :
     (differences start (secantsFrom α b x (pre ++ a::k::c::post)))[pre.length+2]'(by simp) =

@@ -29,6 +29,7 @@ theorem sum_filter_outside (xs : List A) (a : A) (w : A → Nat)
   simp only [List.map_append, List.map_cons, List.sum_append, List.sum_cons]
   omega
 
+omit [DecidableEq A] in
 theorem one_extra_weight (w : A → Nat) : ∀ xs : List A,
     (∀ x ∈ xs, 1 ≤ w x) → (xs.map w).sum = xs.length+1 →
       ∃ a ∈ xs, w a = 2 ∧ ∀ b ∈ xs, b ≠ a → w b = 1

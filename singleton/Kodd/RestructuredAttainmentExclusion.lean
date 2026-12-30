@@ -80,6 +80,7 @@ theorem attainment_secant_alternation (h m : ℕ) (hh : 1 ≤ h) (hm : m = 2*h �
       exact hcur.trans (lt_trans (by linarith only [hA h]) hnext')
     · exact hcur.trans (lt_trans (by linarith only [hA u]) (hbig u hu (by omega)))
 
+omit [IsStrictOrderedRing F] in
 private theorem strict_alternating_of_index (τ : Ori) (xs : List F)
     (h : ∀ (i : ℕ) (hi : i < xs.length), forcedSign xs[i] = some (alternatingSign τ i)) :
     strictAlternatingFrom τ xs := by

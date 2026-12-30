@@ -1,0 +1,32 @@
+MSS.Three.encode_spec (R : MSS.PL.Report (Fin 3)) : MSS.Three.Correspond R (MSS.Three.encode R)
+'MSS.Three.encode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Data.raw_spec (D : MSS.Three.Data) : MSS.Three.Correspond D.raw D
+'MSS.Three.Data.raw_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Correspond.cost {R : MSS.PL.Report (Fin 3)} {D : MSS.Three.Data} (h : MSS.Three.Correspond R D) :
+  R.support.card = D.cost
+'MSS.Three.Correspond.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Correspond.matches {R : MSS.PL.Report (Fin 3)} {D : MSS.Three.Data} (h : MSS.Three.Correspond R D)
+  (W : MSS.Three.Values) (L : Fin 3 → ℝ → ℝ) :
+  (∀ (j : Fin 3) (S : Finset (Fin 3)) (t : ℝ), R.asks j S t → L j t = W S) ↔ MSS.Three.Match D W L
+'MSS.Three.Correspond.matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.Correspond.behavior {R : MSS.PL.Report (Fin 3)} {D : MSS.Three.Data} (h : MSS.Three.Correspond R D) (γ : ℝ)
+  (P : Prop) : MSS.PL.Implemented R γ P ↔ MSS.Three.Behavior D γ P
+'MSS.Three.Correspond.behavior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.rawEight {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) :
+  IsLeast {q | ∃ R, R.support.card = q ∧ MSS.PL.Implemented R γ False ∧ ¬MSS.PL.Implemented R γ True} 8
+'MSS.Three.rawEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Three.rawOpenEight {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (a b c d e f g h : ℝ) :
+  MSS.Near a 1 →
+    MSS.Near b (1 + 1 / γ) →
+      MSS.Near c (2 + 1 / γ) →
+        MSS.Near d 1 →
+          MSS.Near e (3 / 2) →
+            MSS.Near f (5 / 2) →
+              MSS.Near g 1 →
+                MSS.Near h 2 →
+                  have R := (MSS.Three.design a b c d e f g h).raw;
+                  R.support.card = 8 ∧ MSS.PL.Implemented R γ False ∧ ¬MSS.PL.Implemented R γ True
+'MSS.Three.rawOpenEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.rawBinaryEight {γ : ℝ} (hg : 0 < γ) (hu : γ ≤ 1) (s : Bool) :
+  IsLeast (MSS.Binary.sizes (Fin 3) γ s fun R => MSS.PL.Implemented R γ True) 8
+'MSS.Binary.rawBinaryEight' depends on axioms: [propext, Classical.choice, Quot.sound]

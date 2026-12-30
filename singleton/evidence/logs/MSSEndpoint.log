@@ -1,0 +1,14 @@
+MSS.Critical.endpoint.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
+  (τ : Kodd.Ori) (x : I → F) (r : I → MSS.Critical.Rule I F) (rank : I → ℕ) (p : ∀ (i : I), 0 < x i)
+  (h : ∀ (i : I), MSS.Critical.valid τ x rank i (r i)) :
+  ∃ β,
+    (∀ (i : I), 0 < β i ∧ Kodd.compatibleEntry (x i - β i) τ) ∧
+      (∀ (i : I), r i = MSS.Critical.Rule.fixed → β i = x i) ∧
+        (∀ (i j : I) (c : F), r i = MSS.Critical.Rule.link j c → β i = c * β j) ∧
+          (∀ (i j : I), r i = MSS.Critical.Rule.second j → β i = MSS.Critical.later τ (x i) (β j) ∧ β j < β i) ∧
+            ∀ (k : ℕ) (i : I), rank i ≤ k → MSS.Critical.stage τ x r k i = β i
+'MSS.Critical.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.feedback.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori)
+  {b c x H T : F} (hb : 0 < b) (_hc : 0 < c) (hx : 0 < x) (ht : 0 < T) (first : Kodd.compatibleEntry (x - b * H) τ)
+  (other : Kodd.compatibleEntry (H - c * x) τ) : Kodd.compatibleEntry (T - c * (b * T)) τ ∧ b * T - b * T = 0
+'MSS.Critical.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]

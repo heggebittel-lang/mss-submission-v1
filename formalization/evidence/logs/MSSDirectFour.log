@@ -1,0 +1,23 @@
+MSS.Binary.directNull {ι : Type} [DecidableEq ι] {γ u w h k : ℝ} (F : MSS.PL.Four ι) (hu : 0 < u) (hw : u < w)
+  (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m s : Bool) :
+  MSS.Binary.Direct (MSS.Binary.posted F u w h k i j l m) γ s MSS.Binary.either ↔
+    MSS.Posted.Null F.A F.B F.C γ u w h k i j l m
+'MSS.Binary.directNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.directFour {ι : Type} [DecidableEq ι] {γ u w h k : ℝ} (F : MSS.PL.Four ι) (hu : 0 < u) (hw : u < w)
+  (hh : w < h) (hk : h < k) (hg : 0 ≤ γ) (ho : γ ≤ 1) (i j l m s : Bool) :
+  MSS.Binary.Direct (MSS.Binary.posted F u w h k i j l m) γ true MSS.Binary.anyLoss ∧
+    (¬MSS.Binary.Direct (MSS.Binary.posted F u w h k i j l m) γ s MSS.Binary.either ↔
+      (i = true ∧ j = false ∧ l = false ∧ m = true) ∧ w - u ≤ min (k - h) (γ * u))
+'MSS.Binary.directFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Binary.utilityVotes {ι : Type} [DecidableEq ι] [Fintype ι] (m : MSS.Binary.Menu ι) (γ : ℝ) (s : Bool)
+  (H : MSS.Binary.Shape) :
+  MSS.Binary.Direct m γ s H ↔
+    ∃ W L U,
+      MSS.Gain γ W ∧
+        (∀ (j : ι), MSS.PL.Loss (L j) ∧ H (L j)) ∧
+          Continuous U ∧
+            StrictMono U ∧
+              U 0 = 0 ∧
+                (∀ (S : Finset ι), ∀ j ∉ S, ∀ (t : ℝ), 0 ≤ t → U (MSS.Utility.trade S j t) = W S - L j t) ∧
+                  MSS.Binary.AtReference m s U
+'MSS.Binary.utilityVotes' depends on axioms: [propext, Classical.choice, Quot.sound]

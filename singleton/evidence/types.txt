@@ -1,19 +1,3 @@
-## MSSBend
-MSS.Five.sixLower {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e) {k : ℕ}
-  {α : Row n ℝ} (hi : freeAt (singletonData E a ha) k α) (lo : ¬∃ g, freeAt (singletonData E a ha) 0 g) : 6 ≤ E.card
-'MSS.Five.sixLower' depends on axioms: [propext, Classical.choice, Quot.sound]
-MSS.Five.fiveRaw {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e)
-  (budget : E.card ≤ 5) {α : Row n ℝ} (h : base (singletonData E a ha) α) : ∃ g, freeAt (singletonData E a ha) 0 g
-'MSS.Five.fiveRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-## MSSBridge
-MSS.Singleton.sameFit {n : ℕ} {ι : Type} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → ℝ)
-  (ha : ∀ (i : ι), 0 < a i) (E : Finset (Kodd.CompensationArc n)) (b : Kodd.CompensationArc n → ℝ)
-  (hb : ∀ x ∈ E, 0 < b x) (im : ∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x)
-  (agree : ∀ (i : ι), b (S.arc i) = a i) (τ : Kodd.Ori) (K : ℕ) (α : Kodd.Row n ℝ) :
-  Kodd.fixedAt (S.normalize a ha).toData τ K α ↔ Kodd.fixedAt (Kodd.singletonData E b hb) τ K α
-'MSS.Singleton.sameFit' depends on axioms: [propext, Classical.choice, Quot.sound]
-
 ## MSSBudget
 Kodd.OrderedReport.fixed_lower.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
   (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (K : ℕ) (hh : D.FixedFits τ (K + 1)) (hl : ¬D.FixedFits τ K) :
@@ -67,6 +51,26 @@ MSS.Singleton.fixedCompletion {n : ℕ} {E : Finset (Kodd.CompensationArc n)} {a
   IsLeast {k | Kodd.projectsComplete E a τ k} (min d 1)
 'MSS.Singleton.fixedCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+## MSSBridge
+MSS.Singleton.sameFit {n : ℕ} {ι : Type} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → ℝ)
+  (ha : ∀ (i : ι), 0 < a i) (E : Finset (Kodd.CompensationArc n)) (b : Kodd.CompensationArc n → ℝ)
+  (hb : ∀ x ∈ E, 0 < b x) (im : ∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x)
+  (agree : ∀ (i : ι), b (S.arc i) = a i) (τ : Kodd.Ori) (K : ℕ) (α : Kodd.Row n ℝ) :
+  Kodd.fixedAt (S.normalize a ha).toData τ K α ↔ Kodd.fixedAt (Kodd.singletonData E b hb) τ K α
+'MSS.Singleton.sameFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSGap
+MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Singleton.bound n q b) :
+  ∃ ι x S U E,
+    IsOpen U ∧
+      U.Nonempty ∧
+        E.card ≤ q ∧
+          (∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x) ∧
+            ∀ a ∈ U, ∃ v, ∃ (hv : ∀ x ∈ E, 0 < v x), (∀ (i : ι), v (S.arc i) = a i) ∧ MSS.Singleton.dropAt b E v hv d
+'MSS.Singleton.sharpOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.gapMaximum (n q : ℕ) (b : Bool) : IsGreatest (MSS.Singleton.drops n q b) (MSS.Singleton.bound n q b)
+'MSS.Singleton.gapMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 ## MSSCycles
 MSS.Cycles.criterion {V : Type} {R : V → V → ℝ → Prop} (pos : ∀ (x y : V) (r : ℝ), R x y r → 0 < r) :
   (∃ f, (∀ (v : V), 0 < f v) ∧ ∀ (x y : V) (r : ℝ), R x y r → f y = f x * r) ↔
@@ -74,6 +78,66 @@ MSS.Cycles.criterion {V : Type} {R : V → V → ℝ → Prop} (pos : ∀ (x y :
 'MSS.Cycles.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 MSS.Cycles.sixAttainment : IsLeast {k | MSS.Cycles.six k} 1
 'MSS.Cycles.sixAttainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSSingleton
+MSS.Cycles.linearLosses {J G : Type} (P : J → G → ℝ → Prop) (pos : ∀ (j : J) (i : G) (r : ℝ), P j i r → 0 < r) :
+  (∃ s g, (∀ (j : J), 0 < s j) ∧ (∀ (i : G), 0 < g i) ∧ ∀ (j : J) (i : G) (r : ℝ), P j i r → g i = s j * r) ↔
+    ∀ (x : J ⊕ G) (p : ℝ), MSS.Cycles.Walk (MSS.Cycles.incidence P) x x p → p = 1
+'MSS.Cycles.linearLosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.OpenDesign.no_fixed_separator_low_dimension.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
+  [IsStrictOrderedRing F] (K : ℕ) (hn : n ≤ K + 2) (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) :
+  D.FixedFits τ (K + 1) → D.FixedFits τ K
+'Kodd.OpenDesign.no_fixed_separator_low_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.complete_saturation {n : ℕ} (a : Kodd.CompensationArc n → ℝ) (ha : ∀ (e : Kodd.CompensationArc n), 0 < a e)
+  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.completeFeasible a ha τ K ↔ Kodd.completeFeasible a ha τ 1
+'Kodd.complete_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kodd.complete_projection_saturation {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
+  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.projectsComplete E a τ K ↔ Kodd.projectsComplete E a τ 1
+'Kodd.complete_projection_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSBend
+MSS.Five.sixLower {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e) {k : ℕ}
+  {α : Row n ℝ} (hi : freeAt (singletonData E a ha) k α) (lo : ¬∃ g, freeAt (singletonData E a ha) 0 g) : 6 ≤ E.card
+'MSS.Five.sixLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Five.fiveRaw {n : ℕ} (E : Finset (CompensationArc n)) (a : CompensationArc n → ℝ) (ha : ∀ e ∈ E, 0 < a e)
+  (budget : E.card ≤ 5) {α : Row n ℝ} (h : base (singletonData E a ha) α) : ∃ g, freeAt (singletonData E a ha) 0 g
+'MSS.Five.fiveRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSPath
+MSS.Critical.firstZero.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
+  [Fintype I] (x y : I → F) (p : ∀ (i : I), 0 < x i) :
+  ∃ s,
+    0 < s ∧
+      s ≤ 1 ∧
+        (∀ (t : F), 0 ≤ t → t ≤ s → ∀ (i : I), 0 ≤ MSS.Critical.mix t (x i) (y i)) ∧
+          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : I), 0 < MSS.Critical.mix t (x i) (y i)) ∧
+            (s = 1 ∨ ∃ i, MSS.Critical.mix s (x i) (y i) = 0)
+'MSS.Critical.firstZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.stop.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {K : ℕ} {J : Type u_2}
+  (k : 1 ≤ K) (τ : Kodd.Ori) (a b A B : Fin (K + 1) → F) (h : F) (outside : J → F) (tail : F → J → List F)
+  (short : ∀ (t : F) (j : J), (tail t j).length ≤ 1) (first : Kodd.compatibleEntry h τ)
+  (ext : ∀ (j : J), Kodd.compatibleEntry (outside j) τ) (pa : ∀ (i : Fin (K + 1)), 0 < a i)
+  (pb : ∀ (i : Fin (K + 1)), 0 < b i) (ne : ∀ (i : Fin (K + 1)), b i ≠ a i)
+  (up : ∀ (i : Fin (K + 1)), a i < b i → 0 < A i) (down : ∀ (i : Fin (K + 1)), b i < a i → 0 < B i) :
+  ∃ s,
+    0 < s ∧
+      s ≤ 1 ∧
+        (∀ (t : F),
+            0 ≤ t →
+              t ≤ s → ∀ (i : Fin (K + 1)), 0 < MSS.Critical.mix t (a i) (A i) ∧ 0 < MSS.Critical.mix t (b i) (B i)) ∧
+          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : Fin (K + 1)), MSS.Critical.delta t (a i) (b i) (A i) (B i) ≠ 0) ∧
+            ∃ σ,
+              Kodd.reversalAtMost σ K
+                  (MSS.Critical.mix s h 0 :: List.ofFn fun i => MSS.Critical.delta s (a i) (b i) (A i) (B i)) ∧
+                ∀ (j : J), Kodd.reversalAtMost σ K (MSS.Critical.mix s (outside j) 0 :: tail s j)
+'MSS.Critical.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.keepOrder.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {t a b A B : F}
+  (l : 0 ≤ t) (u : t ≤ 1) (h : a < b) (k : A < B) : MSS.Critical.mix t a A < MSS.Critical.mix t b B
+'MSS.Critical.keepOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Critical.keepTrade.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori)
+  {t x z X Z c : F} (l : 0 ≤ t) (u : t ≤ 1) (h : Kodd.compatibleEntry (x - c * z) τ) (e : X = c * Z) :
+  Kodd.compatibleEntry (MSS.Critical.mix t x X - c * MSS.Critical.mix t z Z) τ
+'MSS.Critical.keepTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSEndpoint
 MSS.Critical.endpoint.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
@@ -90,24 +154,6 @@ MSS.Critical.feedback.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOr
   {b c x H T : F} (hb : 0 < b) (_hc : 0 < c) (hx : 0 < x) (ht : 0 < T) (first : Kodd.compatibleEntry (x - b * H) τ)
   (other : Kodd.compatibleEntry (H - c * x) τ) : Kodd.compatibleEntry (T - c * (b * T)) τ ∧ b * T - b * T = 0
 'MSS.Critical.feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-## MSSFreeOne
-MSS.Five.singletonFree {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
-  (ha : ∀ e ∈ E, 0 < a e) (α : Kodd.Row n ℝ) (h : Kodd.base (Kodd.singletonData E a ha) α) :
-  ∃ g, Kodd.freeAt (Kodd.singletonData E a ha) 1 g
-'MSS.Five.singletonFree' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-## MSSGap
-MSS.Singleton.sharpOpen {n q d : ℕ} (b : Bool) (hd : 0 < d) (h : d ≤ MSS.Singleton.bound n q b) :
-  ∃ ι x S U E,
-    IsOpen U ∧
-      U.Nonempty ∧
-        E.card ≤ q ∧
-          (∀ (x : Kodd.CompensationArc n), x ∈ E ↔ ∃ i, S.arc i = x) ∧
-            ∀ a ∈ U, ∃ v, ∃ (hv : ∀ x ∈ E, 0 < v x), (∀ (i : ι), v (S.arc i) = a i) ∧ MSS.Singleton.dropAt b E v hv d
-'MSS.Singleton.sharpOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
-MSS.Singleton.gapMaximum (n q : ℕ) (b : Bool) : IsGreatest (MSS.Singleton.drops n q b) (MSS.Singleton.bound n q b)
-'MSS.Singleton.gapMaximum' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSGraph
 MSS.Critical.singles.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
@@ -141,9 +187,9 @@ Kodd.OrderedReport.ordered_normal_form_exists.{u_1} {F : Type u_1} [Field F] [Li
   (hnot : ¬D.FixedFits τ K) (hcount : D.queryCount = Kodd.OrderedReport.fixedBudget K) :
   Nonempty (Kodd.OrderedReport.CriticalNormalForm D τ K)
 'Kodd.OrderedReport.ordered_normal_form_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kodd.OrderedReport.normal_focal_unique_high.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-  {n K : ℕ} {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
-  (hK : 1 ≤ K) (u : Kodd.OrderedReport.StarSpec n F) (hu : u ∈ D.stars) (hdepth : K + 2 ≤ u.knots.length) : u = N.focal
+Kodd.OrderedReport.normal_focal_unique_high.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {n K : ℕ}
+  {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} (N : Kodd.OrderedReport.CriticalNormalForm D τ K) (hK : 1 ≤ K)
+  (u : Kodd.OrderedReport.StarSpec n F) (hu : u ∈ D.stars) (hdepth : K + 2 ≤ u.knots.length) : u = N.focal
 'Kodd.OrderedReport.normal_focal_unique_high' depends on axioms: [propext, Classical.choice, Quot.sound]
 Kodd.OrderedReport.ordered_exact_tie_shape.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
   {n K : ℕ} {τ : Kodd.Ori} {D : Kodd.OrderedReport.Dataset n F} (N : Kodd.OrderedReport.CriticalNormalForm D τ K)
@@ -152,10 +198,40 @@ Kodd.OrderedReport.ordered_exact_tie_shape.{u_1} {F : Type u_1} [Field F] [Linea
   ∃ q ∈ Kodd.everyOther N.tail,
     N.head = N.focal.target ∧ k.sources = {N.focal.target, q.rep} ∧ N.initialGain N.focal.target = N.initialGain q.rep
 'Kodd.OrderedReport.ordered_exact_tie_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kodd.OrderedReport.two_query_shape.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+Kodd.OrderedReport.two_query_shape.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
   (u : Kodd.OrderedReport.StarSpec n F) (hcount : u.queryCount = 2) :
   (∃ a b, u.knots = [a, b] ∧ a.sources = {a.rep} ∧ b.sources = {b.rep}) ∨ ∃ k, u.knots = [k] ∧ k.sources.card = 2
 'Kodd.OrderedReport.two_query_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSFieldThree
+MSS.ThreeEdges.atMostThree.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {E : Finset (MSS.ThreeEdges.Pair n)} {a : MSS.ThreeEdges.Pair n → F} (p : ∀ e ∈ E, 0 < a e)
+  (legal : ∀ e ∈ E, e.1 ≠ e.2) (c : E.card ≤ 3) : MSS.ThreeEdges.Certificate E a
+'MSS.ThreeEdges.atMostThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSUnconditional
+MSS.ThreeEdges.count.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F) :
+  (MSS.ThreeEdges.readings D).length = D.queryCount
+'MSS.ThreeEdges.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.observed.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F)
+  (e : MSS.ThreeEdges.Pair n) : e ∈ (MSS.ThreeEdges.readings D).toFinset ↔ ∃ v, MSS.ThreeEdges.atPrice D e v
+'MSS.ThreeEdges.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.unique.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] (D : Kodd.OrderedReport.Dataset n F)
+  (e : MSS.ThreeEdges.Pair n) (v w : F) (hv : MSS.ThreeEdges.atPrice D e v) (hw : MSS.ThreeEdges.atPrice D e w) : v = w
+'MSS.ThreeEdges.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.linearSecants.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (st : Kodd.OrderedReport.StarSpec n F) (x : Fin n → F) (s : F) (m : ∀ k ∈ st.knots, x k.rep = k.threshold * s) :
+  Kodd.OrderedReport.positiveSecants x st = List.replicate st.knots.length s
+'MSS.ThreeEdges.linearSecants' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.fromLines.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (x l : Fin n → F) (p : ∀ (i : Fin n), 0 < x i)
+  (q : ∀ (j : Fin n), 0 < l j)
+  (t : ∀ (e : MSS.ThreeEdges.Pair n) (v : F), MSS.ThreeEdges.atPrice D e v → x e.1 = v * l e.2)
+  (u : ∀ (j : Fin n), Kodd.compatibleEntry (l j - x j) τ) : D.FixedFits τ 0
+'MSS.ThreeEdges.fromLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.ThreeEdges.unconditional.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (D : Kodd.OrderedReport.Dataset n F) (b : D.queryCount ≤ 3) : D.CommonFits 0
+'MSS.ThreeEdges.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## MSSIntegrated
 Kodd.rankedNetwork.{u_1, u_2} {F : Type u_1} {I : Type u_2} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
@@ -276,93 +352,6 @@ Kodd.OrderedReport.path_common_budget_lower.{u_1} {F : Type u_1} [Field F] [Line
   Kodd.OrderedReport.fixedBudget K + 1 ≤ D.queryCount
 'Kodd.OrderedReport.path_common_budget_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-## MSSLift
-MSSLift.lean:27:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapped_eval`:
-  [LinearOrder F]
-  [IsStrictOrderedRing F]
-  [LinearOrder G]
-  [IsStrictOrderedRing G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-MSSLift.lean:46:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapped_differences`:
-  [LinearOrder F]
-  [IsStrictOrderedRing F]
-  [LinearOrder G]
-  [IsStrictOrderedRing G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-MSSLift.lean:52:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapped_completion`:
-  [IsStrictOrderedRing F]
-  [IsStrictOrderedRing G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsStrictOrderedRing F] [IsStrictOrderedRing G] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-MSSLift.lean:86:0: warning: automatically included section variable(s) unused in theorem `Kodd.Lift.mapFieldData_queryCount`:
-  [LinearOrder F]
-  [IsStrictOrderedRing F]
-  [LinearOrder G]
-  [IsStrictOrderedRing G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-MSSLift.lean:92:8: warning: automatically included section variable(s) unused in theorem `_private.MSSLift.0.Kodd.Lift.mapFieldData_comp`:
-  [LinearOrder F]
-  [IsStrictOrderedRing F]
-  [LinearOrder G]
-  [IsStrictOrderedRing G]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [LinearOrder F] [IsStrictOrderedRing F] [LinearOrder G] [IsStrictOrderedRing G] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-
-## MSSPath
-MSS.Critical.firstZero.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {I : Type u_2}
-  [Fintype I] (x y : I → F) (p : ∀ (i : I), 0 < x i) :
-  ∃ s,
-    0 < s ∧
-      s ≤ 1 ∧
-        (∀ (t : F), 0 ≤ t → t ≤ s → ∀ (i : I), 0 ≤ MSS.Critical.mix t (x i) (y i)) ∧
-          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : I), 0 < MSS.Critical.mix t (x i) (y i)) ∧
-            (s = 1 ∨ ∃ i, MSS.Critical.mix s (x i) (y i) = 0)
-'MSS.Critical.firstZero' depends on axioms: [propext, Classical.choice, Quot.sound]
-MSS.Critical.stop.{u_1, u_2} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {K : ℕ} {J : Type u_2}
-  (k : 1 ≤ K) (τ : Kodd.Ori) (a b A B : Fin (K + 1) → F) (h : F) (outside : J → F) (tail : F → J → List F)
-  (short : ∀ (t : F) (j : J), (tail t j).length ≤ 1) (first : Kodd.compatibleEntry h τ)
-  (ext : ∀ (j : J), Kodd.compatibleEntry (outside j) τ) (pa : ∀ (i : Fin (K + 1)), 0 < a i)
-  (pb : ∀ (i : Fin (K + 1)), 0 < b i) (ne : ∀ (i : Fin (K + 1)), b i ≠ a i)
-  (up : ∀ (i : Fin (K + 1)), a i < b i → 0 < A i) (down : ∀ (i : Fin (K + 1)), b i < a i → 0 < B i) :
-  ∃ s,
-    0 < s ∧
-      s ≤ 1 ∧
-        (∀ (t : F),
-            0 ≤ t →
-              t ≤ s → ∀ (i : Fin (K + 1)), 0 < MSS.Critical.mix t (a i) (A i) ∧ 0 < MSS.Critical.mix t (b i) (B i)) ∧
-          (∀ (t : F), 0 ≤ t → t < s → ∀ (i : Fin (K + 1)), MSS.Critical.delta t (a i) (b i) (A i) (B i) ≠ 0) ∧
-            ∃ σ,
-              Kodd.reversalAtMost σ K
-                  (MSS.Critical.mix s h 0 :: List.ofFn fun i => MSS.Critical.delta s (a i) (b i) (A i) (B i)) ∧
-                ∀ (j : J), Kodd.reversalAtMost σ K (MSS.Critical.mix s (outside j) 0 :: tail s j)
-'MSS.Critical.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
-MSS.Critical.keepOrder.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {t a b A B : F}
-  (l : 0 ≤ t) (u : t ≤ 1) (h : a < b) (k : A < B) : MSS.Critical.mix t a A < MSS.Critical.mix t b B
-'MSS.Critical.keepOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
-MSS.Critical.keepTrade.{u_1} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (τ : Kodd.Ori)
-  {t x z X Z c : F} (l : 0 ≤ t) (u : t ≤ 1) (h : Kodd.compatibleEntry (x - c * z) τ) (e : X = c * Z) :
-  Kodd.compatibleEntry (MSS.Critical.mix t x X - c * MSS.Critical.mix t z Z) τ
-'MSS.Critical.keepTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-## MSSRanked
-
-## MSSRawSix
-MSS.Five.sixExact (n : ℕ) (h : 3 ≤ n) : IsLeast (MSS.Five.budgets n) 6
-'MSS.Five.sixExact' depends on axioms: [propext, Classical.choice, Quot.sound]
-
 ## MSSRoute
 MSS.Singleton.pathRealMinimum {n K : ℕ} (hn : K + 3 ≤ n) :
   IsLeast (MSS.Singleton.costs n ℝ true K) (MSS.Singleton.price true K)
@@ -372,21 +361,178 @@ MSS.Singleton.pathSubfieldMinimum {n K : ℕ} (B : Subfield ℝ) (hn : K + 3 ≤
 'MSS.Singleton.pathSubfieldMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 MSS.Singleton.pathRealMinimum: project proof dependency checks passed
 MSS.Singleton.pathSubfieldMinimum: project proof dependency checks passed
+MSS.ThreeEdges.unconditional: project proof dependency checks passed
 
-## MSSSingleton
-MSS.Cycles.linearLosses {J G : Type} (P : J → G → ℝ → Prop) (pos : ∀ (j : J) (i : G) (r : ℝ), P j i r → 0 < r) :
-  (∃ s g, (∀ (j : J), 0 < s j) ∧ (∀ (i : G), 0 < g i) ∧ ∀ (j : J) (i : G) (r : ℝ), P j i r → g i = s j * r) ↔
-    ∀ (x : J ⊕ G) (p : ℝ), MSS.Cycles.Walk (MSS.Cycles.incidence P) x x p → p = 1
-'MSS.Cycles.linearLosses' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kodd.OpenDesign.no_fixed_separator_low_dimension.{u_1} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F]
-  [IsStrictOrderedRing F] (K : ℕ) (hn : n ≤ K + 2) (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) :
-  D.FixedFits τ (K + 1) → D.FixedFits τ K
-'Kodd.OpenDesign.no_fixed_separator_low_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kodd.complete_saturation {n : ℕ} (a : Kodd.CompensationArc n → ℝ) (ha : ∀ (e : Kodd.CompensationArc n), 0 < a e)
-  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.completeFeasible a ha τ K ↔ Kodd.completeFeasible a ha τ 1
-'Kodd.complete_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Kodd.complete_projection_saturation {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
-  (τ : Kodd.Ori) {K : ℕ} (hK : 1 ≤ K) : Kodd.projectsComplete E a τ K ↔ Kodd.projectsComplete E a τ 1
-'Kodd.complete_projection_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+## MSSPhysical
+MSS.Singleton.physicalLower {n K q : ℕ} {b : Bool} (h : q ∈ MSS.Singleton.physicalCosts n K b) :
+  K + 3 ≤ n ∧ MSS.Singleton.price b K ≤ q
+'MSS.Singleton.physicalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalFixedLower {n K : ℕ} (E : Finset (Kodd.CompensationArc n)) (v : Kodd.CompensationArc n → ℝ)
+  (hv : ∀ x ∈ E, 0 < v x) (τ : Kodd.Ori) (h : Kodd.singletonFeasible E v hv τ (K + 1))
+  (l : ¬Kodd.singletonFeasible E v hv τ K) : K + 3 ≤ n ∧ Kodd.OrderedReport.fixedBudget K ≤ E.card
+'MSS.Singleton.physicalFixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MSS.Singleton.BoxOn : {n : ℕ} → Bool → ℕ → Finset (Kodd.CompensationArc n) → Prop :=
+fun {n} b K E =>
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        (∀ (i : Fin n), 0 < α i) ∧
+          ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+            ∃ (ha : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+              Kodd.fixedAt (Kodd.singletonData E (MSS.Singleton.readThreshold E a) ha) Kodd.Ori.plus (K + 1) α ∧
+                IsLeast (MSS.Singleton.localOrders E (MSS.Singleton.readThreshold E a) ha (MSS.Singleton.policy b))
+                    (K + 1) ∧
+                  IsLeast (MSS.Singleton.fullOrders E (MSS.Singleton.readThreshold E a) (MSS.Singleton.policy b)) 1
+MSS.Singleton.physicalBox {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  ∃ E, E.card = MSS.Singleton.price b K ∧ MSS.Singleton.BoxOn b K E
+'MSS.Singleton.physicalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalMinimum {n K : ℕ} (b : Bool) (hn : K + 3 ≤ n) :
+  IsLeast (MSS.Singleton.physicalCosts n K b) (MSS.Singleton.price b K) ∧
+    IsLeast (MSS.Singleton.openCosts n K b) (MSS.Singleton.price b K)
+'MSS.Singleton.physicalMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.physicalEmpty {n K : ℕ} (b : Bool) (hn : n ≤ K + 2) :
+  MSS.Singleton.physicalCosts n K b = ∅ ∧ MSS.Singleton.openCosts n K b = ∅
+'MSS.Singleton.physicalEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-## MSSStopped
+## MSSOrderedCosts
+MSS.Singleton.rawPointwise.{u_1, u_2} {n : ℕ} {F : Type u_1} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {ι : Type u_2} [Fintype ι] (S : Kodd.OrderedReport.Support n ι) (a : ι → F) (h : ∀ (i : ι), 0 < a i) (K : ℕ) :
+  have D := S.normalize a h;
+  (∀ (τ : Kodd.Ori), D.FixedFits τ (K + 1) → ¬D.FixedFits τ K → K + 3 ≤ n ∧ K + 2 + (K + 3) / 2 ≤ Fintype.card ι) ∧
+    (Fintype.card ι ≤ K + 2 + (K + 3) / 2 → D.CommonFits (K + 1) → D.CommonFits K) ∧
+      (Fintype.card ι ≤ 3 → D.CommonFits 0)
+'MSS.Singleton.rawPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.lowDimension.{u_2} {n K : ℕ} (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  (hn : n ≤ K + 2) :
+  (∀ (τ : Kodd.Ori), MSS.Singleton.M n F K τ = ⊤) ∧
+    MSS.Singleton.E n F K = ⊤ ∧ ∀ (c : Bool), MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K c) = ⊤
+'MSS.Singleton.lowDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.fixedNegative.{u_2} (n K : ℕ) (F : Type u_2) [Field F] [LinearOrder F] [IsStrictOrderedRing F] :
+  ↑(K + 2 + (K + 3) / 2) ≤ MSS.Singleton.M n F K Kodd.Ori.minus
+'MSS.Singleton.fixedNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.realBudgets {n K : ℕ} (hn : K + 3 ≤ n) :
+  have b := K + 2 + (K + 3) / 2;
+  MSS.Singleton.M n ℝ K Kodd.Ori.plus = ↑b ∧
+    ↑b ≤ MSS.Singleton.M n ℝ K Kodd.Ori.minus ∧
+      MSS.Singleton.E n ℝ K = ↑(b + 1) ∧
+        MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K false) = ↑b ∧
+          MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K true) = ↑(b + 1)
+'MSS.Singleton.realBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Singleton.subfieldBudgets {n K : ℕ} (B : Subfield ℝ) (hn : K + 3 ≤ n) :
+  have b := K + 2 + (K + 3) / 2;
+  MSS.Singleton.M n (↥B) K Kodd.Ori.plus = ↑b ∧
+    ↑b ≤ MSS.Singleton.M n (↥B) K Kodd.Ori.minus ∧ MSS.Singleton.E n (↥B) K = ↑(b + 1)
+'MSS.Singleton.subfieldBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSRawSix
+MSS.Five.sixExact (n : ℕ) (h : 3 ≤ n) : IsLeast (MSS.Five.budgets n) 6
+'MSS.Five.sixExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSFreeOne
+MSS.Five.singletonFree {n : ℕ} (E : Finset (Kodd.CompensationArc n)) (a : Kodd.CompensationArc n → ℝ)
+  (ha : ∀ e ∈ E, 0 < a e) (α : Kodd.Row n ℝ) (h : Kodd.base (Kodd.singletonData E a ha) α) :
+  ∃ g, Kodd.freeAt (Kodd.singletonData E a ha) 1 g
+'MSS.Five.singletonFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSColumns
+MSS.Tables.Ordered.columns {n : ℕ} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → ℝ}
+  (h : MSS.Tables.Ordered C a) (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row n ℝ) :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support C) a ⋯) τ k x ↔
+    (∀ (i : Fin n), 0 < x i) ∧ ∀ (j : Fin n), MSS.Tables.ColumnTest C a τ k x j
+'MSS.Tables.Ordered.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.exactCompletion {n : ℕ} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → ℝ}
+  {G : MSS.Tables.Columns n} (h : MSS.Tables.Ordered C a) (g : MSS.Tables.Ordered G a)
+  (u : MSS.Tables.support G = Finset.univ) (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) {d : ℕ} (hd : 0 < d)
+  (m : IsLeast (MSS.Singleton.localOrders (MSS.Tables.support C) a ⋯ P) d) {x : Kodd.Row n ℝ}
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support G) a ⋯) Kodd.Ori.plus 1 x) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support G) a ⋯ P) 1 ∧
+    IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support C) a P) 1
+'MSS.Tables.exactCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSStartConflict
+MSS.Tables.Conflict.impossible (τ : Kodd.Ori) (k : ℕ) :
+  ¬Kodd.singletonFeasible (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price ⋯ τ k
+'MSS.Tables.Conflict.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Conflict.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Conflict.whole) MSS.Tables.Conflict.price ⋯)
+    Kodd.Ori.plus 1 MSS.Tables.Conflict.revised
+'MSS.Tables.Conflict.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Conflict.essential (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price ⋯ P = ∅ ∧
+    IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Conflict.short) MSS.Tables.Conflict.price P) 1 ∧
+      IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Conflict.whole) MSS.Tables.Conflict.price ⋯ P) 1
+'MSS.Tables.Conflict.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSTableNine
+MSS.Tables.Nine.calibration :
+  MSS.Tables.Nine.revised 0 = MSS.Tables.Nine.original 0 ∧
+    MSS.Tables.Nine.revised 1 = MSS.Tables.Nine.original 1 ∧
+      ∀ (i : Fin 5), 1 ≤ ↑i → MSS.Tables.Nine.revised i.succ = MSS.Tables.Nine.revised i.castSucc + 1 / 10 ^ (2 * ↑i)
+'MSS.Tables.Nine.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.readings :
+  List.map MSS.Tables.Nine.price (MSS.Tables.Nine.whole 0) = [1, 2, 3, 4, 5] ∧
+    List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 1) = [1] ∧
+      List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 2) = [3] ∧
+        List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 3) = [2] ∧
+          List.map MSS.Tables.Nine.price (MSS.Tables.Nine.short 4) = [1 / 4] ∧ MSS.Tables.Nine.short 5 = []
+'MSS.Tables.Nine.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.preserves :
+  (MSS.Tables.support MSS.Tables.Nine.whole).card = 30 ∧
+    Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) ⊆
+      Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯)
+'MSS.Tables.Nine.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.size : (MSS.Tables.support MSS.Tables.Nine.short).card = 9
+'MSS.Tables.Nine.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.fullSupport : MSS.Tables.support MSS.Tables.Nine.whole = Finset.univ
+'MSS.Tables.Nine.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.shortFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) Kodd.Ori.plus 4
+    MSS.Tables.Nine.original
+'MSS.Tables.Nine.shortFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.lower (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row 6 ℝ)
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯) τ k x) :
+  τ = Kodd.Ori.plus ∧ 4 ≤ k
+'MSS.Tables.Nine.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯) Kodd.Ori.plus 1
+    MSS.Tables.Nine.revised
+'MSS.Tables.Nine.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Nine.minima (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price ⋯ P) 4 ∧
+    IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Nine.whole) MSS.Tables.Nine.price ⋯ P) 1 ∧
+      IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Nine.short) MSS.Tables.Nine.price P) 1
+'MSS.Tables.Nine.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## MSSTableSix
+MSS.Tables.Six.readings :
+  List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 0) = [1, 2, 3] ∧
+    List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 1) = [2 / 21, 2 / 3, 2] ∧
+      List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 2) = [1 / 8, 3 / 4, 21 / 8] ∧
+        List.map MSS.Tables.Six.price (MSS.Tables.Six.whole 3) = [1 / 24, 1 / 4, 7 / 24]
+'MSS.Tables.Six.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.preserves :
+  (MSS.Tables.support MSS.Tables.Six.whole).card = 12 ∧
+    Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) ⊆
+      Kodd.observations (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯)
+'MSS.Tables.Six.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.size : (MSS.Tables.support MSS.Tables.Six.short).card = 6
+'MSS.Tables.Six.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.fullSupport : MSS.Tables.support MSS.Tables.Six.whole = Finset.univ
+'MSS.Tables.Six.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.shortFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) Kodd.Ori.plus 2
+    MSS.Tables.Six.original
+'MSS.Tables.Six.shortFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.lower (τ : Kodd.Ori) (k : ℕ) (x : Kodd.Row 4 ℝ)
+  (p : Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯) τ k x) :
+  τ = Kodd.Ori.plus ∧ 2 ≤ k
+'MSS.Tables.Six.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.wholeFit :
+  Kodd.fixedAt (Kodd.singletonData (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯) Kodd.Ori.plus 1
+    MSS.Tables.Six.revised
+'MSS.Tables.Six.wholeFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Tables.Six.minima (P : Kodd.Ori → Prop) (ok : P Kodd.Ori.plus) :
+  IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price ⋯ P) 2 ∧
+    IsLeast (MSS.Singleton.localOrders (MSS.Tables.support MSS.Tables.Six.whole) MSS.Tables.Six.price ⋯ P) 1 ∧
+      IsLeast (MSS.Singleton.fullOrders (MSS.Tables.support MSS.Tables.Six.short) MSS.Tables.Six.price P) 1
+'MSS.Tables.Six.minima' depends on axioms: [propext, Classical.choice, Quot.sound]

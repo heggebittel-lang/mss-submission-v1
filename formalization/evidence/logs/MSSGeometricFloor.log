@@ -1,0 +1,22 @@
+MSS.Geometric.gapBounds (R : ℝ) (p : 0 < R) (h : R < 1 / 2) {a b c d : ℕ} (ab : a < b) (ac : a < c) :
+  MSS.Geometric.Z R d - MSS.Geometric.Z R b < R ^ b / (1 - R) ∧
+    R ^ b / (1 - R) < R ^ a ∧ R ^ a ≤ MSS.Geometric.Z R c - MSS.Geometric.Z R a
+'MSS.Geometric.gapBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.smallerMarginal {ι : Type} [Fintype ι] [DecidableEq ι] {W : Finset ι → ℝ} (g : MSS.Utility.Inc W)
+  (z : W ∅ = 0) {R : ℝ} (p : 0 < R) (u : R < 1 / 2) (i : ι) {S T : Finset ι} (h : S ⊂ T) (nt : i ∉ T) :
+  MSS.Marg (MSS.Geometric.menu W R) i T < R ^ MSS.Geometric.r W T / (1 - R) ∧
+    R ^ MSS.Geometric.r W T / (1 - R) < R ^ MSS.Geometric.r W S ∧
+      R ^ MSS.Geometric.r W S ≤ MSS.Marg (MSS.Geometric.menu W R) i S
+'MSS.Geometric.smallerMarginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.geometricGain {ι : Type} [Fintype ι] [DecidableEq ι] {W : Finset ι → ℝ} (g : MSS.Utility.Inc W)
+  (z : W ∅ = 0) {R : ℝ} (p : 0 < R) (u : R < 1 / 2) : MSS.Gain 0 (MSS.Geometric.menu W R)
+'MSS.Geometric.geometricGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+MSS.Geometric.bundleSchedule {ι : Type} [Fintype ι] [DecidableEq ι] {W : Finset ι → ℝ} (D : MSS.PL.Report ι)
+  {L : ι → ℝ → ℝ} (z : W ∅ = 0) (i : MSS.Utility.Inc W) (m : ∀ (j : ι), MSS.PL.Loss (L j))
+  (o : ∀ (j : ι) (S : Finset ι) (t : ℝ), D.asks j S t → L j t = W S) :
+  ∀ᶠ (k : ℝ) in Filter.atTop,
+    0 < Real.exp (-k) ∧
+      Real.exp (-k) < 1 / 2 ∧
+        MSS.Gain 0 (MSS.Geometric.menu W (Real.exp (-k))) ∧
+          MSS.PL.Realized D (MSS.Geometric.menu W (Real.exp (-k))) fun x => -1
+'MSS.Geometric.bundleSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]

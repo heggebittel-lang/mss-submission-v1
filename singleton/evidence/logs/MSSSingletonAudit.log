@@ -1,0 +1,943 @@
+BEGIN DEFINITIONS
+structure Kodd.OrderedReport.KnotClass.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.KnotClass.threshold : F
+  Kodd.OrderedReport.KnotClass.sources : Finset (Fin n)
+  Kodd.OrderedReport.KnotClass.rep : Fin n
+  Kodd.OrderedReport.KnotClass.rep_mem : self.rep ∈ self.sources
+  Kodd.OrderedReport.KnotClass.threshold_pos : 0 < self.threshold
+constructor:
+  Kodd.OrderedReport.KnotClass.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F] (threshold : F)
+    (sources : Finset (Fin n)) (rep : Fin n) (rep_mem : rep ∈ sources) (threshold_pos : 0 < threshold) :
+    Kodd.OrderedReport.KnotClass n F
+structure Kodd.OrderedReport.StarSpec.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.StarSpec.target : Fin n
+  Kodd.OrderedReport.StarSpec.knots : List (Kodd.OrderedReport.KnotClass n F)
+  Kodd.OrderedReport.StarSpec.threshold_strict : List.Pairwise (fun a b => a.threshold < b.threshold) self.knots
+  Kodd.OrderedReport.StarSpec.source_disjoint : List.Pairwise (fun a b => Disjoint a.sources b.sources) self.knots
+  Kodd.OrderedReport.StarSpec.nonself : ∀ k ∈ self.knots, ∀ i ∈ k.sources, i ≠ self.target
+constructor:
+  Kodd.OrderedReport.StarSpec.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F] (target : Fin n)
+    (knots : List (Kodd.OrderedReport.KnotClass n F))
+    (threshold_strict : List.Pairwise (fun a b => a.threshold < b.threshold) knots)
+    (source_disjoint : List.Pairwise (fun a b => Disjoint a.sources b.sources) knots)
+    (nonself : ∀ k ∈ knots, ∀ i ∈ k.sources, i ≠ target) : Kodd.OrderedReport.StarSpec n F
+structure Kodd.OrderedReport.Dataset.{u_1} (n : ℕ) (F : Type u_1) [Zero F] [LT F] : Type u_1
+number of parameters: 4
+fields:
+  Kodd.OrderedReport.Dataset.stars : List (Kodd.OrderedReport.StarSpec n F)
+  Kodd.OrderedReport.Dataset.targets_nodup : (List.map Kodd.OrderedReport.StarSpec.target self.stars).Nodup
+constructor:
+  Kodd.OrderedReport.Dataset.mk.{u_1} {n : ℕ} {F : Type u_1} [Zero F] [LT F]
+    (stars : List (Kodd.OrderedReport.StarSpec n F))
+    (targets_nodup : (List.map Kodd.OrderedReport.StarSpec.target stars).Nodup) : Kodd.OrderedReport.Dataset n F
+def Kodd.OrderedReport.StarSpec.queryCount.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.StarSpec n F → ℕ :=
+fun {n} {F} [Field F] [LinearOrder F] st => (List.map (fun k => k.sources.card) st.knots).sum
+def Kodd.OrderedReport.Dataset.queryCount.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → ℕ :=
+fun {n} {F} [Field F] [LinearOrder F] D => (List.map Kodd.OrderedReport.StarSpec.queryCount D.stars).sum
+structure Kodd.OrderedReport.Support.{u_1} (n : ℕ) (ι : Type u_1) : Type u_1
+number of parameters: 2
+fields:
+  Kodd.OrderedReport.Support.arc : ι ↪ Kodd.CompensationArc n
+constructor:
+  Kodd.OrderedReport.Support.mk.{u_1} {n : ℕ} {ι : Type u_1} (arc : ι ↪ Kodd.CompensationArc n) :
+    Kodd.OrderedReport.Support n ι
+def Kodd.OrderedReport.Support.bucket.{u_1, u_2} : {n : ℕ} →
+  {ι : Type u_1} →
+    [Fintype ι] →
+      {F : Type u_2} → [LinearOrder F] → Kodd.OrderedReport.Support n ι → (ι → F) → Fin n → F → Finset (Fin n) :=
+fun {n} {ι} [Fintype ι] {F} [LinearOrder F] S a j b => Finset.image S.source ({e ∈ S.incoming j | a e = b})
+def Kodd.OrderedReport.Support.normalize.{u_1, u_2} : {n : ℕ} →
+  {ι : Type u_1} →
+    [Fintype ι] →
+      {F : Type u_2} →
+        [inst : Field F] →
+          [inst_1 : LinearOrder F] →
+            Kodd.OrderedReport.Support n ι → (a : ι → F) → (∀ (e : ι), 0 < a e) → Kodd.OrderedReport.Dataset n F :=
+fun {n} {ι} [Fintype ι] {F} [Field F] [LinearOrder F] S a ha =>
+  { stars := List.map (S.star a ha) (List.finRange n), targets_nodup := ⋯ }
+def Kodd.compatibleEntry.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → F → Kodd.Ori → Prop :=
+fun {F} [Field F] [LinearOrder F] x x_1 =>
+  match x_1 with
+  | Kodd.Ori.plus => 0 ≤ x
+  | Kodd.Ori.minus => x ≤ 0
+def Kodd.compatibleCompletion.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → List F → List Kodd.Ori → Prop :=
+fun {F} [Field F] [LinearOrder F] d σ => List.Forall₂ Kodd.compatibleEntry d σ
+def Kodd.startsWith : Kodd.Ori → List Kodd.Ori → Prop :=
+fun τ x =>
+  match x with
+  | [] => True
+  | σ :: tail => σ = τ
+def Kodd.switchCount : List Kodd.Ori → ℕ :=
+fun x =>
+  match x with
+  | [] => 0
+  | a :: xs => Kodd.switchCount.go a xs
+def Kodd.reversalAtMost.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → Kodd.Ori → ℕ → List F → Prop :=
+fun {F} [Field F] [LinearOrder F] τ K d =>
+  ∃ σ, Kodd.compatibleCompletion d σ ∧ Kodd.startsWith τ σ ∧ Kodd.switchCount σ ≤ K
+def Kodd.base.{u_1} : {F : Type u_1} → [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D α =>
+  (∀ (i : Fin n), 0 < α i) ∧ ∀ st ∈ D.stars, Kodd.ties st α ∧ Kodd.increasingFrom 0 (Kodd.gainValues st α)
+def Kodd.fixedAt.{u_1} : {F : Type u_1} →
+  [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → Kodd.Ori → ℕ → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D τ K α =>
+  Kodd.base D α ∧ ∀ st ∈ D.stars, Kodd.reversalAtMost τ K (Kodd.curvature st α)
+def Kodd.commonAt.{u_1} : {F : Type u_1} →
+  [Field F] → [LinearOrder F] → {n : ℕ} → Kodd.Data n F → ℕ → Kodd.Row n F → Prop :=
+fun {F} [Field F] [LinearOrder F] {n} D K α => Kodd.fixedAt D Kodd.Ori.plus K α ∨ Kodd.fixedAt D Kodd.Ori.minus K α
+def Kodd.OrderedReport.Dataset.FixedFits.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → Kodd.Ori → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] D τ K => ∃ α, Kodd.fixedAt D.toData τ K α
+def Kodd.OrderedReport.Dataset.CommonFits.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Kodd.OrderedReport.Dataset n F → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] D K => ∃ α, Kodd.commonAt D.toData K α
+def Kodd.OrderedReport.fixedBudget : ℕ → ℕ :=
+fun K => K + 2 + (K + 3) / 2
+def MSS.ThreeEdges.Certificate.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [Field F] → [LinearOrder F] → Finset (MSS.ThreeEdges.Pair n) → (MSS.ThreeEdges.Pair n → F) → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] E a =>
+  ∃ τ x l,
+    (∀ (i : Fin n), 0 < x i) ∧
+      (∀ (j : Fin n), 0 < l j) ∧ (∀ e ∈ E, x e.1 = a e * l e.2) ∧ ∀ (j : Fin n), Kodd.compatibleEntry (l j - x j) τ
+structure Kodd.OrderedReport.CriticalNormalForm.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {n : ℕ}
+  (D : Kodd.OrderedReport.Dataset n F) (τ : Kodd.Ori) (K : ℕ) : Type u_1
+number of parameters: 7
+fields:
+  Kodd.OrderedReport.CriticalNormalForm.focal : Kodd.OrderedReport.StarSpec n F
+  Kodd.OrderedReport.CriticalNormalForm.first : Kodd.OrderedReport.KnotClass n F
+  Kodd.OrderedReport.CriticalNormalForm.second : Kodd.OrderedReport.KnotClass n F
+  Kodd.OrderedReport.CriticalNormalForm.tail : List (Kodd.OrderedReport.KnotClass n F)
+  Kodd.OrderedReport.CriticalNormalForm.initialGain : Fin n → F
+  Kodd.OrderedReport.CriticalNormalForm.initial_base : Kodd.OrderedReport.BaseFeasible D self.initialGain
+  Kodd.OrderedReport.CriticalNormalForm.initial_shape : ∀ u ∈ D.stars,
+      Kodd.reversalAtMost τ (K + 1) (Kodd.OrderedReport.curvatureDiffs self.initialGain u)
+  Kodd.OrderedReport.CriticalNormalForm.focal_bad : ¬Kodd.reversalAtMost τ K
+        (Kodd.OrderedReport.curvatureDiffs self.initialGain self.focal)
+  Kodd.OrderedReport.CriticalNormalForm.mem_focal : self.focal ∈ D.stars
+  Kodd.OrderedReport.CriticalNormalForm.knots_eq : self.focal.knots = self.first :: self.second :: self.tail
+  Kodd.OrderedReport.CriticalNormalForm.depth_eq : self.focal.knots.length = K + 2
+  Kodd.OrderedReport.CriticalNormalForm.queries_eq : self.focal.queryCount = self.focal.knots.length
+  Kodd.OrderedReport.CriticalNormalForm.outside_count : D.queryCount - self.focal.queryCount = (K + 3) / 2
+  Kodd.OrderedReport.CriticalNormalForm.head : Fin n
+  Kodd.OrderedReport.CriticalNormalForm.head_choice : self.head = self.first.rep ∨ self.head = self.focal.target
+  Kodd.OrderedReport.CriticalNormalForm.sources_eq : Kodd.outsideSources D.toData self.focal.toStar =
+      insert self.head (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther self.tail)).toFinset
+  Kodd.OrderedReport.CriticalNormalForm.source_rows_nodup : (Kodd.outsideSourceRows D.toData self.focal.toStar).Nodup
+  Kodd.OrderedReport.CriticalNormalForm.even_targets : Kodd.OrderedReport.evenSourceSet self.second self.tail ⊆
+      Kodd.OrderedReport.activeTargetSet D self.focal
+  Kodd.OrderedReport.CriticalNormalForm.even_case : K % 2 = 0 →
+      Kodd.OrderedReport.activeTargetSet D self.focal = Kodd.OrderedReport.evenSourceSet self.second self.tail ∧
+        ∀ u ∈ Kodd.OrderedReport.activeOutside D self.focal, u.queryCount = 1
+  Kodd.OrderedReport.CriticalNormalForm.odd_case : K % 2 = 1 →
+      ((∃ e ∉ Kodd.OrderedReport.evenSourceSet self.second self.tail,
+            e ≠ self.focal.target ∧
+              Kodd.OrderedReport.activeTargetSet D self.focal =
+                insert e (Kodd.OrderedReport.evenSourceSet self.second self.tail)) ∧
+          ∀ u ∈ Kodd.OrderedReport.activeOutside D self.focal, u.queryCount = 1) ∨
+        Kodd.OrderedReport.activeTargetSet D self.focal = Kodd.OrderedReport.evenSourceSet self.second self.tail ∧
+          ∃ u ∈ Kodd.OrderedReport.activeOutside D self.focal,
+            u.queryCount = 2 ∧ ∀ v ∈ Kodd.OrderedReport.activeOutside D self.focal, v ≠ u → v.queryCount = 1
+  Kodd.OrderedReport.CriticalNormalForm.outside_depth_two : ∀ u ∈ D.stars, u ≠ self.focal → u.knots.length ≤ 2
+constructor:
+  Kodd.OrderedReport.CriticalNormalForm.mk.{u_1} {F : Type u_1} [Field F] [LinearOrder F] {n : ℕ}
+    {D : Kodd.OrderedReport.Dataset n F} {τ : Kodd.Ori} {K : ℕ} (focal : Kodd.OrderedReport.StarSpec n F)
+    (first second : Kodd.OrderedReport.KnotClass n F) (tail : List (Kodd.OrderedReport.KnotClass n F))
+    (initialGain : Fin n → F) (initial_base : Kodd.OrderedReport.BaseFeasible D initialGain)
+    (initial_shape : ∀ u ∈ D.stars, Kodd.reversalAtMost τ (K + 1) (Kodd.OrderedReport.curvatureDiffs initialGain u))
+    (focal_bad : ¬Kodd.reversalAtMost τ K (Kodd.OrderedReport.curvatureDiffs initialGain focal))
+    (mem_focal : focal ∈ D.stars) (knots_eq : focal.knots = first :: second :: tail)
+    (depth_eq : focal.knots.length = K + 2) (queries_eq : focal.queryCount = focal.knots.length)
+    (outside_count : D.queryCount - focal.queryCount = (K + 3) / 2) (head : Fin n)
+    (head_choice : head = first.rep ∨ head = focal.target)
+    (sources_eq :
+      Kodd.outsideSources D.toData focal.toStar =
+        insert head (List.map Kodd.OrderedReport.KnotClass.rep (Kodd.everyOther tail)).toFinset)
+    (source_rows_nodup : (Kodd.outsideSourceRows D.toData focal.toStar).Nodup)
+    (even_targets : Kodd.OrderedReport.evenSourceSet second tail ⊆ Kodd.OrderedReport.activeTargetSet D focal)
+    (even_case :
+      K % 2 = 0 →
+        Kodd.OrderedReport.activeTargetSet D focal = Kodd.OrderedReport.evenSourceSet second tail ∧
+          ∀ u ∈ Kodd.OrderedReport.activeOutside D focal, u.queryCount = 1)
+    (odd_case :
+      K % 2 = 1 →
+        ((∃ e ∉ Kodd.OrderedReport.evenSourceSet second tail,
+              e ≠ focal.target ∧
+                Kodd.OrderedReport.activeTargetSet D focal = insert e (Kodd.OrderedReport.evenSourceSet second tail)) ∧
+            ∀ u ∈ Kodd.OrderedReport.activeOutside D focal, u.queryCount = 1) ∨
+          Kodd.OrderedReport.activeTargetSet D focal = Kodd.OrderedReport.evenSourceSet second tail ∧
+            ∃ u ∈ Kodd.OrderedReport.activeOutside D focal,
+              u.queryCount = 2 ∧ ∀ v ∈ Kodd.OrderedReport.activeOutside D focal, v ≠ u → v.queryCount = 1)
+    (outside_depth_two : ∀ u ∈ D.stars, u ≠ focal → u.knots.length ≤ 2) : Kodd.OrderedReport.CriticalNormalForm D τ K
+def MSS.Singleton.policy : Bool → Kodd.Ori → Prop :=
+fun b τ => b = true ∨ τ = Kodd.Ori.plus
+def MSS.Singleton.admissible.{u_1} : {n : ℕ} →
+  {F : Type u_1} → [inst : Field F] → [inst_1 : LinearOrder F] → Bool → Kodd.OrderedReport.Dataset n F → ℕ → Prop :=
+fun {n} {F} [Field F] [LinearOrder F] common D k =>
+  if common = true then D.CommonFits k else D.FixedFits Kodd.Ori.plus k
+def MSS.Singleton.price : Bool → ℕ → ℕ :=
+fun common k => k + 2 + (k + 3) / 2 + if common = true then 1 else 0
+def MSS.Singleton.costs.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → Bool → ℕ → Set ℕ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] b K =>
+  {q | ∃ D, D.queryCount = q ∧ MSS.Singleton.separates b D K}
+def MSS.Singleton.leastQuestions : Set ℕ → ℕ∞ :=
+fun s => sInf ((fun q => ↑q) '' s)
+def MSS.Singleton.M.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → ℕ → Kodd.Ori → ℕ∞ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] K τ =>
+  MSS.Singleton.leastQuestions {q | ∃ D, D.queryCount = q ∧ D.FixedFits τ (K + 1) ∧ ¬D.FixedFits τ K}
+def MSS.Singleton.E.{u_2} : ℕ →
+  (F : Type u_2) → [inst : Field F] → [inst_1 : LinearOrder F] → [IsStrictOrderedRing F] → ℕ → ℕ∞ :=
+fun n F [Field F] [LinearOrder F] [IsStrictOrderedRing F] K =>
+  MSS.Singleton.leastQuestions (MSS.Singleton.costs n F true K)
+def MSS.Singleton.BoxOn : {n : ℕ} → Bool → ℕ → Finset (Kodd.CompensationArc n) → Prop :=
+fun {n} b K E =>
+  ∃ l u α,
+    IsOpen (Kodd.OpenDesign.thresholdBox l u) ∧
+      (Kodd.OpenDesign.thresholdBox l u).Nonempty ∧
+        (∀ (i : Fin n), 0 < α i) ∧
+          ∀ a ∈ Kodd.OpenDesign.thresholdBox l u,
+            ∃ (ha : ∀ e ∈ E, 0 < MSS.Singleton.readThreshold E a e),
+              Kodd.fixedAt (Kodd.singletonData E (MSS.Singleton.readThreshold E a) ha) Kodd.Ori.plus (K + 1) α ∧
+                IsLeast (MSS.Singleton.localOrders E (MSS.Singleton.readThreshold E a) ha (MSS.Singleton.policy b))
+                    (K + 1) ∧
+                  IsLeast (MSS.Singleton.fullOrders E (MSS.Singleton.readThreshold E a) (MSS.Singleton.policy b)) 1
+def MSS.Singleton.openCosts : ℕ → ℕ → Bool → Set ℕ :=
+fun n K b => {q | ∃ E, E.card = q ∧ MSS.Singleton.BoxOn b K E}
+def MSS.Singleton.bound : ℕ → ℕ → Bool → ℕ :=
+fun n q b => min (n - 3) (if b = true then (2 * q + 1) / 3 - 3 else 2 * q / 3 - 2)
+BEGIN EXPLICIT TYPES
+Signature Kodd.OrderedReport.fixed_lower
+∀ {n : Nat} {F : Type u_1} [inst : Field.{u_1} F] [inst_1 : LinearOrder.{u_1} F]
+  [@IsStrictOrderedRing.{u_1} F
+      (@DivisionSemiring.toSemiring.{u_1} F (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))
+      (@SemilatticeInf.toPartialOrder.{u_1} F
+        (@Lattice.toSemilatticeInf.{u_1} F
+          (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))]
+  (D :
+    @Kodd.OrderedReport.Dataset.{u_1} n F
+      (@MulZeroClass.toZero.{u_1} F
+        (@instMulZeroClassOfSemiring.{u_1} F
+          (@DivisionSemiring.toSemiring.{u_1} F
+            (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))))
+      (@Preorder.toLT.{u_1} F
+        (@PartialOrder.toPreorder.{u_1} F
+          (@SemilatticeInf.toPartialOrder.{u_1} F
+            (@Lattice.toSemilatticeInf.{u_1} F
+              (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1)))))))
+  (τ : Kodd.Ori) (K : Nat),
+  @Kodd.OrderedReport.Dataset.FixedFits.{u_1} n F inst inst_1 D τ
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+    Not (@Kodd.OrderedReport.Dataset.FixedFits.{u_1} n F inst inst_1 D τ K) →
+      @LE.le.{0} Nat instLENat (Kodd.OrderedReport.fixedBudget K)
+        (@Kodd.OrderedReport.Dataset.queryCount.{u_1} n F inst inst_1 D)
+Signature Kodd.OrderedReport.path_common_lower
+∀ {F : Type u_1} [inst : Field.{u_1} F] [inst_1 : LinearOrder.{u_1} F]
+  [@IsStrictOrderedRing.{u_1} F
+      (@DivisionSemiring.toSemiring.{u_1} F (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))
+      (@SemilatticeInf.toPartialOrder.{u_1} F
+        (@Lattice.toSemilatticeInf.{u_1} F
+          (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))]
+  {n : Nat}
+  (D :
+    @Kodd.OrderedReport.Dataset.{u_1} n F
+      (@MulZeroClass.toZero.{u_1} F
+        (@instMulZeroClassOfSemiring.{u_1} F
+          (@DivisionSemiring.toSemiring.{u_1} F
+            (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))))
+      (@Preorder.toLT.{u_1} F
+        (@PartialOrder.toPreorder.{u_1} F
+          (@SemilatticeInf.toPartialOrder.{u_1} F
+            (@Lattice.toSemilatticeInf.{u_1} F
+              (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1)))))))
+  (K : Nat),
+  @LE.le.{0} Nat instLENat (@Kodd.OrderedReport.Dataset.queryCount.{u_1} n F inst inst_1 D)
+      (Kodd.OrderedReport.fixedBudget K) →
+    @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+      @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D K
+Signature MSS.ThreeEdges.unconditional
+∀ {n : Nat} {F : Type u_1} [inst : Field.{u_1} F] [inst_1 : LinearOrder.{u_1} F]
+  [@IsStrictOrderedRing.{u_1} F
+      (@DivisionSemiring.toSemiring.{u_1} F (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))
+      (@SemilatticeInf.toPartialOrder.{u_1} F
+        (@Lattice.toSemilatticeInf.{u_1} F
+          (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))]
+  (D :
+    @Kodd.OrderedReport.Dataset.{u_1} n F
+      (@MulZeroClass.toZero.{u_1} F
+        (@instMulZeroClassOfSemiring.{u_1} F
+          (@DivisionSemiring.toSemiring.{u_1} F
+            (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))))
+      (@Preorder.toLT.{u_1} F
+        (@PartialOrder.toPreorder.{u_1} F
+          (@SemilatticeInf.toPartialOrder.{u_1} F
+            (@Lattice.toSemilatticeInf.{u_1} F
+              (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))))),
+  @LE.le.{0} Nat instLENat (@Kodd.OrderedReport.Dataset.queryCount.{u_1} n F inst inst_1 D)
+      (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) →
+    @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D
+      (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+Signature MSS.Singleton.rawPointwise
+∀ {n : Nat} {F : Type u_1} [inst : Field.{u_1} F] [inst_1 : LinearOrder.{u_1} F]
+  [@IsStrictOrderedRing.{u_1} F
+      (@DivisionSemiring.toSemiring.{u_1} F (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))
+      (@SemilatticeInf.toPartialOrder.{u_1} F
+        (@Lattice.toSemilatticeInf.{u_1} F
+          (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))]
+  {ι : Type u_2} [inst_3 : Fintype.{u_2} ι] (S : Kodd.OrderedReport.Support.{u_2} n ι) (a : ι → F)
+  (h :
+    ∀ (i : ι),
+      @LT.lt.{u_1} F
+        (@Preorder.toLT.{u_1} F
+          (@PartialOrder.toPreorder.{u_1} F
+            (@SemilatticeInf.toPartialOrder.{u_1} F
+              (@Lattice.toSemilatticeInf.{u_1} F
+                (@DistribLattice.toLattice.{u_1} F (@instDistribLatticeOfLinearOrder.{u_1} F inst_1))))))
+        (@OfNat.ofNat.{u_1} F (nat_lit 0)
+          (@Zero.toOfNat0.{u_1} F
+            (@MulZeroClass.toZero.{u_1} F
+              (@instMulZeroClassOfSemiring.{u_1} F
+                (@DivisionSemiring.toSemiring.{u_1} F
+                  (@Semifield.toDivisionSemiring.{u_1} F (@Field.toSemifield.{u_1} F inst)))))))
+        (a i))
+  (K : Nat),
+  have D := @Kodd.OrderedReport.Support.normalize.{u_2, u_1} n ι inst_3 F inst inst_1 S a h;
+  And
+    (∀ (τ : Kodd.Ori),
+      @Kodd.OrderedReport.Dataset.FixedFits.{u_1} n F inst inst_1 D τ
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+            (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+        Not (@Kodd.OrderedReport.Dataset.FixedFits.{u_1} n F inst inst_1 D τ K) →
+          And
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              n)
+            (@LE.le.{0} Nat instLENat
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+                (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                    (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+                  (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+              (@Fintype.card.{u_2} ι inst_3)))
+    (And
+      (@LE.le.{0} Nat instLENat (@Fintype.card.{u_2} ι inst_3)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+            (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+              (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))) →
+        @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) →
+          @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D K)
+      (@LE.le.{0} Nat instLENat (@Fintype.card.{u_2} ι inst_3)
+          (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) →
+        @Kodd.OrderedReport.Dataset.CommonFits.{u_1} n F inst inst_1 D
+          (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+Signature MSS.Singleton.realBudgets
+∀ {n K : Nat},
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n →
+    have b :=
+      @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))));
+    And
+      (@Eq.{1} ENat
+        (@MSS.Singleton.M.{0} n Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing K Kodd.Ori.plus)
+        (@Nat.cast.{0} ENat ENat.instNatCast b))
+      (And
+        (@LE.le.{0} ENat instLEENat (@Nat.cast.{0} ENat ENat.instNatCast b)
+          (@MSS.Singleton.M.{0} n Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing K Kodd.Ori.minus))
+        (And
+          (@Eq.{1} ENat (@MSS.Singleton.E.{0} n Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing K)
+            (@Nat.cast.{0} ENat ENat.instNatCast
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) b
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+          (And
+            (@Eq.{1} ENat (MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K Bool.false))
+              (@Nat.cast.{0} ENat ENat.instNatCast b))
+            (@Eq.{1} ENat (MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K Bool.true))
+              (@Nat.cast.{0} ENat ENat.instNatCast
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) b
+                  (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))))
+Signature MSS.Singleton.subfieldBudgets
+∀ {n K : Nat} (B : @Subfield.{0} Real Real.instDivisionRing),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n →
+    have b :=
+      @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+        (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+        (@HDiv.hDiv.{0, 0, 0} Nat Nat Nat (@instHDiv.{0} Nat Nat.instDiv)
+          (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+            (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))));
+    And
+      (@Eq.{1} ENat
+        (@MSS.Singleton.M.{0} n (↥B) (@Subfield.toField.{0} Real Real.instField B)
+          (@Subtype.instLinearOrder.{0} Real Real.linearOrder fun x =>
+            @Membership.mem.{0, 0} Real (@Subfield.{0} Real Real.instDivisionRing)
+              (@SetLike.instMembership.{0, 0} (@Subfield.{0} Real Real.instDivisionRing) Real
+                (@Subfield.instSetLike.{0} Real Real.instDivisionRing))
+              B x)
+          (@Subfield.toIsStrictOrderedRing.{0} Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing B) K
+          Kodd.Ori.plus)
+        (@Nat.cast.{0} ENat ENat.instNatCast b))
+      (And
+        (@LE.le.{0} ENat instLEENat (@Nat.cast.{0} ENat ENat.instNatCast b)
+          (@MSS.Singleton.M.{0} n (↥B) (@Subfield.toField.{0} Real Real.instField B)
+            (@Subtype.instLinearOrder.{0} Real Real.linearOrder fun x =>
+              @Membership.mem.{0, 0} Real (@Subfield.{0} Real Real.instDivisionRing)
+                (@SetLike.instMembership.{0, 0} (@Subfield.{0} Real Real.instDivisionRing) Real
+                  (@Subfield.instSetLike.{0} Real Real.instDivisionRing))
+                B x)
+            (@Subfield.toIsStrictOrderedRing.{0} Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing B) K
+            Kodd.Ori.minus))
+        (@Eq.{1} ENat
+          (@MSS.Singleton.E.{0} n (↥B) (@Subfield.toField.{0} Real Real.instField B)
+            (@Subtype.instLinearOrder.{0} Real Real.linearOrder fun x =>
+              @Membership.mem.{0, 0} Real (@Subfield.{0} Real Real.instDivisionRing)
+                (@SetLike.instMembership.{0, 0} (@Subfield.{0} Real Real.instDivisionRing) Real
+                  (@Subfield.instSetLike.{0} Real Real.instDivisionRing))
+                B x)
+            (@Subfield.toIsStrictOrderedRing.{0} Real Real.instField Real.linearOrder Real.instIsStrictOrderedRing B) K)
+          (@Nat.cast.{0} ENat ENat.instNatCast
+            (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) b
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+Signature MSS.Singleton.lowDimension
+∀ {n K : Nat} (F : Type u_2) [inst : Field.{u_2} F] [inst_1 : LinearOrder.{u_2} F]
+  [inst_2 :
+    @IsStrictOrderedRing.{u_2} F
+      (@DivisionSemiring.toSemiring.{u_2} F (@Semifield.toDivisionSemiring.{u_2} F (@Field.toSemifield.{u_2} F inst)))
+      (@SemilatticeInf.toPartialOrder.{u_2} F
+        (@Lattice.toSemilatticeInf.{u_2} F
+          (@DistribLattice.toLattice.{u_2} F (@instDistribLatticeOfLinearOrder.{u_2} F inst_1))))],
+  @LE.le.{0} Nat instLENat n
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))) →
+    And
+      (∀ (τ : Kodd.Ori),
+        @Eq.{1} ENat (@MSS.Singleton.M.{u_2} n F inst inst_1 inst_2 K τ) (@Top.top.{0} ENat instTopENat))
+      (And (@Eq.{1} ENat (@MSS.Singleton.E.{u_2} n F inst inst_1 inst_2 K) (@Top.top.{0} ENat instTopENat))
+        (∀ (c : Bool),
+          @Eq.{1} ENat (MSS.Singleton.leastQuestions (MSS.Singleton.openCosts n K c)) (@Top.top.{0} ENat instTopENat)))
+Signature MSS.Singleton.physicalMinimum
+∀ {n K : Nat} (b : Bool),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n →
+    And (@IsLeast.{0} Nat instLENat (MSS.Singleton.physicalCosts n K b) (MSS.Singleton.price b K))
+      (@IsLeast.{0} Nat instLENat (MSS.Singleton.openCosts n K b) (MSS.Singleton.price b K))
+Signature MSS.Singleton.physicalBox
+∀ {n K : Nat} (b : Bool),
+  @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n →
+    ∃ E,
+      And (@Eq.{1} Nat (@Finset.card.{0} (Kodd.CompensationArc n) E) (MSS.Singleton.price b K))
+        (@MSS.Singleton.BoxOn n b K E)
+Signature MSS.Singleton.fixedCompletion
+∀ {n : Nat} {E : Finset.{0} (Kodd.CompensationArc n)} {a : Kodd.CompensationArc n → Real}
+  {ha :
+    ∀ (e : Kodd.CompensationArc n),
+      @Membership.mem.{0, 0} (Kodd.CompensationArc n) (Finset.{0} (Kodd.CompensationArc n))
+          (@SetLike.instMembership.{0, 0} (Finset.{0} (Kodd.CompensationArc n)) (Kodd.CompensationArc n)
+            (@Finset.instSetLike.{0} (Kodd.CompensationArc n)))
+          E e →
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (a e)}
+  {d : Nat} (τ : Kodd.Ori),
+  @IsLeast.{0} Nat instLENat (@Set.ofPred.{0} Nat fun k => @Kodd.singletonFeasible n E a ha τ k) d →
+    @IsLeast.{0} Nat instLENat (@Set.ofPred.{0} Nat fun k => @Kodd.projectsComplete n E a τ k)
+      (@Min.min.{0} Nat instMinNat d (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+Signature MSS.Tables.Conflict.essential
+∀ (P : Kodd.Ori → Prop),
+  P Kodd.Ori.plus →
+    And
+      (@Eq.{1} (Set.{0} Nat)
+        (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+          (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) MSS.Tables.Conflict.short)
+          MSS.Tables.Conflict.price
+          (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+            MSS.Tables.Conflict.short MSS.Tables.Conflict.price MSS.Tables.Conflict.shortOrdered)
+          P)
+        (@EmptyCollection.emptyCollection.{0} (Set.{0} Nat) (@Set.instEmptyCollection.{0} Nat)))
+      (And
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.fullOrders (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              MSS.Tables.Conflict.short)
+            MSS.Tables.Conflict.price P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              MSS.Tables.Conflict.whole)
+            MSS.Tables.Conflict.price
+            (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              MSS.Tables.Conflict.whole MSS.Tables.Conflict.price MSS.Tables.Conflict.wholeOrdered)
+            P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+Signature MSS.Tables.Six.minima
+∀ (P : Kodd.Ori → Prop),
+  P Kodd.Ori.plus →
+    And
+      (@IsLeast.{0} Nat instLENat
+        (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+          (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short)
+          MSS.Tables.Six.price
+          (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            MSS.Tables.Six.short MSS.Tables.Six.price MSS.Tables.Six.shortOrdered)
+          P)
+        (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))
+      (And
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole)
+            MSS.Tables.Six.price
+            (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+              MSS.Tables.Six.whole MSS.Tables.Six.price MSS.Tables.Six.wholeOrdered)
+            P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.fullOrders (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short)
+            MSS.Tables.Six.price P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+Signature MSS.Tables.Nine.minima
+∀ (P : Kodd.Ori → Prop),
+  P Kodd.Ori.plus →
+    And
+      (@IsLeast.{0} Nat instLENat
+        (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short)
+          MSS.Tables.Nine.price
+          (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+            MSS.Tables.Nine.short MSS.Tables.Nine.price MSS.Tables.Nine.shortOrdered)
+          P)
+        (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (And
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.localOrders (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.whole)
+            MSS.Tables.Nine.price
+            (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+              MSS.Tables.Nine.whole MSS.Tables.Nine.price MSS.Tables.Nine.wholeOrdered)
+            P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+        (@IsLeast.{0} Nat instLENat
+          (@MSS.Singleton.fullOrders (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+            (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short)
+            MSS.Tables.Nine.price P)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+Signature Kodd.OpenDesign.common_open_attainment
+∀ {n K : Nat}
+  (hn :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n),
+  ∃ l u α,
+    And
+      (@IsOpen.{0} (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+        (@Pi.topologicalSpace.{0, 0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) (fun a => Real)
+          fun i =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@Kodd.OpenDesign.thresholdBox.{0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) l u))
+      (And
+        (@Set.Nonempty.{0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) → Real)
+          (@Kodd.OpenDesign.thresholdBox.{0}
+            (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) l u))
+        (@Kodd.OpenDesign.UniformCommon.{0} n
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+          (@instFintypeSum.{0, 0}
+            (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (Kodd.OpenDesign.outsideCount
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+            (Fin.fintype
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (Fin.fintype
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (Kodd.OpenDesign.outsideCount
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+          (@Kodd.OpenDesign.optSupport n K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) hn
+            (@of_decide_eq_true
+              (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (Nat.decLe (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@id.{0}
+                (@Eq.{1} Bool
+                  (@Decidable.decide
+                    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (Nat.decLe (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  Bool.true)
+                (@Eq.refl.{1} Bool Bool.true))))
+          K
+          (@Kodd.OpenDesign.thresholdBox.{0}
+            (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))) l u)
+          α))
+Signature Kodd.OpenDesign.fixed_open_attainment
+∀ {n K : Nat}
+  (hn :
+    @LE.le.{0} Nat instLENat
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+        (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))))
+      n),
+  ∃ l u α,
+    And
+      (@IsOpen.{0} (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) → Real)
+        (@Pi.topologicalSpace.{0, 0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) (fun a => Real)
+          fun i =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@Kodd.OpenDesign.thresholdBox.{0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) l u))
+      (And
+        (@Set.Nonempty.{0}
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) → Real)
+          (@Kodd.OpenDesign.thresholdBox.{0}
+            (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) l u))
+        (@Kodd.OpenDesign.UniformFixed.{0} n
+          (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))
+          (@instFintypeSum.{0, 0}
+            (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (Fin
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (Kodd.OpenDesign.outsideCount
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))
+            (Fin.fintype
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+            (Fin.fintype
+              (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat)
+                (Kodd.OpenDesign.outsideCount
+                  (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) K
+                    (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))
+                (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))))))
+          (@Kodd.OpenDesign.optSupport n K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) hn
+            (@of_decide_eq_true
+              (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (Nat.decLe (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+              (@id.{0}
+                (@Eq.{1} Bool
+                  (@Decidable.decide
+                    (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (Nat.decLe (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                  Bool.true)
+                (@Eq.refl.{1} Bool Bool.true))))
+          K
+          (@Kodd.OpenDesign.thresholdBox.{0}
+            (Kodd.OpenDesign.OptSlots K (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))) l u)
+          α))
+Signature MSS.Tables.Conflict.impossible
+∀ (τ : Kodd.Ori) (k : Nat),
+  Not
+    (@Kodd.singletonFeasible (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) MSS.Tables.Conflict.short)
+      MSS.Tables.Conflict.price
+      (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+        MSS.Tables.Conflict.short MSS.Tables.Conflict.price MSS.Tables.Conflict.shortOrdered)
+      τ k)
+Signature MSS.Tables.Conflict.wholeFit
+@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+  (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+    (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3))) MSS.Tables.Conflict.whole)
+    MSS.Tables.Conflict.price
+    (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+      MSS.Tables.Conflict.whole MSS.Tables.Conflict.price MSS.Tables.Conflict.wholeOrdered))
+  Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) MSS.Tables.Conflict.revised
+Signature MSS.Tables.Nine.lower
+∀ (τ : Kodd.Ori) (k : Nat) (x : Kodd.Row.{0} (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) Real),
+  @Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short)
+        MSS.Tables.Nine.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          MSS.Tables.Nine.short MSS.Tables.Nine.price MSS.Tables.Nine.shortOrdered))
+      τ k x →
+    And (@Eq.{1} Kodd.Ori τ Kodd.Ori.plus)
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) k)
+Signature MSS.Tables.Nine.preserves
+And
+  (@Eq.{1} Nat
+    (@Finset.card.{0} (Kodd.CompensationArc (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))))
+      (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.whole))
+    (@OfNat.ofNat.{0} Nat (nat_lit 30) (instOfNatNat (nat_lit 30))))
+  (@HasSubset.Subset.{0}
+    (List.{0} (Kodd.Observation.{0} (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) Real))
+    (@List.instHasSubset.{0} (Kodd.Observation.{0} (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) Real))
+    (@Kodd.observations.{0} (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) Real
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short)
+        MSS.Tables.Nine.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          MSS.Tables.Nine.short MSS.Tables.Nine.price MSS.Tables.Nine.shortOrdered)))
+    (@Kodd.observations.{0} (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) Real
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.whole)
+        MSS.Tables.Nine.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+          MSS.Tables.Nine.whole MSS.Tables.Nine.price MSS.Tables.Nine.wholeOrdered))))
+Signature MSS.Tables.Nine.shortFit
+@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+  (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+    (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short)
+    MSS.Tables.Nine.price
+    (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.short
+      MSS.Tables.Nine.price MSS.Tables.Nine.shortOrdered))
+  Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Nine.original
+Signature MSS.Tables.Nine.wholeFit
+@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+  (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+    (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.whole)
+    MSS.Tables.Nine.price
+    (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) MSS.Tables.Nine.whole
+      MSS.Tables.Nine.price MSS.Tables.Nine.wholeOrdered))
+  Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) MSS.Tables.Nine.revised
+Signature MSS.Tables.Ordered.columns
+∀ {n : Nat} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → Real} (h : @MSS.Tables.Ordered n C a)
+  (τ : Kodd.Ori) (k : Nat) (x : Kodd.Row.{0} n Real),
+  Iff
+    (@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder n
+      (@Kodd.singletonData n (@MSS.Tables.support n C) a (@MSS.Tables.Ordered.positive n C a h)) τ k x)
+    (And
+      (∀ (i : Fin n),
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (x i))
+      (∀ (j : Fin n), @MSS.Tables.ColumnTest n C a τ k x j))
+Signature MSS.Tables.Six.lower
+∀ (τ : Kodd.Ori) (k : Nat) (x : Kodd.Row.{0} (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) Real),
+  @Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short)
+        MSS.Tables.Six.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short
+          MSS.Tables.Six.price MSS.Tables.Six.shortOrdered))
+      τ k x →
+    And (@Eq.{1} Kodd.Ori τ Kodd.Ori.plus)
+      (@LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) k)
+Signature MSS.Tables.Six.preserves
+And
+  (@Eq.{1} Nat
+    (@Finset.card.{0} (Kodd.CompensationArc (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+      (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole))
+    (@OfNat.ofNat.{0} Nat (nat_lit 12) (instOfNatNat (nat_lit 12))))
+  (@HasSubset.Subset.{0}
+    (List.{0} (Kodd.Observation.{0} (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) Real))
+    (@List.instHasSubset.{0} (Kodd.Observation.{0} (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) Real))
+    (@Kodd.observations.{0} (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) Real
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short)
+        MSS.Tables.Six.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short
+          MSS.Tables.Six.price MSS.Tables.Six.shortOrdered)))
+    (@Kodd.observations.{0} (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) Real
+      (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole)
+        MSS.Tables.Six.price
+        (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole
+          MSS.Tables.Six.price MSS.Tables.Six.wholeOrdered))))
+Signature MSS.Tables.Six.shortFit
+@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short)
+    MSS.Tables.Six.price
+    (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.short
+      MSS.Tables.Six.price MSS.Tables.Six.shortOrdered))
+  Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) MSS.Tables.Six.original
+Signature MSS.Tables.Six.wholeFit
+@Kodd.fixedAt.{0} Real Real.instField Real.linearOrder (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+  (@Kodd.singletonData (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+    (@MSS.Tables.support (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole)
+    MSS.Tables.Six.price
+    (@MSS.Tables.Ordered.positive (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) MSS.Tables.Six.whole
+      MSS.Tables.Six.price MSS.Tables.Six.wholeOrdered))
+  Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) MSS.Tables.Six.revised
+Signature MSS.Tables.exactCompletion
+∀ {n : Nat} {C : MSS.Tables.Columns n} {a : Kodd.CompensationArc n → Real} {G : MSS.Tables.Columns n}
+  (h : @MSS.Tables.Ordered n C a) (g : @MSS.Tables.Ordered n G a),
+  @Eq.{1} (Finset.{0} (Kodd.CompensationArc n)) (@MSS.Tables.support n G)
+      (@Finset.univ.{0} (Kodd.CompensationArc n)
+        (@Subtype.fintype.{0} (Prod.{0, 0} (Fin n) (Fin n))
+          (fun e => @Ne.{1} (Fin n) (@Prod.fst.{0, 0} (Fin n) (Fin n) e) (@Prod.snd.{0, 0} (Fin n) (Fin n) e))
+          (fun a =>
+            @instDecidableNot
+              (@Eq.{1} (Fin n) (@Prod.fst.{0, 0} (Fin n) (Fin n) a) (@Prod.snd.{0, 0} (Fin n) (Fin n) a))
+              (instDecidableEqFin n (@Prod.fst.{0, 0} (Fin n) (Fin n) a) (@Prod.snd.{0, 0} (Fin n) (Fin n) a)))
+          (@instFintypeProd.{0, 0} (Fin n) (Fin n) (Fin.fintype n) (Fin.fintype n)))) →
+    ∀ (P : Kodd.Ori → Prop),
+      P Kodd.Ori.plus →
+        ∀ {d : Nat},
+          @LT.lt.{0} Nat instLTNat (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) d →
+            @IsLeast.{0} Nat instLENat
+                (@MSS.Singleton.localOrders n (@MSS.Tables.support n C) a (@MSS.Tables.Ordered.positive n C a h) P) d →
+              ∀ {x : Kodd.Row.{0} n Real},
+                @Kodd.fixedAt.{0} Real Real.instField Real.linearOrder n
+                    (@Kodd.singletonData n (@MSS.Tables.support n G) a (@MSS.Tables.Ordered.positive n G a g))
+                    Kodd.Ori.plus (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) x →
+                  And
+                    (@IsLeast.{0} Nat instLENat
+                      (@MSS.Singleton.localOrders n (@MSS.Tables.support n G) a (@MSS.Tables.Ordered.positive n G a g)
+                        P)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+                    (@IsLeast.{0} Nat instLENat (@MSS.Singleton.fullOrders n (@MSS.Tables.support n C) a P)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))
+END EXPLICIT TYPES
+Module Kodd.Sign checked 47 theorem constants
+Module Kodd.Matrix checked 104 theorem constants
+Module Kodd.LinearCells checked 14 theorem constants
+Module Kodd.Closure checked 6 theorem constants
+Module Kodd.Rationality checked 21 theorem constants
+Module Kodd.CastData checked 22 theorem constants
+Module Kodd.Interpolation checked 17 theorem constants
+Module Kodd.Saturation checked 20 theorem constants
+Module Kodd.DictionaryDimension checked 15 theorem constants
+Module Kodd.Utility checked 14 theorem constants
+Module Kodd.Bundles checked 26 theorem constants
+Module Kodd.DictionaryCounting checked 15 theorem constants
+Module Kodd.OrderedGains checked 2 theorem constants
+Module Kodd.OrderedReport checked 36 theorem constants
+Module Kodd.BehaviorGaps checked 24 theorem constants
+Module Kodd.BehaviorLevels checked 30 theorem constants
+Module Kodd.BehaviorSaturation checked 20 theorem constants
+Module Kodd.FinitePartition checked 1 theorem constants
+Module Kodd.BundleNormalization checked 17 theorem constants
+Module Kodd.BundleRepresentation checked 6 theorem constants
+Module Kodd.BehaviorReports checked 21 theorem constants
+Module Kodd.OrderedSupport checked 39 theorem constants
+Module Kodd.OrderedSupportCast checked 17 theorem constants
+Module Kodd.BehaviorSubdivision checked 23 theorem constants
+Module Kodd.BehaviorCompletion checked 15 theorem constants
+Module Kodd.ZeroBudget checked 16 theorem constants
+Module JetLegacy.FinitePrecision checked 16 theorem constants
+Module JetLegacy.LocalGeometry checked 3 theorem constants
+Module JetLegacy.WeakInterpolation checked 30 theorem constants
+Module JetLegacy.Examples checked 20 theorem constants
+Module JetLegacy.EndpointEquivalence checked 9 theorem constants
+Module Kodd.BehaviorZero checked 21 theorem constants
+Module Kodd.BehaviorStarGrids checked 13 theorem constants
+Module Kodd.OrderedSupportGrid checked 4 theorem constants
+Module Kodd.OpenDesignSupport checked 87 theorem constants
+Module Kodd.BehaviorSmallSupports checked 11 theorem constants
+Module Kodd.BehaviorBudgetWitnesses checked 16 theorem constants
+Module Kodd.RestructuredOpenSam checked 22 theorem constants
+Module Kodd.ReversalGeometry checked 14 theorem constants
+Module Kodd.Smoothing checked 18 theorem constants
+Module Kodd.AffineBoundary checked 5 theorem constants
+Module Kodd.PatternCounting checked 35 theorem constants
+Module Kodd.SharpSigns checked 27 theorem constants
+Module Kodd.AlternatingOrder checked 3 theorem constants
+Module Kodd.AlternatingClosed checked 19 theorem constants
+Module Kodd.ZeroHead checked 4 theorem constants
+Module Kodd.SourceUpdate checked 5 theorem constants
+Module Kodd.ChordUpdate checked 10 theorem constants
+Module Kodd.AffineData checked 5 theorem constants
+Module Kodd.TerminalUpdate checked 5 theorem constants
+Module Kodd.SharpSmoothing checked 10 theorem constants
+Module Kodd.TerminalEarlyExit checked 2 theorem constants
+Module Kodd.RestructuredCapacity checked 21 theorem constants
+Module Kodd.RestructuredAttainmentArithmetic checked 18 theorem constants
+Module Kodd.RestructuredAttainmentExclusion checked 38 theorem constants
+Module Kodd.RestructuredOpenGaps checked 20 theorem constants
+Module Kodd.OpenDesignHeights checked 41 theorem constants
+Module Kodd.OpenDesignBox checked 37 theorem constants
+Module Kodd.OpenDesignGrid checked 22 theorem constants
+Module Kodd.OpenDesignFit checked 56 theorem constants
+Module Kodd.OpenAttainment checked 16 theorem constants
+Module MSSLift checked 37 theorem constants
+Module Kodd.OrderedCompressionSlopes checked 36 theorem constants
+Module Kodd.OrderedCompression checked 50 theorem constants
+Module Kodd.OrderedEndpointCount checked 48 theorem constants
+Module Kodd.OrderedLower checked 30 theorem constants
+Module Kodd.OrderedZeroLower checked 21 theorem constants
+Module Kodd.SourceForcing checked 3 theorem constants
+Module Kodd.HeadUpdate checked 7 theorem constants
+Module Kodd.SourceLists checked 15 theorem constants
+Module Kodd.OrderedSourceForcing checked 21 theorem constants
+Module Kodd.SourceSlotCounting checked 17 theorem constants
+Module Kodd.OrderedSourceSlots checked 8 theorem constants
+Module Kodd.OrderedUntouched checked 10 theorem constants
+Module Kodd.FiniteWeight checked 6 theorem constants
+Module Kodd.OrderedNormalForm checked 57 theorem constants
+Module Kodd.OrderedCriticalRoles checked 49 theorem constants
+Module Kodd.AffineEscape checked 6 theorem constants
+Module Kodd.OrderedWitnessBridge checked 14 theorem constants
+Module Kodd.NeutralNetwork checked 2 theorem constants
+Module Kodd.HeadLift checked 10 theorem constants
+Module Kodd.OrderedEvenEscape checked 54 theorem constants
+Module Kodd.HeadNetwork checked 2 theorem constants
+Module Kodd.HeadSmoothingExplicit checked 2 theorem constants
+Module Kodd.HeadFeedbackScalar checked 1 theorem constants
+Module Kodd.OrderedSingletonEscape checked 16 theorem constants
+Module Kodd.OrderedCommonLower checked 6 theorem constants
+Module MSSBudget checked 11 theorem constants
+Module MSSCompletion checked 7 theorem constants
+Module MSSBridge checked 3 theorem constants
+Module MSSGap checked 18 theorem constants
+Module MSSCycles checked 10 theorem constants
+Module MSSSingleton checked 1 theorem constants
+Module MSSBend checked 12 theorem constants
+Module MSSPath checked 8 theorem constants
+Module MSSEndpoint checked 27 theorem constants
+Module MSSGraph checked 5 theorem constants
+Module MSSRanked checked 6 theorem constants
+Module MSSStopped checked 5 theorem constants
+Module MSSFieldThree checked 4 theorem constants
+Module MSSUnconditional checked 13 theorem constants
+Module MSSIntegrated checked 17 theorem constants
+Module MSSRoute checked 4 theorem constants
+Module MSSPhysical checked 20 theorem constants
+Module MSSOrderedCosts checked 11 theorem constants
+Module MSSRawSix checked 18 theorem constants
+Module MSSFreeOne checked 12 theorem constants
+Module MSSColumns checked 9 theorem constants
+Module MSSStartConflict checked 29 theorem constants
+Module MSSTableNine checked 78 theorem constants
+Module MSSTableSix checked 50 theorem constants
+Axiom scan passed for 2177 theorem constants in 111 modules

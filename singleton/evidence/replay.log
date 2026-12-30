@@ -1,0 +1,12 @@
+Loaded 112 local modules. Direct external imports: 46.
+Repeated theorem name: Kodd.OrderedReport.targetExternalBit.eq_1
+Repeated theorem name: Kodd.directionNonnegative.eq_2
+Repeated theorem name: Kodd.directionNonnegative.eq_1
+Repeated theorem name: Kodd.headLift.congr_simp
+Repeated theorem name: Kodd.OrderedReport.Support.normalize.congr_simp
+Repeated theorem name: Kodd.Ori.flip.eq_1
+Repeated theorem name: Kodd.Ori.flip.eq_2
+Repeated theorem name: Kodd.affineGains.eq_1
+Repeated theorem name: Kodd.fixedAt.eq_1
+Lean kernel replay passed. Distinct theorem names: 2168. Occurrences: 2177. Repeats: 9. Alternate proofs checked: 0.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 31. No theorem excluded.

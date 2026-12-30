@@ -8,7 +8,7 @@ variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- The paper's two-sided induction uses normalized first gain x₁ = 1.
     The same bounds hold when the outside thresholds are increased. -/
-theorem attainment_bracket (h : ℕ) (hh : 1 ≤ h) (x : ℕ → F) (hx : x 1 = 1)
+theorem attainment_bracket (h : ℕ) (_hh : 1 ≤ h) (x : ℕ → F) (hx : x 1 = 1)
     (hpair : ∀ u, 1 ≤ u → u ≤ h → x (2*u-1) < x (2*u))
     (hnext : ∀ u, 1 ≤ u → u < h → 3*x (2*u) ≤ x (2*u+1))
     (hcap : (3/(4*(3 : F)^(h-1)))*x (2*h) ≤ 1) :

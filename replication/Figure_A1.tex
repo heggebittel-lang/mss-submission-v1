@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={text=navy,font=\sffamily\footnotesize,inner sep=0pt,outer sep=0pt},
+ statementbox/.style={rounded corners=2pt,draw=navy!44,fill=white,line width=.46pt,minimum height=1.35cm,minimum width=2.70cm},
+ lem/.style={statementbox,fill=navy,draw=navy},
+ thm/.style={statementbox,fill=sea!8,draw=sea!70},
+ proofedge/.style={-{Stealth[length=1.85mm,width=1.5mm]},draw=navy!88,line width=.65pt,rounded corners=2.4pt,shorten >=1pt},
+ extensionedge/.style={proofedge,dashed,draw=rust,line width=.85pt},
+ hd/.style={font=\bfseries\sffamily\footnotesize},
+ sub/.style={align=center,font=\sffamily\fontsize{8.6}{10.1}\selectfont}]
+\path[use as bounding box] (-.07,-1.31) rectangle (15.78,9.47);
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,9.05){Proofs in the paper};
+\draw[proofedge](7.3,9.05)--(8.09,9.05);
+\node[anchor=west] at (8.26,9.05){Proof input};
+\draw[extensionedge] (11.35,9.05)--(12.14,9.05);
+\node[anchor=west] at (12.30,9.05){Generalization};
+\newcommand{\mapentry}[8]{%
+ \node[#4] (#1) at (#2,#3) {};
+ \node[hd,text=#5] at (#2,#3+.322){#6};
+ \node[sub,text=#7] at (#2,#3-.190){#8};
+}
+\mapentry{p1}{1.36}{7.75}{statementbox}{navy}{Prop. 1}{navy}{Unit gain\\and loss}
+\mapentry{l1}{4.61}{7.75}{lem}{white}{Lemma 1}{white}{Finite\\test}
+\mapentry{p3}{7.86}{7.75}{statementbox}{navy}{Prop. 3}{navy}{Ordered\\bundles}
+\mapentry{l2}{11.11}{7.75}{lem}{white}{Lemma 2}{white}{Block\\averages}
+\mapentry{p2}{14.36}{7.75}{statementbox}{navy}{Prop. 2}{navy}{All\\grids}
+\mapentry{t2}{1.36}{5.59}{thm}{sea}{Theorem 2}{navy}{Table\\completion}
+\mapentry{t1}{4.61}{5.59}{thm}{sea}{Theorem 1}{navy}{Singleton\\trades}
+\mapentry{t3}{7.86}{5.59}{thm}{sea}{Theorem 3}{navy}{Minimum\\questions}
+\mapentry{p5}{14.36}{5.59}{statementbox}{navy}{Prop. 5}{navy}{Repeated\\gain}
+\mapentry{p4}{1.36}{3.43}{statementbox}{navy}{Prop. 4}{navy}{Four additive\\answers}
+\mapentry{t4}{4.61}{3.43}{thm}{sea}{Theorem 4}{navy}{Substitution}
+\mapentry{t5}{7.86}{3.43}{thm}{sea}{Theorem 5}{navy}{Retention\\floor}
+\mapentry{t6}{11.11}{3.43}{thm}{sea}{Theorem 6}{navy}{Binary\\choices}
+\mapentry{p6}{14.36}{3.43}{statementbox}{navy}{Prop. 6}{navy}{Optimal\\prices}
+\mapentry{c1}{4.61}{1.27}{statementbox}{navy}{Cor. 1}{navy}{Joint\\tolerance}
+\mapentry{c2}{7.86}{1.27}{statementbox}{navy}{Cor. 2}{navy}{Rejection\\volume}
+\mapentry{result}{14.36}{1.27}{statementbox}{rust}{Table 4}{navy}{Coverage}
+\draw[proofedge] (l1.west)--(p1.east);
+\draw[proofedge] (l1.east)--(p3.west);
+\draw[proofedge] (l1.south)--(t1.north);
+\draw[proofedge] (t1.west)--(t2.east);
+\draw[proofedge] (t1.east)--(t3.west);
+\draw[proofedge] (l2.east)--(p2.west);
+\draw[proofedge] (l2.south) |- (p5.west);
+\fill[navy] (11.11,5.59) circle (1.15pt);
+\draw[proofedge] (11.11,5.59)--(t3.east);
+\draw[proofedge] (p4.north)--(1.36,4.51)--(7.24,4.51)--(7.24,4.915);
+\draw[extensionedge] (8.49,4.915)--(8.49,4.105);
+\draw[proofedge] (p4.east)--(t4.west);
+\draw[proofedge] (t4.east)--(t5.west);
+\draw[proofedge] (t5.east)--(t6.west);
+\draw[proofedge] (t6.east)--(p6.west);
+\draw[proofedge] (t4.south)--(c1.north);
+\fill[navy] (4.61,2.35) circle(1.15pt);
+\draw[proofedge] (4.61,2.35)--(11.11,2.35)--(t6.south);
+\draw[proofedge] (c1.east)--(c2.west);
+\draw[proofedge] (p6.south)--(result.north);
+\draw[proofedge] (c2.east)--(result.west);
+\node[sub,anchor=west] at (9.87,1.53){exact share};
+\draw[faint] (0,.14)--(15.72,.14);
+\node[anchor=west,font=\sffamily\bfseries\small] at (.02,-.56) {In Lean};
+\node[anchor=west,align=left] at (2.05,-.56)
+ {Prop. 4 follows from Theorem 4 at $\gamma=1$.\\Theorems 3 and 5 share the proof of the positive-floor minima.};
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Proof map) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}

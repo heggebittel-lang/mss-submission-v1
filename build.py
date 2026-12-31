@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 PROJECTS = ('formalization', 'singleton', 'bridge')
-CHECKS = ('finite_checks', 'construction_checks', 'design_checks')
+CHECKS = ('finite_checks', 'construction_checks', 'design_checks', 'figure_checks')
 
 
 def check_examples():
@@ -37,7 +37,7 @@ def main():
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument('--published', action='store_true', help='Inspect the archived evidence without Lean')
     phase.add_argument('--verify-only', action='store_true', help='Inspect existing local objects and logs')
-    phase.add_argument('--replication-only', action='store_true', help='Run only the three Python checks')
+    phase.add_argument('--replication-only', action='store_true', help='Run only the four Python checks')
     parser.add_argument('--lean-only', action='store_true', help='Skip the Python replication checks')
     args = parser.parse_args()
     if args.lean_only and args.replication_only:

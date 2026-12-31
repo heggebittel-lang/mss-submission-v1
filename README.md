@@ -7,7 +7,7 @@ Research materials by **Yushang Cheng**.
 The examples use constructed reports. No participant data were collected. The SHA-256 digest below identifies the English manuscript `Manuscript.tex` in UTF-8 with LF line endings.
 
 ```text
-89e7a412d6346cfb3afdd63c8d02918da22d6ec3bc1b2833859663ce58dd9f3e
+94d012a5f42384929b4ef175df8240dfff2b1faab9c474889996477577c5f037
 ```
 
 ## Reproduction
@@ -24,8 +24,10 @@ The driver compiles the three projects, replays their declarations in the Lean k
 |---|---|
 | `python build.py --published` | Archived source digests, import closures, Lean logs, types, axiom reports and replay records, followed by the replication examples. Requires only Python. |
 | `python build.py --verify-only` | Existing local objects and logs, followed by replication. Run after a local build. |
-| `python build.py --replication-only` | Exact comparisons of the three scripts with their expected output. |
+| `python build.py --replication-only` | Exact comparisons of the four scripts with their expected output. |
 | `python build.py --mathlib "/path/to/mathlib4" --force --lean-only` | A complete Lean build, kernel replay and evidence check. |
+
+The [five manuscript figures](replication/README.md#figures) have standalone XeLaTeX sources. Four supplementary Lean calculations for Figure 4 have [separate types and axiom reports](replication/FigureProfiles.txt).
 
 ## Reading the evidence
 

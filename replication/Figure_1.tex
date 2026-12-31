@@ -1,79 +1,69 @@
-% Compile once with XeLaTeX.
 \documentclass[11pt]{article}
-\usepackage[letterpaper,top=1.05in,bottom=1.04in,left=1.13in,right=1.13in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
 \usepackage{fontspec}
-\setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{needspace,enumitem,caption,titlesec}
-\usepackage[round,authoryear,sort]{natbib}
-\usepackage{xcolor}
 \definecolor{navy}{HTML}{15354A}
 \definecolor{sea}{HTML}{006A68}
 \definecolor{rust}{HTML}{A74216}
 \definecolor{faint}{HTML}{C6D4D9}
-\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdfauthor={Yushang Cheng},pdftitle={What can compensation questions reveal about loss curvature?}}
-\pagestyle{plain}
-\hypersetup{hidelinks}
 
-\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.7em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{2.5ex plus .6ex}{1.2ex}
-\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{.7ex}
-\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1pt plus .3pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
-\setlength{\emergencystretch}{2em}
-\linespread{1.085}
-\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=1.7em}
-\setlength{\textfloatsep}{15pt}
-\setlength{\intextsep}{13pt}
-\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=8000
-\raggedbottom
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\newcommand{\R}{\mathbb R}
-\newcommand{\D}{\mathcal D}
-\newcommand{\F}{\mathcal F}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\sgn}{\operatorname{sgn}}
-
-\newcommand{\1}{\mathbf 1}
-\newcommand{\cv}{\mathrm{cvx}}
-\newcommand{\ccv}{\mathrm{ccv}}
-\newcommand{\eg}{\varepsilon}
-\newcommand{\marg}[2]{W(#1\mid #2)}
-\newcommand{\Q}{\mathcal Q}
-
-\begin{document}\pagestyle{empty}\centering \begin{tikzpicture}[x=1.14cm,y=.365cm,>=Stealth,font=\small]
-\draw[->,navy] (0,0)--(6.65,0) node[below right,xshift=-5pt]{\footnotesize hours};
-\draw[->,navy] (0,0)--(0,11.65) node[above]{\footnotesize loss};
-\foreach \x/\y/\lab in {2/2/A,3/6/AB,4/8/AC,6/10/BC}{
- \draw[faint,densely dashed](0,\y)--(\x,\y)--(\x,0);
- \node[below] at (\x,0){\x};
- \node[left] at (0,\y){\y};
- \node[above left,inner sep=2pt] at (\x,\y){$\lab$};
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={text=navy,font=\sffamily\small,inner sep=1.3pt},
+ value/.style={font=\small,above=2pt,fill=white},
+ hdr/.style={anchor=west,font=\sffamily\small\bfseries},
+ side/.style={anchor=east,font=\sffamily\footnotesize\bfseries,text=rust},
+ given/.style={draw=navy,fill=white,line width=.95pt},
+ signmark/.style={fill=white,circle,draw=navy!35,thin,font=\small\boldmath,inner sep=.25pt,minimum size=12pt}]
+\path[use as bounding box] (-.48,-.78) rectangle (15.05,4.93);
+\draw[faint] (7.27,-.45)--(7.27,4.88);
+\foreach \shiftx/\yb/\yc in {0/1.72/3.35716,7.93/.86/0}{
+\begin{scope}[shift={(\shiftx,0)}]
+ \foreach \y in {0,.86,1.72,2.58,3.44}{\draw[faint!75,thin](-.25,\y)--(6.87,\y);}
+ \draw[navy!65,thin](-.25,4.09)--(6.87,4.09);
+ \foreach \x/\txt in {.26/{\alpha_0},2.31/{s_1},4.36/{s_2},6.41/{s_3}}{
+   \node at (\x,-.49) {$\txt$};
+ }
+ \draw[line width=1.25pt,sea] (.26,1.72)--(2.31,2.83153);
+ \draw[line width=1.25pt,rust] (2.31,2.83153)--(4.36,\yb);
+ \path[given](.26,1.72) ++(0,.112)--++(.112,-.112)--++(-.112,-.112)--++(-.112,.112)--cycle;
+ \fill[sea] (2.31,2.83153) circle (2.45pt);
+ \node[value] at (.16,1.79) {$1$};
+ \node[value] at (2.31,2.83153) {$6$};
+ \path (.26,1.72)--node[signmark,text=sea] {$+$}(2.31,2.83153);
+ \path (2.31,2.83153)--node[signmark,text=rust] {$-$}(4.36,\yb);
+\end{scope}}
+\draw[sea,line width=1.25pt] (4.36,1.72)--node[signmark,text=sea] {$+$} (6.41,3.35716);
+\draw[rust,line width=1.25pt] (12.29,.86)--node[signmark,text=rust] {$-$} (14.34,0);
+\foreach \x/\y/\val/\col in {4.36/1.72/1/rust,6.41/3.35716/14/sea,12.29/.86/{1/4}/rust,14.34/0/{1/16}/rust}{
+ \fill[\col] (\x,\y) circle (2.45pt);
+ \ifdim\x pt>10pt
+   \node[value] at (\x+.21,\y+.065) {$\val$};
+ \else
+   \ifdim\y pt<2pt
+    \node[below=2pt,font=\small,fill=white] at (\x,\y){$\val$};
+   \else
+    \node[value] at (\x,\y){$\val$};
+   \fi
+ \fi
 }
-\node[below left] at (0,0){0};
-\draw[very thick,sea] (0,0)--(2,2);
-\draw[very thick,rust] (2,2)--(3,6);
-\draw[very thick,sea] (3,6)--(4,8)--(6,10);
-\foreach \x/\y in {2/2,3/6,4/8,6/10}{\fill[navy](\x,\y)circle(2pt);}
-\begin{scope}[shift={(7.55,0)},x=.9cm,y=.78cm]
-\node[anchor=west,navy] at (-.28,5.05){\footnotesize Average loss per hour};
-\draw[navy](-.22,0)--(4.1,0);
-\foreach \x/\y/\lab/\col in {0/1/0--2/sea,1/4/2--3/rust,2/2/3--4/sea,3/1/4--6/sea}{
- \fill[\col!83] (\x,0) rectangle +(0.69,\y);
- \node[above] at (\x+.345,\y){\y};
- \node[below,font=\scriptsize] at (\x+.345,0){\lab};
-}
-\end{scope}
-\end{tikzpicture}\end{document}
+\node[hdr] at (-.29,4.54) {Six answers};
+\node[side] at (6.91,4.54) {2 switches};
+\node[hdr] at (7.64,4.54) {Complete table};
+\node[side,text=sea] at (14.86,4.54) {1 switch};
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Questionnaire completion) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}

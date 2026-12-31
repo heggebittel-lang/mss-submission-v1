@@ -1,0 +1,10 @@
+Figure 1: 6 queries, ('1', '6', '1', '14') (2, 0, 0)
+Figure 1: 12 queries, ('1', '6', '1/4', '1/16') (1, 1, 0)
+Abstract d = 5 ('1', '4', '2', '2')
+Figure 2 d = 6 ('1', '4', '2', '1')
+Figure 3: 1/2 radius in minutes 0
+Figure 3: 3/4 radius in minutes 120/11
+Figure 3: 6/7 radius in minutes 15
+Figure 3: 1 radius in minutes 15
+Figure 4: exact 1/3 binary 27/1024 ratio 81/1024 percentage 2025/256
+All figure checks passed.

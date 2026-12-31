@@ -1,79 +1,59 @@
-% Compile once with XeLaTeX.
 \documentclass[11pt]{article}
-\usepackage[letterpaper,top=1.05in,bottom=1.04in,left=1.13in,right=1.13in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
 \usepackage{fontspec}
-\setmainfont{Latin Modern Roman}
-\setsansfont{Latin Modern Sans}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
 \usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{needspace,enumitem,caption,titlesec}
-\usepackage[round,authoryear,sort]{natbib}
-\usepackage{xcolor}
 \definecolor{navy}{HTML}{15354A}
 \definecolor{sea}{HTML}{006A68}
 \definecolor{rust}{HTML}{A74216}
 \definecolor{faint}{HTML}{C6D4D9}
-\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=sea,urlcolor=sea,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdfauthor={Yushang Cheng},pdftitle={What can compensation questions reveal about loss curvature?}}
-\pagestyle{plain}
-\hypersetup{hidelinks}
 
-\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.7em}{}
-\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{2.5ex plus .6ex}{1.2ex}
-\titlespacing*{\subsection}{0pt}{2ex plus .5ex}{.7ex}
-\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
-\setlength{\parindent}{1.25em}
-\setlength{\parskip}{1pt plus .3pt}
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
-  \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}}
-\setlength{\emergencystretch}{2em}
-\linespread{1.085}
-\setlist{topsep=4pt,itemsep=3pt,parsep=1pt,leftmargin=1.7em}
-\setlength{\textfloatsep}{15pt}
-\setlength{\intextsep}{13pt}
-\widowpenalty=9000 \clubpenalty=9000 \displaywidowpenalty=8000
-\raggedbottom
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\newcommand{\R}{\mathbb R}
-\newcommand{\D}{\mathcal D}
-\newcommand{\F}{\mathcal F}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\sgn}{\operatorname{sgn}}
-
-\newcommand{\1}{\mathbf 1}
-\newcommand{\cv}{\mathrm{cvx}}
-\newcommand{\ccv}{\mathrm{ccv}}
-\newcommand{\eg}{\varepsilon}
-\newcommand{\marg}[2]{W(#1\mid #2)}
-\newcommand{\Q}{\mathcal Q}
-
-\begin{document}\pagestyle{empty}\centering \begin{tikzpicture}[x=9.2cm,y=12.3cm,>=Stealth,font=\small]
-\fill[sea!11] (.5,0) -- plot[domain=.5:.857142857,samples=75]
- (\x,{(2*\x-1)/(2+\x)}) -- (1,.25) -- (1,0) -- cycle;
-\foreach \y/\val in {.1/0.10,.2/0.20,.25/0.25,.3/0.30}{
- \draw[faint] (0,\y)--(1,\y);
- \node[left] at (0,\y) {\val};
-}
-\draw[navy,->] (0,0)--(1.06,0);
-\draw[navy,->] (0,0)--(0,.342);
-\node[above right,navy] at (0,.335) {Reporting radius in hours};
-\draw[navy,dashed,thin] (6/7,0)--(6/7,.25);
-\draw[navy,dashed,thin] (1,0)--(1,.25);
-\draw[very thick,sea] plot[domain=.5:.857142857,samples=75]
- (\x,{(2*\x-1)/(2+\x)}) -- (1,.25);
-\foreach \x/\val in {0/0,.25/{1/4},.5/{1/2},.857142857/{6/7},1/1}{
- \draw[navy] (\x,0)--(\x,-.006);
- \node[below] at (\x,-.006){$\val$};
-}
-\fill[sea] (.5,0) circle(1.8pt);
-\fill[sea] (6/7,.25) circle(1.8pt);
-\node[align=center,font=\small] at (.299,.152) {At least one direction\\remains possible};
-\node[align=center,font=\footnotesize,text=sea,fill=sea!11,inner sep=1pt] at (.826,.072) {Both directions\\excluded};
-\node[below,navy] at (.5,-.047){Minimum retained fraction $\gamma$};
-\end{tikzpicture}\end{document}
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={text=navy,font=\sffamily\footnotesize,inner sep=1pt},
+ hdr/.style={anchor=west,font=\sffamily\bfseries\small}]
+\path[use as bounding box] (-.53,-.93) rectangle (15.02,4.75);
+\node[hdr] at (-.35,4.43) {Loss at each threshold};
+\node[hdr] at (7.94,4.43) {Average loss per hour};
+\draw[faint](7.48,-.74)--(7.48,4.69);
+\begin{scope}[x=1.07cm,y=.336cm]
+ \foreach \y in {2,4,6,8,10}{
+  \draw[thin,faint!78] (0,\y)--(6.23,\y);
+  \node[left=3pt] at (0,\y) {\y};}
+ \draw[navy!65,thin] (0,11.1)--(0,0)--(6.28,0);
+ \node[below left=1.5pt] at (0,0){0};
+ \foreach \x/\y in {2/2,3/6,4/8,6/10}{
+  \draw[faint,densely dashed] (\x,\y)--(\x,0);
+  \node[below=3pt] at (\x,0){\x};}
+ \draw[line width=1.4pt,sea] (0,0)--(2,2) (3,6)--(4,8)--(6,10);
+ \draw[line width=1.65pt,rust] (2,2)--(3,6);
+ \foreach \x/\y/\tag in {2/2/A,3/6/AB,4/8/AC,6/10/BC}{
+  \fill[navy] (\x,\y) circle(2.15pt);
+  \node[above left=2.1pt,font=\small] at (\x,\y){$\tag$};}
+ \node at (3.12,-2.09){Hours surrendered};
+\end{scope}
+\begin{scope}[shift={(8.03,0)},x=1.7cm,y=.81cm]
+ \foreach \y in {1,2,3,4}{\draw[thin,faint!78] (0,\y)--(4,\y);}
+ \foreach \x/\y/\tag/\col in {0/1/0--2/sea,1/4/2--3/rust,2/2/3--4/sea,3/1/4--6/sea}{
+  \fill[\col!82] (\x+.165,0) rectangle (\x+.835,\y);
+  \node[above=2pt,font=\sffamily\bfseries\small,text=\col] at (\x+.5,\y){\y};
+  \node[below=3pt] at (\x+.5,0){\tag};
+ }
+ \draw[navy!65,thin](0,0)--(4,0);
+ \node at (2,-.868){Interval in hours};
+\end{scope}
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Four thresholds) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}

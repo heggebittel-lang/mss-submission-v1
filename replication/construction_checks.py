@@ -84,7 +84,7 @@ for a,b,c in combinations(range(10),3):
    n+=1
 print('geometric spacing checks',n)
 
-# Figure 1 and the binding constraint in Figure 2.
+# Figure 2 and the binding constraint in Figure 3.
 h=[0,2,6,8,10]
 t=[0,2,3,4,6]
 assert [F(h[i]-h[i-1],t[i]-t[i-1]) for i in range(1,5)]==[1,4,2,1]

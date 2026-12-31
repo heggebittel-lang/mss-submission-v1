@@ -4,10 +4,10 @@ Research materials by **Yushang Cheng**.
 
 [Theorem concordance](THEOREM_MAP.md) · [Lean proofs](formalization/README.md) · [Singleton reports](singleton/README.md) · [Common report interface](bridge/README.md) · [Replication](replication/README.md)
 
-The examples use constructed reports. No participant data were collected. The SHA-256 digest below identifies the accompanying version of `Manuscript.tex` in UTF-8 with LF line endings.
+The examples use constructed reports. No participant data were collected. The SHA-256 digest below identifies the English manuscript `Manuscript.tex` in UTF-8 with LF line endings.
 
 ```text
-f9b81a78ddf59f9ae1228ce957084a9f018dda7991e03905e80b631cabdc4b73
+89e7a412d6346cfb3afdd63c8d02918da22d6ec3bc1b2833859663ce58dd9f3e
 ```
 
 ## Reproduction

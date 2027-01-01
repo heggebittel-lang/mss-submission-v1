@@ -1,3 +1,5 @@
+[Finite Measurement of Loss Differences and Curvature](jmp/README.md) · [Revised theorem concordance](jmp/THEOREM_MAP.md)
+
 # Theorem concordance
 
 [Reproduction](README.md#reproduction) · [Build record](evidence/build.log) · [All declarations](evidence/index.tsv) · [Environment](ENVIRONMENT.md)

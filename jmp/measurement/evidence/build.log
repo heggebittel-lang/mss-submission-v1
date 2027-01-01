@@ -1,0 +1,14 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib manifest sha256 74b7b9144d7309cb231d21593bd1a267010f6da4a532f565c2c67fd8996e04bc
+73 baseline dependencies
+lean -j4 -o _build/build/JBase.olean JBase.lean    exit 0    14.98s
+lean -j4 -o _build/build/JExact.olean JExact.lean    exit 0    15.27s
+lean -j4 -o _build/build/JLoss.olean JLoss.lean    exit 0    14.27s
+lean -j4 -o _build/build/JProjection.olean JProjection.lean    exit 0    14.44s
+lean -j4 -o _build/build/JFifth.olean JFifth.lean    exit 0    14.16s
+lean -j4 -o _build/build/JBinary.olean JBinary.lean    exit 0    19.64s
+lean -j4 -o _build/build/JStrict.olean JStrict.lean    exit 0    14.91s
+lean -j4 -o _build/build/JTable.olean JTable.lean    exit 0    13.78s
+lean -j4 -o _build/build/JBridge.olean JBridge.lean    exit 0    12.83s
+lean -j4 -o _build/build/JConsequences.olean JConsequences.lean    exit 0    12.92s
+lean -j4 -o _build/build/Audit.olean Audit.lean    exit 0    12.94s

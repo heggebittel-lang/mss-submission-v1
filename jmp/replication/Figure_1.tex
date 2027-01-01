@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={text=navy,font=\sffamily\small,inner sep=1pt},
+ tick/.style={font=\sffamily\footnotesize},
+ header/.style={anchor=west,font=\sffamily\small\bfseries}]
+\path[use as bounding box] (-.48,-1.21) rectangle (15.05,5.22);
+\node[header] at (-.28,4.95) {a\quad Four matches held fixed};
+\node[header] at (7.97,4.95) {b\quad Two possible matches for $B$};
+\draw[faint] (7.45,-.95)--(7.45,5.11);
+\begin{scope}[x=1.04cm,y=.399cm]
+ \fill[sea!6] (2,0) rectangle (3,10.73);
+ \foreach \v in {2,4,6,8,10}{
+   \draw[faint] (0,\v)--(6.32,\v);
+   \node[left=3pt,tick] at (0,\v) {\v};}
+ \draw[navy!65,->] (0,0)--(6.48,0);
+ \draw[navy!65,->] (0,0)--(0,11.04);
+ \node[above right,tick] at (.07,10.23) {$L(t)$};
+ \foreach \v in {0,1,...,6}{
+    \draw[navy!65] (\v,0)--(\v,-.17);
+    \node[below=3pt,tick] at (\v,0) {\v};}
+ \draw[navy,line width=1.05pt] (0,0)--(2,2) (3,6)--(4,8)--(6,10);
+ \draw[sea,line width=1.25pt] (2,2)--(2.25,4)--(3,6);
+ \draw[rust,line width=1.15pt,dash pattern=on 3pt off 1.5pt] (2,2)--(2.75,4)--(3,6);
+ \foreach \a/\b/\v in {2/2/A,3/6/AB,4/8/AC,6/10/BC}{
+ \filldraw[navy] (\a,\b) circle (2pt);
+ \node[above left=1.8pt,fill=white] at (\a,\b) {$\v$};}
+ \draw[<->,navy!75,thin] (6.17,8)--(6.17,10);
+ \node[anchor=east,tick] at (5.97,8.54) {$T=2$};
+ \node at (3.08,-2.15) {Hours given up};
+\end{scope}
+\begin{scope}[shift={(8.53,0)},x=5.91cm,y=.95cm]
+ \foreach \v/\h in {0/2,1/3,2/4,3/5,4/6}{
+   \draw[faint] (0,\v)--(1.05,\v);
+   \node[left=3pt,tick] at (0,\v) {\h};}
+ \draw[navy!65,->] (0,0)--(1.075,0);
+ \draw[navy!65,->] (0,0)--(0,4.59);
+ \draw[navy!70,dashed] (0,2)--(1.03,2);
+ \draw[sea,densely dotted,line width=.9pt] (.25,0)--(.25,2);
+ \draw[rust,densely dotted,line width=.9pt] (.75,0)--(.75,2);
+ \draw[sea,line width=1.3pt] (0,0)--(.25,2)--(1,4);
+ \draw[rust,line width=1.2pt,dash pattern=on 4pt off 2pt] (0,0)--(.75,2)--(1,4);
+ \fill[navy] (0,0) circle (2pt) (1,4) circle (2pt);
+ \fill[sea] (.25,2) circle (2.4pt);
+ \draw[rust,fill=white,line width=1.1pt] (.75,2) circle (2.5pt);
+ \node[anchor=west,above right,tick,fill=white] at (.03,3.55) {$L(t)$};
+ \node[fill=white,tick] at (.50,2) {$L(2)+T$};
+ \foreach \v/\h in {0/2,1/3}{\node[below=3pt,tick] at (\v,0) {\h};}
+ \node[below=3pt,text=sea,tick] at (.25,0) {2.25};
+ \node[below=3pt,text=rust,tick] at (.75,0) {2.75};
+ \node at (.5,-.91) {Hours given up};
+\end{scope}
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (What the fifth match measures) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}
+

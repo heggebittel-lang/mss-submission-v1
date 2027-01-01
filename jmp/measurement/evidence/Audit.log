@@ -1,0 +1,179 @@
+@discounted : ∀ {ι : Type} [inst : DecidableEq ι] {A B C : ι} {γ q p r y : ℝ},
+  MSS.Trio A B C →
+    0 < q →
+      0 < q + p →
+        γ ≤ 1 → 0 < r → 0 < y → y ≤ r → γ * r ≤ y → γ * (q + p + r - y) ≤ q + p → MSS.Gain γ (MSS.offer A B C q p r y)
+'MSS.JMP.discounted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@make : ∀ {ι : Type} [inst : DecidableEq ι] {A B C : ι} {g : ℝ},
+  MSS.Trio A B C →
+    g ≤ 1 →
+      ∀ {a b c d : ℝ},
+        0 < a →
+          0 < b →
+            0 < c →
+              0 ≤ d →
+                d < a →
+                  d < c →
+                    g * a ≤ a - d →
+                      g * c ≤ c - d →
+                        ∃ W,
+                          MSS.Gain g W ∧
+                            W {A} = a ∧ W {B} = b ∧ W {A, B} = a + b ∧ W {A, C} = a + c - d ∧ W {B, C} = b + c
+'MSS.JMP.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+@necessary : ∀ {ι : Type} [inst : DecidableEq ι] {A B C : ι} {g x y z k : ℝ},
+  MSS.Trio A B C → ∀ {W : Finset ι → ℝ}, MSS.Gain g W → 0 ≤ g → AtFour A B C W x y z k → Bounds g x y z k
+'MSS.JMP.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@attain : ∀ {ι : Type} [inst : DecidableEq ι] {A B C : ι} {g x y z k : ℝ},
+  MSS.Trio A B C →
+    g ≤ 1 →
+      0 < x → x < y → y < z → z < k → Bounds g x y z k → ∃ W, MSS.Gain g W ∧ AtFour A B C W x y z k ∧ W {B} = y - x
+'MSS.JMP.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exact_iff : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4),
+  0 ≤ g → g ≤ 1 → ∀ {L : ℝ → ℝ}, MSS.PL.Loss L → ((∃ W, Match F r g W L) ↔ Bounds g (L r.a) (L r.b) (L r.c) (L r.d))
+'MSS.JMP.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unique_point : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {W : Finset ι → ℝ}
+  {L : ℝ → ℝ}, Match F r g W L → ∃! m, EqualAt r L m
+'MSS.JMP.unique_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@point_range : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4),
+  g ≤ 1 → ∀ (m : ℝ), (∃ W L, Match F r g W L ∧ EqualAt r L m) ↔ r.a < m ∧ m < r.b
+'MSS.JMP.point_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@point_range_fixed_values : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4)
+  {W : Finset ι → ℝ} {L : ℝ → ℝ},
+  Match F r g W L →
+    ∀ (m : ℝ),
+      (∃ L', Match F r g W L' ∧ EqualAt r L' m ∧ L' r.a = L r.a ∧ L' r.b = L r.b ∧ L' r.c = L r.c ∧ L' r.d = L r.d) ↔
+        r.a < m ∧ m < r.b
+'MSS.JMP.point_range_fixed_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fifth_additive : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {W : Finset ι → ℝ}
+  {L : ℝ → ℝ}, Match F r 1 W L → ∀ {e : ℝ}, 0 < e → L e = W {F.B} → EqualAt r L e
+'MSS.JMP.fifth_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sharp : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d : ℝ},
+  0 ≤ g → g ≤ 1 → ((Range F r g d fun x x_1 => True) ↔ 0 < d ∧ g ≤ d ∧ (g = 1 → d = 1))
+'MSS.JMP.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@capped : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d M : ℝ},
+  0 ≤ g → g ≤ 1 → ((Range F r g d fun b a => b ≤ M * a) ↔ 0 < d ∧ g ≤ d ∧ d < M ∧ d ≤ 1 + (1 - g) * M)
+'MSS.JMP.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fifth_refusal : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d : ℝ},
+  0 ≤ g → g ≤ 1 → ((Range F r g d fun b a => MSS.Binary.vote false false b a) ↔ 0 < d ∧ g ≤ d ∧ d < 1)
+'MSS.JMP.fifth_refusal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fifth : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d e : ℝ},
+  0 ≤ g → g ≤ 1 → 0 < e → (Fifth F r g d e ↔ e < r.b ∧ 0 < d ∧ g ≤ d ∧ (g = 1 → d = 1) ∧ (e ≤ r.a → d < 1))
+'MSS.JMP.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@binary_iff : ∀ {ι : Type} [inst : DecidableEq ι] {A B C : ι} {g x y z k : ℝ},
+  MSS.Trio A B C →
+    0 ≤ g →
+      g ≤ 1 →
+        0 < x → x < y → y < z → z < k → ∀ (s i j l m : Bool), Votes A B C g x y z k s i j l m ↔ Rule g x y z k s i j l m
+'MSS.JMP.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fixed_curve : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4),
+  0 ≤ g →
+    g ≤ 1 →
+      ∀ {L : ℝ → ℝ},
+        MSS.PL.Loss L →
+          ∀ (s i j l m : Bool),
+            Votes F.A F.B F.C g (L r.a) (L r.b) (L r.c) (L r.d) s i j l m ↔
+              Rule g (L r.a) (L r.b) (L r.c) (L r.d) s i j l m
+'MSS.JMP.fixed_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@binary_range : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d : ℝ},
+  0 ≤ g → g ≤ 1 → ∀ (s i j l m : Bool), BinaryRange F r g d s i j l m ↔ Allowed g d s i j l m
+'MSS.JMP.binary_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@only_pattern : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4),
+  0 ≤ g →
+    g ≤ 1 →
+      ∀ (s i j l m : Bool),
+        (∀ (d : ℝ), BinaryRange F r g d s i j l m → 0 < d) ↔ i = true ∧ j = false ∧ l = false ∧ m = true
+'MSS.JMP.only_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+@as_report : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) [Fintype ι]
+  (W : Finset ι → ℝ) (L : ℝ → ℝ),
+  Match F r g W L ↔ MSS.Gain g W ∧ MSS.PL.Loss L ∧ ∀ (j : ι) (S : Finset ι) (t : ℝ), (F.data r).asks j S t → L t = W S
+'MSS.JMP.as_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+@implemented : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) [Fintype ι],
+  (∃ W L, Match F r g W L) ↔ MSS.PL.Implemented (F.data r) g False
+'MSS.JMP.implemented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@no_common : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4),
+  g ≤ 1 → ¬∃ m, ∀ (W : Finset ι → ℝ) (L : ℝ → ℝ), Match F r g W L → EqualAt r L m
+'MSS.JMP.no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@accept : ∀ {ι : Type} [inst : DecidableEq ι] {g : ℝ} (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {d : ℝ},
+  0 ≤ g → g ≤ 1 → ((Range F r g d fun b a => MSS.Binary.vote false true b a) ↔ 0 < d ∧ g ≤ d ∧ (g = 1 → d = 1))
+'MSS.JMP.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MSS.JMP.Match : {ι : Type} →
+  [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → (Finset ι → ℝ) → (ℝ → ℝ) → Prop :=
+fun {ι} [DecidableEq ι] F r g W L => MSS.Gain g W ∧ MSS.PL.Loss L ∧ AtFour F.A F.B F.C W (L r.a) (L r.b) (L r.c) (L r.d)
+def MSS.JMP.AtFour : {ι : Type} → [DecidableEq ι] → ι → ι → ι → (Finset ι → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] A B C W x y z k => W {A} = x ∧ W {A, B} = y ∧ W {A, C} = z ∧ W {B, C} = k
+def MSS.JMP.Bounds : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun g x y z k => k - z < y - x ∧ g * x ≤ y - x - (k - z) ∧ g * (y - x) ≤ x + (k - z)
+def MSS.JMP.Range : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → ℝ → (ℝ → ℝ → Prop) → Prop :=
+fun {ι} [DecidableEq ι] F r g d R =>
+  ∃ W L, Match F r g W L ∧ Ratio (L r.a) (L r.b) (L r.c) (L r.d) = d ∧ R (W {F.B}) (W {F.A})
+def MSS.JMP.Ratio : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun x y z k => (y - x - (k - z)) / x
+def MSS.JMP.Fifth : {ι : Type} → [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → ℝ → ℝ → Prop :=
+fun {ι} [DecidableEq ι] F r g d e => ∃ W L, Match F r g W L ∧ Ratio (L r.a) (L r.b) (L r.c) (L r.d) = d ∧ L e = W {F.B}
+def MSS.JMP.EqualAt : MSS.PL.Times4 → (ℝ → ℝ) → ℝ → Prop :=
+fun r L m => 0 < m ∧ L m - L r.a = L r.d - L r.c
+def MSS.JMP.Votes : {ι : Type} →
+  [DecidableEq ι] → ι → ι → ι → ℝ → ℝ → ℝ → ℝ → ℝ → Bool → Bool → Bool → Bool → Bool → Prop :=
+fun {ι} [DecidableEq ι] A B C g x y z k s i j l m =>
+  ∃ W,
+    MSS.Gain g W ∧
+      MSS.Binary.vote s i (W {A}) x ∧
+        MSS.Binary.vote s j (W {A, B}) y ∧ MSS.Binary.vote s l (W {A, C}) z ∧ MSS.Binary.vote s m (W {B, C}) k
+def MSS.JMP.Rule : ℝ → ℝ → ℝ → ℝ → ℝ → Bool → Bool → Bool → Bool → Bool → Prop :=
+fun g x y z k s x_1 x_2 x_3 x_4 =>
+  match x_1, x_2, x_3, x_4 with
+  | true, false, false, true => k - z < y - x ∧ if s = true then g * x < y - x - (k - z) else g * x ≤ y - x - (k - z)
+  | false, true, true, false => if s = true then g * (y - x) < x + (k - z) else g * (y - x) ≤ x + (k - z)
+  | false, false, false, true => k < y + z
+  | x, x_5, x_6, x_7 => True
+def MSS.JMP.BinaryRange : {ι : Type} →
+  [DecidableEq ι] → MSS.PL.Four ι → MSS.PL.Times4 → ℝ → ℝ → Bool → Bool → Bool → Bool → Bool → Prop :=
+fun {ι} [DecidableEq ι] F r g d s i j l m =>
+  ∃ W L,
+    MSS.Gain g W ∧
+      (∀ (a : ι), MSS.PL.Loss (L a)) ∧
+        MSS.Binary.Quoted (MSS.Binary.posted F r.a r.b r.c r.d i j l m) s W L ∧
+          Ratio (L F.J r.a) (L F.J r.b) (L F.J r.c) (L F.J r.d) = d
+def MSS.JMP.Allowed : ℝ → ℝ → Bool → Bool → Bool → Bool → Bool → Prop :=
+fun g d s x x_1 x_2 x_3 =>
+  match x, x_1, x_2, x_3 with
+  | true, false, false, true => 0 < d ∧ if s = true then g < d else g ≤ d
+  | false, true, true, false => g = 1 → if s = true then d < 1 else d ≤ 1
+  | false, false, false, true => -1 < d
+  | x, x_4, x_5, x_6 => True
+@decomposition : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {g : ℝ} {W : Finset ι → ℝ}
+  {L : ℝ → ℝ},
+  Match F r g W L →
+    Ratio (L r.a) (L r.b) (L r.c) (L r.d) =
+        MSS.Marg W F.A {F.B, F.C} / W {F.A} + (MSS.Marg W F.B {F.A} - MSS.Marg W F.B {F.A, F.C}) / W {F.A} ∧
+      0 ≤ MSS.Marg W F.B {F.A} - MSS.Marg W F.B {F.A, F.C}
+'MSS.JMP.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@required_scale : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {g d : ℝ},
+  0 ≤ g →
+    g < 1 →
+      ∀ {W : Finset ι → ℝ} {L : ℝ → ℝ},
+        Match F r g W L →
+          Ratio (L r.a) (L r.b) (L r.c) (L r.d) = d →
+            (d - 1) / (1 - g) ≤ (L r.b - L r.a) / L r.a ∧ (L r.b - L r.a) / L r.a ≤ W {F.B} / W {F.A}
+'MSS.JMP.required_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unbounded : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {g : ℝ},
+  0 ≤ g → g < 1 → ∀ (B : ℝ), ∃ d, B < d ∧ Range F r g d fun x x_1 => True
+'MSS.JMP.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@uniform_stability : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {M : ℝ},
+  1 < M →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ η,
+          0 < η ∧
+            ∀ (g : ℝ),
+              0 ≤ g →
+                g ≤ 1 →
+                  1 - η < g →
+                    (Range F r g 1 fun b a => b ≤ M * a) ∧ ∀ (d : ℝ), (Range F r g d fun b a => b ≤ M * a) → |d - 1| < ε
+'MSS.JMP.uniform_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unit_cap_endpoint : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {g : ℝ},
+  0 ≤ g → g ≤ 1 → ¬Range F r g 1 fun b a => b ≤ 1 * a
+'MSS.JMP.unit_cap_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@reversal : ∀ {ι : Type} [inst : DecidableEq ι] (F : MSS.PL.Four ι) (r : MSS.PL.Times4) {g : ℝ} {W : Finset ι → ℝ}
+  {L : ℝ → ℝ}, Match F r g W L → W {F.B} ≤ L r.a → W {F.B} ≤ W {F.A} ∧ W {F.A, F.C} < W {F.B, F.C} ∧ g ≠ 1
+'MSS.JMP.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]

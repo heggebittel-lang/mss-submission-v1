@@ -1,0 +1,5 @@
+Loaded 84 local modules. Direct external imports: 27.
+Repeated theorem name: MSS.Gain.congr_simp
+Repeated theorem name: MSS.Variation.ν.eq_1
+Lean kernel replay passed. Distinct theorem names: 844. Occurrences: 846. Repeats: 2. Alternate proofs checked: 0.
+Unsafe or partial auxiliary declarations excluded by Lean.Replay: 19. No theorem excluded.

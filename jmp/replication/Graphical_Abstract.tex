@@ -1,0 +1,112 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={font=\sffamily,text=navy,inner sep=0pt,outer sep=0pt},
+ hd/.style={font=\sffamily\bfseries\fontsize{13.7}{16}\selectfont,anchor=west},
+ lab/.style={font=\sffamily\fontsize{11.8}{14}\selectfont,anchor=west},
+ sub/.style={font=\sffamily\fontsize{10.3}{13}\selectfont,anchor=west,text=navy!86},
+ price/.style={font=\sffamily\bfseries\fontsize{16}{18}\selectfont,anchor=east},
+ number/.style={font=\sffamily\bfseries\fontsize{29}{31}\selectfont,anchor=west,text=sea},
+ pics/game/.style={code={
+   \path[draw=navy,fill=navy!8,line width=1.1pt,rounded corners=1.7pt]
+     (-.41,-.16)--(-.32,.154) .. controls (-.27,.275) and (-.12,.221) .. (0,.185)
+     .. controls (.12,.221) and (.27,.275) .. (.32,.154)--(.41,-.16)
+     .. controls (.42,-.32) and (.284,-.32) .. (.16,-.127)
+     --(-.16,-.127) .. controls (-.284,-.32) and (-.42,-.32) .. cycle;
+   \draw[navy,line width=1.32pt,line cap=round] (-.245,.04)--(-.111,.04) (-.178,-.027)--(-.178,.107);
+   \fill[navy] (.134,.01) circle (1.18pt) (.231,.087) circle (1.18pt);
+ }},
+ pics/snack/.style={code={
+   \path[draw=rust,fill=rust!11,line width=1.1pt] (70:.293) arc (70:366:.293)
+     .. controls (.204,.014) and (.147,.064) .. (.167,.143)
+     .. controls (.103,.132) and (.061,.205) .. cycle;
+   \foreach \a/\b in {-.14/.12,-.13/-.102,.075/-.152,.014/.042}{\fill[rust] (\a,\b) circle(1.46pt);}
+ }},
+ pics/book/.style={code={
+   \foreach \d in {-1,1}{
+     \path[fill=sea!10,draw=sea,line join=round,line width=1.1pt]
+      (0,-.238)--(0,.174) .. controls (\d*.11,.24) and (\d*.22,.265) .. (\d*.351,.226)
+      --(\d*.351,-.18) .. controls (\d*.226,-.163) and (\d*.11,-.169) .. cycle;
+     \foreach \y in {-.055,.06}{
+      \draw[sea,line width=.68pt] (\d*.078,\y) to[bend left=\d*9] (\d*.266,\y+.036);}
+   }
+ }}]
+\path[use as bounding box] (0,0) rectangle (25.6,10.55);
+\fill[white] (0,0) rectangle (25.6,10.55);
+\fill[navy] (0,10.43) rectangle (25.6,10.55);
+\fill[sea] (0,10.43) rectangle (8.6,10.55);
+\node[anchor=west,font=\sffamily\bfseries\fontsize{22}{25}\selectfont] at (.50,9.61)
+ {Finite Measurement of Loss Differences and Curvature};
+\draw[faint,line width=.75pt] (.54,8.92)--(25.08,8.92)
+ (9.08,8.46)--(9.08,1.73) (17.44,8.46)--(17.44,1.73) (.54,1.24)--(25.08,1.24);
+\tikzset{para/.style={align=left,anchor=north west,font=\sffamily\fontsize{12.5}{15.2}\selectfont},
+ colhead/.style={font=\bfseries\sffamily\fontsize{11.6}{13}\selectfont},
+ title/.style={anchor=west,font=\bfseries\sffamily\fontsize{15.8}{18}\selectfont},
+ smalltitle/.style={anchor=west,font=\bfseries\sffamily\fontsize{13.7}{16}\selectfont}}
+\node[title] at (.54,8.08){Four offers to Sam};
+\node[lab] at (.54,7.36){Each costs time outdoors.};
+\node[colhead,anchor=west] at (.54,6.32){Gift};
+\node[colhead] at (6.42,6.32){Hours};
+\node[colhead] at (7.97,6.32){Accept?};
+\draw[navy!55,line width=.68pt] (.54,5.94)--(8.64,5.94);
+\foreach \yv in {4.89,3.84,2.79}{\draw[faint,thin](.54,\yv)--(8.64,\yv);}
+\pic at (1.01,5.415){game};
+\pic at (1.01,4.365){game}; \pic at (1.97,4.365){snack};
+\pic at (1.01,3.315){game}; \pic at (1.97,3.315){book};
+\pic at (1.01,2.265){snack}; \pic at (1.97,2.265){book};
+\foreach \yv/\gft/\hours/\ans/\clr in {
+5.415/Gaming/2/Yes/sea,4.365/Gaming + snack/3/No/rust,3.315/Gaming + reading/4/No/rust,2.265/Snack + reading/5/Yes/sea}{
+  \node[lab] at (2.55,\yv){\gft};
+  \node[font=\sffamily\fontsize{13}{15}\selectfont] at (6.42,\yv){\hours};
+  \node[font=\sffamily\bfseries\fontsize{13}{15}\selectfont,text=\clr] at (7.97,\yv){\ans};
+}
+\node[title] at (9.61,8.08){Which hour costs more?};
+\node[lab] at (9.61,7.36){Hours of outdoor time given up};
+\begin{scope}[shift={(9.63,5.42)},x=1.45cm]
+ \foreach \j/\clr in {1/navy!7,2/navy!7,3/rust,4/navy!7,5/sea}{
+   \fill[\clr] (\j-.985,0) rectangle (\j-.015,1.12);
+ }
+ \foreach \j/\clr in {1/navy,2/navy,3/white,4/navy,5/white}{
+   \node[font=\sffamily\bfseries\fontsize{15}{16}\selectfont,text=\clr] at (\j-.5,.56){\j};
+ }
+\end{scope}
+\node[font=\fontsize{17}{19}\selectfont] at (13.25,4.49)
+ {$\textcolor{rust}{L(3)-L(2)}\,>\,\textcolor{sea}{L(5)-L(4)}$};
+\node[para] at (9.61,3.65){The \textcolor{rust}{\textbf{third}} hour costs more than the\\\textcolor{sea}{\textbf{fifth}} in every fit. The other 15\\answer patterns allow either order.};
+\node[title] at (17.98,8.08){Which shapes survive?};
+\node[smalltitle,text=sea] at (17.98,6.86){Convex loss is ruled out.};
+\node[para] at (17.98,6.40){It would make the fifth hour cost\\at least as much as the third.};
+\node[smalltitle,text=sea] at (17.98,4.62){Concavity also fails if each gift};
+\node[smalltitle,text=sea] at (17.98,4.02){retains at least half its value.};
+\node[para] at (17.98,3.52){Then the third hour costs more\\than the first two cost on average.};
+\node[anchor=west,font=\sffamily\fontsize{10.8}{12}\selectfont] at (.54,.65)
+ {The endowment stays fixed. Each extra gift has positive value that cannot rise as gifts are added.};
+\node[anchor=east,font=\sffamily\fontsize{8.5}{10}\selectfont,text=navy!81] at (25.08,.65)
+ {OpenAI Codex assisted with the TikZ code.};
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=0pt
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Graphical abstract) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}
+
+

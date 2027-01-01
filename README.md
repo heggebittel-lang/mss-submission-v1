@@ -1,3 +1,5 @@
+[Finite Measurement of Loss Differences and Curvature](jmp/README.md) · [Revised theorem concordance](jmp/THEOREM_MAP.md)
+
 # What can compensation questions reveal about loss curvature?
 
 Research materials by **Yushang Cheng**.

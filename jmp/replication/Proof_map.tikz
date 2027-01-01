@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={text=navy,font=\sffamily\footnotesize,inner sep=0pt,outer sep=0pt},
+ mapbox/.style={draw=navy!48,fill=white,line width=.49pt,rounded corners=1.6pt,
+    minimum height=1.39cm,minimum width=3.36cm,align=center},
+ measure/.style={mapbox,fill=sea!7,draw=sea!78},
+ test/.style={mapbox,fill=navy,draw=navy},
+ design/.style={mapbox,fill=rust!6,draw=rust!68},
+ proofline/.style={draw=navy!88,line width=.69pt,rounded corners=2.8pt},
+ proofedge/.style={proofline,-{Stealth[length=1.9mm,width=1.6mm]},shorten >=1.1pt},
+ mapkey/.style={font=\sffamily\bfseries\fontsize{9.3}{10.5}\selectfont},
+ mapdesc/.style={align=center,font=\sffamily\fontsize{9}{10.6}\selectfont}]
+\path[use as bounding box] (-.05,-.05) rectangle (15.8,9.2);
+\newcommand{\mapentry}[8]{%
+ \node[#4] (#1) at (#2,#3) {};
+ \node[mapkey,text=#5] at (#2,#3+.319){#6};
+ \node[mapdesc,text=#7] at (#2,#3-.19){#8};
+}
+\mapentry{p2}{1.7}{8.44}{measure}{sea}{Proposition 2}{navy}{Normalized\\differences}
+\mapentry{t7}{5.81}{8.44}{mapbox}{navy}{Theorem 7}{navy}{Questionnaire\\completion}
+\mapentry{t1}{9.92}{8.44}{mapbox}{navy}{Theorem 1}{navy}{Singleton\\trades}
+\mapentry{l1}{14.03}{8.44}{mapbox}{navy}{Lemma 1}{navy}{Finite\\representation}
+\mapentry{p3}{1.7}{6.12}{measure}{sea}{Proposition 3}{navy}{Equal increments\\and the fifth match}
+\mapentry{t2}{5.81}{6.12}{test}{white}{Theorem 2}{white}{Four offers and\\exact matches}
+\mapentry{t5}{9.92}{6.12}{design}{rust}{Theorem 5}{navy}{Minimum counts\\and open sets}
+\mapentry{t4}{14.03}{6.12}{mapbox}{navy}{Theorem 4}{navy}{No common\\retention floor}
+\mapentry{c1}{1.7}{3.8}{mapbox}{navy}{Corollary 1}{navy}{Reporting\\tolerance}
+\mapentry{t3}{5.81}{3.8}{test}{white}{Theorem 3}{white}{Curvature\\and retention}
+\mapentry{t6}{9.92}{3.8}{test}{white}{Theorem 6}{white}{Binary\\designs}
+\mapentry{p4}{14.03}{3.8}{design}{rust}{Proposition 4}{navy}{Optimal\\posted prices}
+\mapentry{c2}{1.7}{1.48}{mapbox}{navy}{Corollary 2}{navy}{Exact rejection\\volume}
+\mapentry{cov}{9.92}{1.48}{design}{rust}{Coverage}{navy}{Binary share\\over exact share}
+\draw[proofedge] (l1.west)--(t1.east);
+\draw[proofedge] (t1.west)--(t7.east);
+\draw[proofedge] (t1.south)--(t5.north);
+\draw[proofedge] (t1.south east)--(t4.north west);
+\draw[proofedge] (t2.north west)--(p2.south east);
+\draw[proofedge] (t2.west)--(p3.east);
+\draw[proofedge] (t2.south)--(t3.north);
+\draw[proofedge] (t3.north east)--(t5.south west);
+\draw[proofedge,preaction={draw=white,line width=3.4pt,-}] (t2.south east)--(t6.north west);
+\draw[proofedge] (t3.east)--(t6.west);
+\draw[proofedge] (t3.west)--(c1.east);
+\draw[proofedge] (t4.south west)--(t6.north east);
+\draw[proofedge] (t5.south)--(t6.north);
+\draw[proofedge] (t6.east)--(p4.west);
+\draw[proofedge] (c1.south)--(c2.north);
+\draw[proofedge] (c2.east)--(cov.west);
+\draw[proofedge] (p4.south)|-(cov.east);
+\node[font=\sffamily\footnotesize] at (5.81,1.79) {Exact share};
+\node[font=\sffamily\footnotesize] at (13.66,1.06) {Binary share};
+\end{tikzpicture}

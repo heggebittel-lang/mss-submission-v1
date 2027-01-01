@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={text=navy,font=\sffamily\footnotesize,inner sep=1pt},
+ hdr/.style={anchor=west,font=\sffamily\bfseries\small},
+ txt/.style={anchor=west,font=\sffamily\footnotesize}]
+\path[use as bounding box] (-.78,-.95) rectangle (14.87,5.08);
+\node[hdr] at (-.56,4.8) {Share of $\Omega_T$ per unit of $b/T$};
+\begin{scope}[x=9.16cm,y=5.14cm]
+ \fill[sea!15] (0,0) -- plot[domain=0:1,samples=241]
+  (\x,{4*((1-\x)^3-max(1-1.5*\x,0)^3)}) -- cycle;
+ \foreach \y in {.2,.4,.6,.8}{
+  \draw[thin,faint!85] (0,\y)--(1,\y);
+  \node[left=2.8pt] at (0,\y){$0\y$};
+ }
+ \draw[sea,line width=1.35pt] plot[domain=0:1,samples=241]
+  (\x,{4*((1-\x)^3-max(1-1.5*\x,0)^3)});
+ \fill[rust!78] (3/16,0) -- plot[domain=.1875:.375,samples=61]
+  (\x,{6*(\x-3/16)*(9/16-\x)}) -- (6/16,0) -- cycle;
+ \draw[rust,line width=1.15pt] plot[domain=.1875:.375,samples=61]
+  (\x,{6*(\x-3/16)*(9/16-\x)});
+ \draw[rust,thin] (6/16,0)--(6/16,27/128);
+ \draw[navy!80,thin](0,.82)--(0,0)--(1.013,0);
+ \foreach \x/\v in {0/0,.1875/{3/16},.375/{6/16},.5625/{9/16},.75/{12/16},1/1}{
+  \draw[navy!70,thin] (\x,0)--(\x,-.015);
+  \node[below=3pt] at (\x,0){$\v$};}
+ \node at (.5,-.143){Threshold for $AB$ as a fraction of $T$};
+\end{scope}
+\draw[faint](9.71,-.58)--(9.71,4.95);
+\node[hdr] at (10.12,4.8) {Area under each curve};
+\fill[sea!15,draw=sea] (10.16,3.93) rectangle +(0.36,.24);
+\node[txt] at (10.73,4.05){Exact thresholds};
+\node[anchor=east,font=\small] at (14.76,4.05){$1/3$};
+\fill[rust!78,draw=rust] (10.16,3.22) rectangle +(0.36,.24);
+\node[txt] at (10.73,3.34){Binary offers};
+\node[anchor=east,font=\small] at (14.76,3.34){$27/1024$};
+\draw[navy!30,thin] (10.16,2.82)--(14.74,2.82);
+\node[txt] at (10.13,2.32){Binary share / exact share};
+\node[anchor=west,font=\sffamily\bfseries\LARGE,text=rust] at (10.09,1.47) {7.91\%};
+\fill[sea!15] (10.16,.53) rectangle (14.74,.94);
+\fill[rust!78] (10.16,.53) rectangle ({10.16+4.58*81/1024},.94);
+\draw[navy!45,thin] (10.16,.53) rectangle (14.74,.94);
+\node[txt] at (10.13,.05) {Detected};
+\node[anchor=east] at (14.76,.05) {Missed};
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Coverage at optimal prices) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}

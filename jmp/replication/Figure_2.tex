@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf,ItalicFont=lmsans10-oblique.otf,BoldItalicFont=lmsans10-boldoblique.otf]
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{HTML}{15354A}
+\definecolor{sea}{HTML}{006A68}
+\definecolor{rust}{HTML}{A74216}
+\definecolor{faint}{HTML}{C6D4D9}
+
+\newsavebox{\drawing}
+\begin{document}
+\begin{lrbox}{\drawing}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={text=navy,font=\sffamily\footnotesize,inner sep=1pt},
+ hdr/.style={anchor=west,font=\sffamily\bfseries\small}]
+\path[use as bounding box] (-.53,-.93) rectangle (15.02,4.75);
+\node[hdr] at (-.35,4.43) {Loss at each threshold};
+\node[hdr] at (7.94,4.43) {Average loss per hour};
+\draw[faint](7.48,-.74)--(7.48,4.69);
+\begin{scope}[x=1.07cm,y=.336cm]
+ \foreach \y in {2,4,6,8,10}{
+  \draw[thin,faint!78] (0,\y)--(6.23,\y);
+  \node[left=3pt] at (0,\y) {\y};}
+ \draw[navy!65,thin] (0,11.1)--(0,0)--(6.28,0);
+ \node[below left=1.5pt] at (0,0){0};
+ \foreach \x/\y in {2/2,3/6,4/8,6/10}{
+  \draw[faint,densely dashed] (\x,\y)--(\x,0);
+  \node[below=3pt] at (\x,0){\x};}
+ \draw[line width=1.4pt,sea] (0,0)--(2,2) (3,6)--(4,8)--(6,10);
+ \draw[line width=1.65pt,rust] (2,2)--(3,6);
+ \foreach \x/\y/\tag in {2/2/A,3/6/AB,4/8/AC,6/10/BC}{
+  \fill[navy] (\x,\y) circle(2.15pt);
+  \node[above left=2.1pt,font=\small] at (\x,\y){$\tag$};}
+ \node at (3.12,-2.09){Hours surrendered};
+\end{scope}
+\begin{scope}[shift={(8.03,0)},x=1.7cm,y=.81cm]
+ \foreach \y in {1,2,3,4}{\draw[thin,faint!78] (0,\y)--(4,\y);}
+ \foreach \x/\y/\tag/\col in {0/1/0--2/sea,1/4/2--3/rust,2/2/3--4/sea,3/1/4--6/sea}{
+  \fill[\col!82] (\x+.165,0) rectangle (\x+.835,\y);
+  \node[above=2pt,font=\sffamily\bfseries\small,text=\col] at (\x+.5,\y){\y};
+  \node[below=3pt] at (\x+.5,0){\tag};
+ }
+ \draw[navy!65,thin](0,0)--(4,0);
+ \node at (2,-.868){Interval in hours};
+\end{scope}
+\end{tikzpicture}
+\end{lrbox}
+\hoffset=-1in \voffset=-1in
+\newdimen\pad \pad=3mm
+\paperwidth=\dimexpr\wd\drawing+2\pad\relax
+\paperheight=\dimexpr\ht\drawing+\dp\drawing+2\pad\relax
+\shipout\vbox{\offinterlineskip
+  \special{papersize=\the\paperwidth,\the\paperheight}%
+  \special{pdf:docinfo << /Author (Yushang Cheng) /Title (Four thresholds) >>}%
+  \kern\pad\hbox{\kern\pad\usebox{\drawing}\kern\pad}\kern\pad}
+\end{document}

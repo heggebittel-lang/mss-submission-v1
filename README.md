@@ -7,7 +7,7 @@ Research materials by **Yushang Cheng**.
 The examples use constructed reports. No participant data were collected. The SHA-256 digest below identifies the English manuscript `Manuscript.tex` in UTF-8 with LF line endings.
 
 ```text
-94d012a5f42384929b4ef175df8240dfff2b1faab9c474889996477577c5f037
+b8fb8621caf3c9955ac62497921777aca513524c0eb854039e055e6886828e15
 ```
 
 ## Reproduction
